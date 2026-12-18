@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<title>NetMon — قياس وتحليل الشبكة الخلوية</title>
+<meta name="description" content="NetMon: تطبيق أندرويد احترافي لقياس وتحليل شبكات 4G/5G — جداول حية، خرائط تغطية، التقاط RRC بالجذر، وتقارير drive-test بصيغة PDF وKML وExcel.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0f1630; --card:#141c38; --card2:#182145;
+  --ink:#eef1fb; --mut:#9aa6cf; --line:#263156;
+  --brand:#6366f1; --brand2:#8b5cf6; --accent:#22d3ee; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --radius:18px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;
+  padding:13px 22px;border-radius:12px;font-weight:700;font-family:inherit;font-size:16px;
+  transition:transform .15s ease,box-shadow .2s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 30px -8px rgba(99,102,241,.6)}
+.btn-primary:hover{box-shadow:0 14px 38px -8px rgba(99,102,241,.75)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.09)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.3px}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;font-size:15px;box-shadow:0 6px 18px -4px rgba(99,102,241,.7)}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav nav a{color:var(--mut);font-weight:600;font-size:15px}
+.nav nav a:hover{color:var(--ink)}
+.menu-cta{display:flex;gap:10px;align-items:center}
+@media(max-width:860px){.nav nav{display:none}.menu-cta .btn-ghost{display:none}}
+
+/* hero */
+.hero{position:relative;padding:76px 0 64px;overflow:hidden}
+.glow{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(600px 300px at 80% 0%,rgba(99,102,241,.28),transparent 60%),
+  radial-gradient(500px 300px at 10% 20%,rgba(34,211,238,.16),transparent 60%);}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.4);color:#c7ccff;font-size:13px;font-weight:600;margin-bottom:22px}
+.badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(32px,6vw,56px);line-height:1.18;margin:0 0 18px;font-weight:800;letter-spacing:-.5px}
+h1 .grad{background:linear-gradient(120deg,var(--accent),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(16px,2.4vw,20px);color:var(--mut);max-width:620px;margin:0 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mut)}
+.chip b{color:var(--ink)}
+
+/* mock device */
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.phone{margin:10px auto 0}}
+.phone{width:270px;height:540px;border-radius:34px;background:linear-gradient(160deg,#1a2347,#0e1430);border:1px solid var(--line);padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 0 0 2px rgba(255,255,255,.03);position:relative}
+.phones{display:flex;gap:16px;justify-content:center;align-items:flex-start}
+.phones .phone{width:min(240px,43vw);height:auto;aspect-ratio:1/2.08;padding:8px;border-radius:28px;margin:0}
+.phones .phone .screen{border-radius:20px}
+.phones .phone2{margin-top:36px}
+.phone .screen img.shot-real{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phone .screen{width:100%;height:100%;border-radius:24px;background:radial-gradient(400px 200px at 50% -10%,rgba(99,102,241,.25),transparent),#0a0f22;overflow:hidden;display:flex;flex-direction:column}
+.scr-top{padding:16px 16px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.scr-top .t{font-size:12px;color:var(--mut)}
+.scr-top .big{font-size:30px;font-weight:800;color:var(--accent);line-height:1.1}
+.scr-top .big small{font-size:13px;color:var(--mut);font-weight:600}
+.kv{display:flex;justify-content:space-between;padding:9px 16px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.04)}
+.kv span{color:var(--mut)}.kv b{color:var(--ink);font-weight:700}
+.kv b.g{color:var(--ok)}.kv b.y{color:var(--warn)}
+.bars{display:flex;gap:4px;align-items:flex-end;height:46px;padding:12px 16px}
+.bars i{flex:1;background:linear-gradient(var(--brand),var(--brand2));border-radius:3px 3px 0 0;opacity:.85}
+
+/* sections */
+section{padding:72px 0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 14px;font-weight:800;letter-spacing:-.4px}
+.lead{color:var(--mut);font-size:17px;max-width:640px;margin:0 0 42px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.feat{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .18s ease,border-color .18s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(99,102,241,.5)}
+.feat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.3)}
+.feat h3{margin:0 0 7px;font-size:18px;font-weight:700}
+.feat p{margin:0;color:var(--mut);font-size:14.5px}
+
+/* screenshots */
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:860px){.shots{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shots{grid-template-columns:1fr;max-width:340px;margin-inline:auto}}
+.shot{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:14px;transition:transform .18s ease,border-color .18s}
+.shot:hover{transform:translateY(-4px);border-color:rgba(99,102,241,.5)}
+.shot img{width:100%;border-radius:14px;display:block;border:1px solid rgba(255,255,255,.05)}
+.shot .cap{margin-top:12px}
+.shot .cap b{display:block;font-size:15.5px;font-weight:700}
+.shot .cap span{color:var(--mut);font-size:13px}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;inset-inline-start:22px;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 8px 20px -6px rgba(99,102,241,.7)}
+.step h3{margin:14px 0 7px;font-size:19px}
+.step p{margin:0;color:var(--mut);font-size:14.5px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media(max-width:820px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--brand);background:linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 20px 60px -30px rgba(99,102,241,.8);position:relative}
+.plan.hot .tag{position:absolute;top:-12px;inset-inline-start:24px;background:linear-gradient(135deg,var(--brand),var(--brand2));padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.plan h3{margin:0 0 4px;font-size:20px}
+.plan .price{font-size:30px;font-weight:800;margin:8px 0 2px}
+.plan .price small{font-size:14px;color:var(--mut);font-weight:600}
+.plan .note{color:var(--mut);font-size:13px;margin-bottom:16px}
+.plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1}
+.plan li{padding:7px 0;font-size:14.5px;color:#d4dbf5;display:flex;gap:9px;align-items:flex-start}
+.plan li::before{content:"✓";color:var(--ok);font-weight:800}
+.plan li.no{color:var(--mut)}
+.plan li.no::before{content:"✗";color:#e5484d;font-weight:700}
+
+/* download */
+.dl{background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(34,211,238,.1));border:1px solid rgba(99,102,241,.35);border-radius:24px;padding:46px 34px;text-align:center}
+.dl h2{margin-bottom:10px}
+.dl p{color:var(--mut);max-width:560px;margin:0 auto 26px}
+.dl .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.small{font-size:12.5px;color:var(--mut);margin-top:18px}
+
+.botbox{margin:28px auto 8px;max-width:900px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 24px;border-radius:18px;border:1px solid var(--line,rgba(127,127,127,.25));background:linear-gradient(135deg,rgba(79,70,229,.14),rgba(34,158,217,.10))}
+.botbox>div{flex:1 1 320px}.botbox h3{margin:0 0 6px}.botbox p{margin:0;opacity:.85}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.contact{grid-template-columns:1fr}}
+.cline{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cline .ic{width:40px;height:40px;border-radius:11px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
+.cline b{display:block}.cline span{color:var(--mut);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:14px}
+.footlinks a{color:inherit}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+/* language switcher */
+.icon-link{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--accent)}
+.icon-link:hover{color:#fff;border-color:var(--accent)}
+.langsw{flex:none}
+@media(max-width:420px){.menu-cta{gap:6px}.menu-cta .btn{font-size:0;padding:0;width:40px;height:38px;flex:none;display:inline-flex;align-items:center;justify-content:center}.menu-cta .btn::before{content:"\2B07";font-size:17px}.langsw button{padding:7px 9px}}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.langsw button{background:transparent;border:0;color:var(--mut);font-family:inherit;font-weight:700;font-size:13px;padding:7px 11px;cursor:pointer;transition:background .15s,color .15s}
+.langsw button+button{border-inline-start:1px solid var(--line)}
+.langsw button.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+html[lang="en"],html[lang="fr"]{font-family:"Segoe UI",system-ui,"Cairo",sans-serif}
+.faq{max-width:820px;display:grid;gap:10px;margin-top:26px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq p{margin:12px 0 0;color:var(--mut);line-height:1.8}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https://us.i.posthog.com',capture_pageview:true,autocapture:true});
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><img class="dot" src="app-icon.png" alt="NetMon" style="background:none;object-fit:cover"> NetMon</div>
+    <nav>
+      <a href="#features" data-i18n="nav_features">المزايا</a>
+      <a href="#shots" data-i18n="nav_shots">لقطات</a>
+      <a href="#how" data-i18n="nav_how">كيف يعمل</a>
+      <a href="features.html" data-i18n="nav_road">المزايا والجديد</a>
+      <a href="root.html" data-i18n="nav_root">الروت المؤقت</a>
+      <a href="#pricing" data-i18n="nav_pricing">الأسعار</a>
+      <a href="#download" data-i18n="nav_download">التحميل</a>
+      <a href="#contact" data-i18n="nav_contact">اتصل بنا</a>
+    </nav>
+    <div class="menu-cta">
+      <a class="icon-link" id="viewerLink" href="/viewer" title="عارض التسجيلات" aria-label="عارض التسجيلات">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+      </a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" class="on">ع</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="fr">FR</button>
+      </div>
+      <a class="btn btn-primary" href="#download" data-i18n="cta_download">⬇ حمّل التطبيق</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="glow"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="pulse"></span> <span data-i18n="hero_badge">نسخة تجريبية متاحة الآن · أندرويد</span></div>
+      <h1 data-i18n="hero_h1">تطبيق احترافي لقياس الشبكة وتحسينها <span class="grad">بمساعدة الذكاء الاصطناعي AI</span></h1>
+      <p class="sub" data-i18n="hero_sub">NetMon أداة اختبار ميداني (drive-test) متكاملة في جيبك: قياس مباشر لشبكات 4G و5G، وخرائط تغطية، والتقاط رسائل RRC من المودم (بصلاحية الجذر)، وتقارير احترافية بصيغ PDF وKML وExcel مع تحليل بالذكاء الاصطناعي — دون الحاجة إلى معدات باهظة.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download" data-i18n="hero_cta1">⬇ حمّل النسخة التجريبية</a>
+        <a class="btn btn-ghost" href="#features" data-i18n="hero_cta2">اكتشف المزايا</a>
+      </div>
+      <div class="chips">
+        <span class="chip" data-i18n="chip1"><b>LTE</b> · CA · جيران</span>
+        <span class="chip" data-i18n="chip2"><b>5G NSA</b> · PCI/ARFCN</span>
+        <span class="chip" data-i18n="chip3"><b>RRC / NAS</b> بالجذر</span>
+        <span class="chip" data-i18n="chip4">تقرير <b>PDF + AI</b></span>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="phone">
+        <div class="screen"><img class="shot-real" src="shot-live.jpg" alt="NetMon live measurement screen" width="560" height="1201"></div>
+      </div>
+      <div class="phone phone2">
+        <div class="screen"><img class="shot-real" src="shot-map.jpg" alt="NetMon coverage map screen" width="560" height="1201"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="feat_eyebrow">المزايا</div>
+    <h2 data-i18n="feat_h2">كل ما يحتاجه مهندس الراديو، في تطبيق واحد</h2>
+    <p class="lead" data-i18n="feat_lead">قياس دقيق، تحليل ذكي، وتقارير جاهزة للتسليم — من الميدان مباشرة.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic">📶</div><h3 data-i18n="f1t">قياس حيّ</h3><p data-i18n="f1d">جدول مباشر لقوة الإشارة وSINR والخلايا المجاورة وCA و5G NSA، مع دعم الشريحتين (dual SIM).</p></div>
+      <div class="feat"><div class="ic">🗺️</div><h3 data-i18n="f2t">خرائط وتغطية</h3><p data-i18n="f2d">تلوين المسار حسب الإشارة أو الـband، وقاعدة بيانات للأبراج، وتدقيق PCI والاتجاهات والتغطية.</p></div>
+      <div class="feat"><div class="ic">🔬</div><h3 data-i18n="f3t">التقاط RRC/NAS (جذر)</h3><p data-i18n="f3d">قراءة رسائل المودم مباشرة عبر diag — فكّ ترميز RRC وNAS ومعرفة سبب انقطاع المكالمة (RLF/T304).</p></div>
+      <div class="feat"><div class="ic">📄</div><h3 data-i18n="f4t">تقارير احترافية</h3><p data-i18n="f4d">تصدير CSV وKML وExcel وتقرير PDF مع شرح بالذكاء الاصطناعي — جاهز للتسليم إلى العميل.</p></div>
+      <div class="feat"><div class="ic">🔒</div><h3 data-i18n="f5t">تثبيت الـBand / التقنية</h3><p data-i18n="f5d">ثبّت الهاتف على band أو تقنية محددة لاختبار دقيق لكل طبقة (بصلاحية الجذر).</p></div>
+      <div class="feat"><div class="ic">📊</div><h3 data-i18n="f6t">مقارنة قبل/بعد</h3><p data-i18n="f6d">قارن تسجيلين على المسار نفسه: جدول مؤشرات KPI، وخريطة الفروق، وأسوأ النقاط في تقرير PDF.</p></div>
+      <div class="feat"><div class="ic">⬆️</div><h3 data-i18n="f7t">خريطة محدودية الإرسال (Uplink)</h3><p data-i18n="f7d">تحديد الأماكن التي يبلغ فيها الهاتف أقصى قدرة إرسال (uplink-limited) — وهي مشكلة لا تظهر في تغطية الاستقبال.</p></div>
+      <div class="feat"><div class="ic">🎯</div><h3 data-i18n="f8t">اقتراح أفضل Band</h3><p data-i18n="f8d">من تسجيل واحد: أيّ band تثبّته للسرعة وأيّها للتغطية، مع خريطة هيمنة كل band.</p></div>
+      <div class="feat"><div class="ic">✨</div><h3 data-i18n="f9t">اسأل الذكاء الاصطناعي</h3><p data-i18n="f9d">اطرح سؤالك حول التسجيل بالعربية أو الإنجليزية واحصل على إجابة مستخلصة من بياناتك مباشرة. يعمل ضمن حدود شهرية مرتبطة برخصتك دون إدخال أي مفتاح؛ ويمكنك إضافة مفتاح API خاص بك (Anthropic أو OpenAI أو Google) للمزيد أو لخيار Claude.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-primary" href="features.html" data-i18n="feat_more">كل المزايا وما هو قادم في التحديثات ←</a><a class="btn btn-ghost" href="root.html" data-i18n="root_more">🔑 الروت المؤقت وتسجيل RRC</a></div>
+  </div>
+</section>
+
+<section id="shots" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="shots_eyebrow">لقطات من التطبيق</div>
+    <h2 data-i18n="shots_h2">شاهد NetMon أثناء العمل</h2>
+    <p class="lead" data-i18n="shots_lead">لقطات حقيقية من الهاتف أثناء القياس والتسجيل — واجهة واضحة وبيانات دقيقة.</p>
+    <div class="shots">
+      <div class="shot"><img src="shot-live.jpg" alt="Live view" loading="lazy"><div class="cap"><b data-i18n="s1t">العرض الحيّ</b><span data-i18n="s1s">RSRP · B3 · 5G NSA n78 · الجيران · CA</span></div></div>
+      <div class="shot"><img src="shot-map.jpg" alt="Coverage map" loading="lazy"><div class="cap"><b data-i18n="s2t">خريطة التغطية</b><span data-i18n="s2s">تلوين المسار حسب الإشارة + قاعدة بيانات الأبراج</span></div></div>
+      <div class="shot"><img src="shot-rrc.jpg" alt="RRC/NAS capture" loading="lazy"><div class="cap"><b data-i18n="s3t">إشارات RRC / NAS</b><span data-i18n="s3s">التقاط حيّ من المودم مع العدّادات والفلاتر</span></div></div>
+      <div class="shot"><img src="shot-neighbors.jpg" alt="Neighbors / PCI conflict" loading="lazy"><div class="cap"><b data-i18n="s4t">الجيران وتضارب PCI</b><span data-i18n="s4s">مقارنة الخلايا وكشف تضارب PCI تلقائياً</span></div></div>
+      <div class="shot"><img src="shot-events.jpg" alt="Events log" loading="lazy"><div class="cap"><b data-i18n="s5t">سجل الأحداث</b><span>Handover · Ping-pong · Reselection · Weak</span></div></div>
+      <div class="shot"><img src="shot-report.jpg" alt="Reports / export" loading="lazy"><div class="cap"><b data-i18n="s6t">التقارير والتصدير</b><span>PDF · KML · CSV · Atoll · OpenCellID</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="how_eyebrow">كيف يعمل</div>
+    <h2 data-i18n="how_h2">من الميدان إلى التقرير في ٣ خطوات</h2>
+    <p class="lead" data-i18n="how_lead">دون تدريب طويل ودون معدات — افتح، سجّل، حلّل.</p>
+    <div class="steps">
+      <div class="step"><h3 data-i18n="h1t">سجّل أثناء تنقّلك</h3><p data-i18n="h1d">شغّل التسجيل وتجوّل في المنطقة، وسيلتقط NetMon الإشارة والموقع والأحداث تلقائياً، إضافة إلى رسائل RRC عند تفعيل صلاحية الجذر.</p></div>
+      <div class="step"><h3 data-i18n="h2t">حلّل الخرائط والتقارير</h3><p data-i18n="h2d">اطّلع على التغطية وأسوأ الخلايا وعمليات الـhandover والـuplink وأفضل band — كلها على خريطة واضحة.</p></div>
+      <div class="step"><h3 data-i18n="h3t">صدّر وحسّن</h3><p data-i18n="h3d">أنشئ تقارير PDF وKML وExcel، وشاركها مع العميل، ونفّذ التحسينات على المواقع بثقة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="about_eyebrow">عن المطوّر</div>
+    <h2 data-i18n="about_h2">بناه مهندس اتصالات ميداني</h2>
+    <p class="lead" data-i18n="about_lead">NetMon من تطوير BEDIAF AHMED، مهندس اختبار ميداني وخرّيج تخصّص «هندسة الاتصالات المتكاملة» (ألياف بصرية، شبكات محمول لاسلكية من طرف إلى طرف، ونقل بالميكروويف).</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:18px">
+      <figure style="margin:0;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px">
+        <img src="cert-specialization.jpg" alt="Integrated Telecommunication Engineering certificate — My-Communication Academy" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+        <figcaption data-i18n="about_cert1" style="color:var(--mut);font-size:.9rem;margin-top:8px;text-align:center">شهادة تخصّص هندسة الاتصالات المتكاملة — أكاديمية My-Communication</figcaption>
+      </figure>
+      <figure style="margin:0;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px">
+        <img src="cert-official.jpg" alt="Official Training Courses Certificate - 120 hours, My-Communication Academy" loading="lazy" style="width:100%;height:auto;border-radius:8px;display:block">
+        <figcaption data-i18n="about_cert2" style="color:var(--mut);font-size:.9rem;margin-top:8px;text-align:center">شهادة الدورات التدريبية الرسمية (120 ساعة، مختومة) — أكاديمية My-Communication</figcaption>
+      </figure>
+    </div>
+    <p data-i18n="about_note" style="color:var(--mut);font-size:.9rem;margin-top:14px">توثّق هذه الشهادة تكوين المطوّر في مجال الاتصالات، لا اعتماد التطبيق نفسه.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="pr_eyebrow">الأسعار</div>
+    <h2 data-i18n="pr_h2">ابدأ مجاناً، وقم بالترقية عند الحاجة</h2>
+    <p class="lead" data-i18n="pr_lead">تجربة كاملة لمدة ١٤ يوماً دون قيود، ثم فعّل التطبيق بمفتاح ترخيص مرتبط بهاتفك. الدفع عبر BaridiMob أو USDT، أو ببطاقة Visa / Mastercard بالدولار.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3 data-i18n="pf_name">مجاني</h3>
+        <div class="price" data-i18n="pf_price">0 <small>دائماً</small></div>
+        <div class="note" data-i18n="pf_note">للبداية والاستخدام الخفيف</div>
+        <ul>
+          <li data-i18n="pf_l1">العرض الحيّ (Live)</li>
+          <li data-i18n="pf_l2">الخريطة الأساسية</li>
+          <li class="no" data-i18n="pf_l3">تسجيل وتقارير</li>
+          <li class="no" data-i18n="pf_l4">التقاط RRC بالجذر</li>
+        </ul>
+        <a class="btn btn-ghost" href="#download" data-i18n="pf_btn">حمّل مجاناً</a>
+      </div>
+      <div class="plan hot">
+        <span class="tag" data-i18n="pm_tag">الأكثر طلباً</span>
+        <h3 data-i18n="pm_name">احترافي — شهري</h3>
+        <div class="price" data-i18n="pm_price">3000 دج <small>/ شهر</small></div>
+        <div class="note" data-i18n="pm_note">≈ 15$ شهرياً · جميع المزايا، مفتاح مرتبط بالهاتف</div>
+        <ul>
+          <li data-i18n="pm_l1">جميع مزايا التسجيل والتقارير</li>
+          <li data-i18n="pm_l2">RRC/NAS وتثبيت الـBand (جذر)</li>
+          <li data-i18n="pm_l3">المقارنة، والـuplink، وأفضل band</li>
+          <li data-i18n="pm_l4">تقرير PDF + شرح بالـAI</li>
+        </ul>
+        <a class="btn btn-primary" href="https://t.me/NetMonDZ_bot" target="_blank" rel="noopener" data-i18n="pm_btn">🤖 اشترِ عبر البوت</a>
+        <a class="btn btn-ghost" style="margin-top:10px" href="https://checkout.freemius.com/app/48524/plan/85778/?billing_cycle=monthly&amp;cancel_url=https%3A%2F%2Fnetmondz.com%2F%23pricing" target="_blank" rel="noopener" data-i18n="pm_card">💳 Visa / Mastercard — 15$</a>
+      </div>
+      <div class="plan">
+        <h3 data-i18n="py_name">احترافي — سنوي</h3>
+        <div class="price" data-i18n="py_price">30000 دج <small>/ سنة</small></div>
+        <div class="note" data-i18n="py_note">≈ 150$ سنوياً · وفّر شهرين مقارنة بالاشتراك الشهري</div>
+        <ul>
+          <li data-i18n="py_l1">جميع مزايا الخطة الاحترافية</li>
+          <li data-i18n="py_l2">توفير مقارنة بالاشتراك الشهري</li>
+          <li data-i18n="py_l3">أولوية في الدعم</li>
+          <li data-i18n="py_l4">تحديثات طوال العام</li>
+        </ul>
+        <a class="btn btn-primary" href="https://t.me/NetMonDZ_bot" target="_blank" rel="noopener" data-i18n="py_btn">🤖 اشترِ عبر البوت</a>
+        <a class="btn btn-ghost" style="margin-top:10px" href="https://checkout.freemius.com/app/48524/plan/85778/?billing_cycle=annual&amp;cancel_url=https%3A%2F%2Fnetmondz.com%2F%23pricing" target="_blank" rel="noopener" data-i18n="py_card">💳 Visa / Mastercard — 150$</a>
+      </div>
+    </div>
+    <div class="botbox">
+      <div>
+        <h3 data-i18n="bot_h">🤖 اشترِ مفتاحك فوراً عبر بوت تيليغرام</h3>
+        <p data-i18n="bot_p">اختر الاشتراك، وادفع عبر BaridiMob أو USDT، وسيصلك المفتاح على تيليغرام. للدفع ببطاقة Visa / Mastercard بالدولار استعمل الزر تحت كل اشتراك، ويصلك المفتاح بالبريد الإلكتروني.</p>
+      </div>
+      <a class="btn btn-primary" href="https://t.me/NetMonDZ_bot" target="_blank" rel="noopener" data-i18n="bot_btn">افتح <bdi dir="ltr">@NetMonDZ_bot</bdi></a>
+    </div>
+    <p class="small" data-i18n="pr_small">المفتاح مرتبط بالهاتف لحماية الترخيص، ويمكنك نقله إلى هاتف آخر مرتين في الشهر. عند الدفع ببطاقة Visa / Mastercard بالدولار (عبر Freemius) يصلك مفتاح الترخيص بالبريد الإلكتروني: انسخه كاملاً والصقه في NetMon ← تفعيل الترخيص. تُعتمد الأسعار النهائية عند الإطلاق.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="dl">
+      <img src="app-icon.png" alt="NetMon" width="96" height="96" style="display:block;margin:0 auto 16px;border-radius:22px;box-shadow:0 14px 34px -10px rgba(99,102,241,.7)">
+      <h2 data-i18n="dl_h2">حمّل NetMon الآن</h2>
+      <p data-i18n="dl_p">النسخة التجريبية متاحة لنظام أندرويد (12 فما فوق). تتطلب بعض المزايا المتقدمة (RRC، تثبيت الـBand) صلاحية الجذر (root).</p>
+      <div class="row">
+        <a class="btn btn-primary" href="NetMon.apk" data-i18n="dl_btn1">⬇ تحميل APK</a>
+        <a class="btn btn-ghost" href="#contact" data-i18n="dl_btn2">انضم إلى قائمة التجربة</a>
+      </div>
+      <p class="small" data-i18n="dl_small">للتثبيت: فعّل خيار «التثبيت من مصادر غير معروفة» ثم افتح الملف. حجم التطبيق نحو ٨ ميغابايت.</p>
+      <p class="small" data-i18n="dl_ver">الإصدار 405 · 14 ديسمبر 2026</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="faq_eyebrow">أسئلة وأجوبة</div>
+    <h2 data-i18n="faq_h2">أسئلة يطرحها المهندسون</h2>
+    <div class="faq">
+      <details><summary data-i18n="q1">هل يتطلب التطبيق صلاحية الجذر (root)؟</summary><p data-i18n="a1">لا. القياس المباشر والخريطة والتسجيل والتقارير تعمل دونها. أما رسائل RRC وNAS وتثبيت الخلية والـBand فتتطلب صلاحية الجذر على هاتف بشريحة Qualcomm.</p></details>
+      <details><summary data-i18n="q2">على أي الهواتف يعمل؟</summary><p data-i18n="a2">على أندرويد 12 فما فوق. جُرِّب ميدانياً على Galaxy Z Fold4 وGalaxy S22 Ultra وGalaxy F23، وكلها بشريحة Snapdragon. على الشرائح الأخرى يُنتظر أن يعمل القياس والخريطة والتقارير، لكننا لم نجرّبها ميدانياً بعد، والتجربة المجانية تتيح لك التحقق على هاتفك.</p></details>
+      <details><summary data-i18n="q3">ما الذي يبقى مجاناً بعد انتهاء التجربة؟</summary><p data-i18n="a3">العرض الحيّ والخريطة يبقيان مجانيين. بقية المزايا تتطلب اشتراكاً، وتسجيلاتك وتقاريرك السابقة تبقى في هاتفك.</p></details>
+      <details><summary data-i18n="q4">كيف أدفع وكيف أحصل على المفتاح؟</summary><p data-i18n="a4">عبر بوت تيليغرام <bdi dir="ltr">@NetMonDZ_bot</bdi>: اختر الاشتراك وادفع عبر BaridiMob أو USDT، ويصلك المفتاح على تيليغرام. أو ادفع ببطاقة Visa / Mastercard بالدولار من قسم الأسعار، ويصلك المفتاح بالبريد الإلكتروني.</p></details>
+      <details><summary data-i18n="q5">ماذا لو غيّرت هاتفي؟</summary><p data-i18n="a5">راسلنا من الحساب الذي دفعت به. بعد التحقق نفكّ ربط الهاتف القديم، فتُدخل المفتاح نفسه في الهاتف الجديد ويبقى تاريخ الانتهاء كما هو. يمكن ذلك مرتين في الشهر.</p></details>
+      <details><summary data-i18n="q6">هل يتضمن الاشتراك تحليل الذكاء الاصطناعي؟</summary><p data-i18n="a6">نعم — يتضمن التطبيق تحليلاً بالذكاء الاصطناعي ضمن حدود شهرية مرتبطة برخصتك، دون إدخال أي مفتاح. وللمزيد، أو لخيار Claude، يمكنك إضافة مفتاح API خاص بك (Anthropic أو OpenAI أو Google) تُدفع كلفته لمزوِّد الخدمة.</p></details>
+      <details><summary data-i18n="q7">أين تُحفظ تسجيلاتي؟</summary><p data-i18n="a7">في هاتفك. عند استعمال تحليل الذكاء الاصطناعي تُرسَل بيانات من تسجيلك إلى المزوِّد الذي اخترته بمفتاحك، وعند مقارنة هاتفين مباشرة تمرّ القراءات الحيّة عبر خادمنا الوسيط.</p></details>
+      <details><summary data-i18n="q8">هل أستطيع فتح التسجيل على iPhone أو على الحاسوب؟</summary><p data-i18n="a8">نعم. افتح <a href="/viewer" style="color:var(--accent);font-weight:700">عارض التسجيلات</a> في أي متصفح واختر ملف CSV الذي سجّله التطبيق، فترى الخريطة والمسار والملخّص والأحداث. يُعالَج الملف داخل متصفحك ولا يُرفع. التسجيل نفسه يتم بهاتف أندرويد.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg2)">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow" data-i18n="ct_eyebrow">تواصل</div>
+      <h2 data-i18n="ct_h2">هل لديك سؤال أو فكرة؟</h2>
+      <p class="lead" data-i18n="ct_lead">راسلنا لطلب النسخة التجريبية أو لعقد شراكة أو للحصول على دعم تقني. نردّ عادة خلال يوم عمل واحد.</p>
+      <a class="btn btn-primary" href="mailto:netmontestdriver@gmail.com" data-i18n="ct_btn">📧 راسلنا</a>
+    </div>
+    <div>
+      <a class="cline" href="mailto:netmontestdriver@gmail.com"><span class="ic">📧</span><div><b data-i18n="ct_email">البريد</b><span>netmontestdriver@gmail.com</span></div></a>
+      <a class="cline" href="https://t.me/NetMonDZ_bot" target="_blank" rel="noopener"><span class="ic">🤖</span><div><b data-i18n="ct_bot">بوت تيليغرام</b><span>@NetMonDZ_bot</span></div></a>
+      <a class="cline" href="tel:+213662140449"><span class="ic">📞</span><div><b data-i18n="ct_phone">الهاتف</b><span>+213 662 14 04 49</span></div></a>
+      <div class="cline"><span class="ic">📍</span><div><b data-i18n="ct_loc">الموقع</b><span data-i18n="ct_loc_val">الجزائر العاصمة، الجزائر</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="logo" style="font-size:17px"><img class="dot" src="app-icon.png" alt="NetMon" style="width:24px;height:24px;background:none;object-fit:cover"> NetMon</div>
+    <div data-i18n="foot_copy">© 2026 NetMon · تطوير BEDIAF AHMED · كل الحقوق محفوظة</div>
+    <div class="footlinks"><a href="/privacy.html" data-i18n="foot_privacy">سياسة الخصوصية</a> · <a href="/terms.html" data-i18n="foot_terms">شروط الاستعمال</a> · <a href="/methodology.html" data-i18n="foot_method">المنهجية</a></div>
+    <a href="#home" data-i18n="foot_top">↑ للأعلى</a>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  ar: {
+    about_eyebrow:"عن المطوّر", about_h2:"بناه مهندس اتصالات ميداني", about_lead:"NetMon من تطوير BEDIAF AHMED، مهندس اختبار ميداني وخرّيج تخصّص «هندسة الاتصالات المتكاملة» (ألياف بصرية، شبكات محمول لاسلكية من طرف إلى طرف، ونقل بالميكروويف).", about_cert1:"شهادة تخصّص هندسة الاتصالات المتكاملة — أكاديمية My-Communication", about_cert2:"شهادة الدورات التدريبية الرسمية (120 ساعة، مختومة) — أكاديمية My-Communication", about_note:"توثّق هذه الشهادة تكوين المطوّر في مجال الاتصالات، لا اعتماد التطبيق نفسه.",
+    nav_features:"المزايا", nav_shots:"لقطات", nav_how:"كيف يعمل", nav_pricing:"الأسعار", nav_download:"التحميل", nav_contact:"اتصل بنا", nav_road:"المزايا والجديد", nav_root:"الروت المؤقت", feat_more:"كل المزايا وما هو قادم في التحديثات ←", root_more:"🔑 الروت المؤقت وتسجيل RRC",
+    nav_viewer:"عارض التسجيلات",
+    cta_download:"⬇ حمّل التطبيق",
+    hero_badge:"نسخة تجريبية متاحة الآن · أندرويد",
+    hero_h1:"تطبيق احترافي لقياس الشبكة وتحسينها <span class=\"grad\">بمساعدة الذكاء الاصطناعي AI</span>",
+    hero_sub:"NetMon أداة اختبار ميداني (drive-test) متكاملة في جيبك: قياس مباشر لشبكات 4G و5G، وخرائط تغطية، والتقاط رسائل RRC من المودم (بصلاحية الجذر)، وتقارير احترافية بصيغ PDF وKML وExcel مع تحليل بالذكاء الاصطناعي — دون الحاجة إلى معدات باهظة.",
+    hero_cta1:"⬇ حمّل النسخة التجريبية", hero_cta2:"اكتشف المزايا",
+    chip1:"<b>LTE</b> · CA · جيران", chip2:"<b>5G NSA</b> · PCI/ARFCN", chip3:"<b>RRC / NAS</b> بالجذر", chip4:"تقرير <b>PDF + AI</b>",
+    ph_rsrp:"RSRP · الخلية الحالية", ph_tech:"التقنية", ph_ta:"TA ≈ المسافة", ph_ta_val:"3 · ~234 م", ph_rec:"التسجيل", ph_rec_val:"● يسجّل المسار…",
+    feat_eyebrow:"المزايا", feat_h2:"كل ما يحتاجه مهندس الراديو، في تطبيق واحد", feat_lead:"قياس دقيق، تحليل ذكي، وتقارير جاهزة للتسليم — من الميدان مباشرة.",
+    f1t:"قياس حيّ", f1d:"جدول مباشر لقوة الإشارة وSINR والخلايا المجاورة وCA و5G NSA، مع دعم الشريحتين (dual SIM).",
+    f2t:"خرائط وتغطية", f2d:"تلوين المسار حسب الإشارة أو الـband، وقاعدة بيانات للأبراج، وتدقيق PCI والاتجاهات والتغطية.",
+    f3t:"التقاط RRC/NAS (جذر)", f3d:"قراءة رسائل المودم مباشرة عبر diag — فكّ ترميز RRC وNAS ومعرفة سبب انقطاع المكالمة (RLF/T304).",
+    f4t:"تقارير احترافية", f4d:"تصدير CSV وKML وExcel وتقرير PDF مع شرح بالذكاء الاصطناعي — جاهز للتسليم إلى العميل.",
+    f5t:"تثبيت الـBand / التقنية", f5d:"ثبّت الهاتف على band أو تقنية محددة لاختبار دقيق لكل طبقة (بصلاحية الجذر).",
+    f6t:"مقارنة قبل/بعد", f6d:"قارن تسجيلين على المسار نفسه: جدول مؤشرات KPI، وخريطة الفروق، وأسوأ النقاط في تقرير PDF.",
+    f7t:"خريطة محدودية الإرسال (Uplink)", f7d:"تحديد الأماكن التي يبلغ فيها الهاتف أقصى قدرة إرسال (uplink-limited) — وهي مشكلة لا تظهر في تغطية الاستقبال.",
+    f8t:"اقتراح أفضل Band", f8d:"من تسجيل واحد: أيّ band تثبّته للسرعة وأيّها للتغطية، مع خريطة هيمنة كل band.",
+    f9t:"اسأل الذكاء الاصطناعي", f9d:"اطرح سؤالك حول التسجيل بالعربية أو الإنجليزية واحصل على إجابة مستخلصة من بياناتك مباشرة. يعمل ضمن حدود شهرية مرتبطة برخصتك دون إدخال أي مفتاح؛ ويمكنك إضافة مفتاح API خاص بك (Anthropic أو OpenAI أو Google) للمزيد أو لخيار Claude.",
+    shots_eyebrow:"لقطات من التطبيق", shots_h2:"شاهد NetMon أثناء العمل", shots_lead:"لقطات حقيقية من الهاتف أثناء القياس والتسجيل — واجهة واضحة وبيانات دقيقة.",
+    s1t:"العرض الحيّ", s1s:"RSRP · B3 · 5G NSA n78 · الجيران · CA", s2t:"خريطة التغطية", s2s:"تلوين المسار حسب الإشارة + قاعدة بيانات الأبراج",
+    s3t:"إشارات RRC / NAS", s3s:"التقاط حيّ من المودم مع العدّادات والفلاتر", s4t:"الجيران وتضارب PCI", s4s:"مقارنة الخلايا وكشف تضارب PCI تلقائياً",
+    s5t:"سجل الأحداث", s6t:"التقارير والتصدير",
+    how_eyebrow:"كيف يعمل", how_h2:"من الميدان إلى التقرير في ٣ خطوات", how_lead:"دون تدريب طويل ودون معدات — افتح، سجّل، حلّل.",
+    h1t:"سجّل أثناء تنقّلك", h1d:"شغّل التسجيل وتجوّل في المنطقة، وسيلتقط NetMon الإشارة والموقع والأحداث تلقائياً، إضافة إلى رسائل RRC عند تفعيل صلاحية الجذر.",
+    h2t:"حلّل الخرائط والتقارير", h2d:"اطّلع على التغطية وأسوأ الخلايا وعمليات الـhandover والـuplink وأفضل band — كلها على خريطة واضحة.",
+    h3t:"صدّر وحسّن", h3d:"أنشئ تقارير PDF وKML وExcel، وشاركها مع العميل، ونفّذ التحسينات على المواقع بثقة.",
+    pr_eyebrow:"الأسعار", pr_h2:"ابدأ مجاناً، وقم بالترقية عند الحاجة", pr_lead:"تجربة كاملة لمدة ١٤ يوماً دون قيود، ثم فعّل التطبيق بمفتاح ترخيص مرتبط بهاتفك. الدفع عبر BaridiMob أو USDT، أو ببطاقة Visa / Mastercard بالدولار.",
+    pf_name:"مجاني", pf_price:"0 <small>دائماً</small>", pf_note:"للبداية والاستخدام الخفيف", pf_l1:"العرض الحيّ (Live)", pf_l2:"الخريطة الأساسية", pf_l3:"تسجيل وتقارير", pf_l4:"التقاط RRC بالجذر", pf_btn:"حمّل مجاناً",
+    pm_tag:"الأكثر طلباً", pm_name:"احترافي — شهري", pm_price:"3000 دج <small>/ شهر</small>", pm_note:"≈ 15$ شهرياً · جميع المزايا، مفتاح مرتبط بالهاتف", pm_l1:"جميع مزايا التسجيل والتقارير", pm_l2:"RRC/NAS وتثبيت الـBand (جذر)", pm_l3:"المقارنة، والـuplink، وأفضل band", pm_l4:"تقرير PDF + شرح بالـAI", pm_btn:"🤖 اشترِ عبر البوت", pm_card:"💳 Visa / Mastercard — 15$",
+    py_name:"احترافي — سنوي", py_price:"30000 دج <small>/ سنة</small>", py_note:"≈ 150$ سنوياً · وفّر شهرين مقارنة بالاشتراك الشهري", py_l1:"جميع مزايا الخطة الاحترافية", py_l2:"توفير مقارنة بالاشتراك الشهري", py_l3:"أولوية في الدعم", py_l4:"تحديثات طوال العام", py_btn:"🤖 اشترِ عبر البوت", py_card:"💳 Visa / Mastercard — 150$",
+    pr_small:"المفتاح مرتبط بالهاتف لحماية الترخيص، ويمكنك نقله إلى هاتف آخر مرتين في الشهر. عند الدفع ببطاقة Visa / Mastercard بالدولار (عبر Freemius) يصلك مفتاح الترخيص بالبريد الإلكتروني: انسخه كاملاً والصقه في NetMon ← تفعيل الترخيص. تُعتمد الأسعار النهائية عند الإطلاق.",
+    dl_h2:"حمّل NetMon الآن", dl_p:"النسخة التجريبية متاحة لنظام أندرويد (12 فما فوق). تتطلب بعض المزايا المتقدمة (RRC، تثبيت الـBand) صلاحية الجذر (root).", dl_btn1:"⬇ تحميل APK", dl_btn2:"انضم إلى قائمة التجربة", dl_small:"للتثبيت: فعّل خيار «التثبيت من مصادر غير معروفة» ثم افتح الملف. حجم التطبيق نحو ٨ ميغابايت.", dl_ver:"الإصدار 405 · 14 ديسمبر 2026",
+    bot_h:"🤖 اشترِ مفتاحك فوراً عبر بوت تيليغرام", bot_p:"اختر الاشتراك، وادفع عبر BaridiMob أو USDT، وسيصلك المفتاح على تيليغرام. للدفع ببطاقة Visa / Mastercard بالدولار استعمل الزر تحت كل اشتراك، ويصلك المفتاح بالبريد الإلكتروني.", bot_btn:"افتح <bdi dir=\"ltr\">@NetMonDZ_bot</bdi>", ct_bot:"بوت تيليغرام",
+    ct_eyebrow:"تواصل", ct_h2:"هل لديك سؤال أو فكرة؟", ct_lead:"راسلنا لطلب النسخة التجريبية أو لعقد شراكة أو للحصول على دعم تقني. نردّ عادة خلال يوم عمل واحد.", ct_btn:"📧 راسلنا", ct_email:"البريد", ct_phone:"الهاتف", ct_loc:"الموقع", ct_loc_val:"الجزائر العاصمة، الجزائر",
+    foot_copy:"© 2026 NetMon · تطوير BEDIAF AHMED · كل الحقوق محفوظة", foot_top:"↑ للأعلى", foot_privacy:"سياسة الخصوصية", foot_terms:"شروط الاستعمال", foot_method:"المنهجية",
+    faq_eyebrow:"أسئلة وأجوبة", faq_h2:"أسئلة يطرحها المهندسون", q1:"هل يتطلب التطبيق صلاحية الجذر (root)؟", a1:"لا. القياس المباشر والخريطة والتسجيل والتقارير تعمل دونها. أما رسائل RRC وNAS وتثبيت الخلية والـBand فتتطلب صلاحية الجذر على هاتف بشريحة Qualcomm.", q2:"على أي الهواتف يعمل؟", a2:"على أندرويد 12 فما فوق. جُرِّب ميدانياً على Galaxy Z Fold4 وGalaxy S22 Ultra وGalaxy F23، وكلها بشريحة Snapdragon. على الشرائح الأخرى يُنتظر أن يعمل القياس والخريطة والتقارير، لكننا لم نجرّبها ميدانياً بعد، والتجربة المجانية تتيح لك التحقق على هاتفك.", q3:"ما الذي يبقى مجاناً بعد انتهاء التجربة؟", a3:"العرض الحيّ والخريطة يبقيان مجانيين. بقية المزايا تتطلب اشتراكاً، وتسجيلاتك وتقاريرك السابقة تبقى في هاتفك.", q4:"كيف أدفع وكيف أحصل على المفتاح؟", a4:"عبر بوت تيليغرام <bdi dir=\"ltr\">@NetMonDZ_bot</bdi>: اختر الاشتراك وادفع عبر BaridiMob أو USDT، ويصلك المفتاح على تيليغرام. أو ادفع ببطاقة Visa / Mastercard بالدولار من قسم الأسعار، ويصلك المفتاح بالبريد الإلكتروني.", q5:"ماذا لو غيّرت هاتفي؟", a5:"راسلنا من الحساب الذي دفعت به. بعد التحقق نفكّ ربط الهاتف القديم، فتُدخل المفتاح نفسه في الهاتف الجديد ويبقى تاريخ الانتهاء كما هو. يمكن ذلك مرتين في الشهر.", q6:"هل يتضمن الاشتراك تحليل الذكاء الاصطناعي؟", a6:"نعم — يتضمن التطبيق تحليلاً بالذكاء الاصطناعي ضمن حدود شهرية مرتبطة برخصتك، دون إدخال أي مفتاح. وللمزيد، أو لخيار Claude، يمكنك إضافة مفتاح API خاص بك (Anthropic أو OpenAI أو Google) تُدفع كلفته لمزوِّد الخدمة.", q7:"أين تُحفظ تسجيلاتي؟", a7:"في هاتفك. عند استعمال تحليل الذكاء الاصطناعي تُرسَل بيانات من تسجيلك إلى المزوِّد الذي اخترته بمفتاحك، وعند مقارنة هاتفين مباشرة تمرّ القراءات الحيّة عبر خادمنا الوسيط.",
+    q8:"هل أستطيع فتح التسجيل على iPhone أو على الحاسوب؟", a8:"نعم. افتح <a href=\"/viewer\" style=\"color:var(--accent);font-weight:700\">عارض التسجيلات</a> في أي متصفح واختر ملف CSV الذي سجّله التطبيق، فترى الخريطة والمسار والملخّص والأحداث. يُعالَج الملف داخل متصفحك ولا يُرفع. التسجيل نفسه يتم بهاتف أندرويد."
+  },
+  en: {
+    about_eyebrow:"About the developer", about_h2:"Built by a field telecom engineer", about_lead:"NetMon is developed by BEDIAF AHMED, a field-test engineer and graduate of the Integrated Telecommunication Engineering specialisation (optical fibre, end-to-end wireless mobile networks, microwave transmission).", about_cert1:"Integrated Telecommunication Engineering specialisation certificate — My-Communication Academy", about_cert2:"Official 120-hour Training Courses Certificate (stamped) — My-Communication Academy", about_note:"This certificate attests to the developer's training in telecommunications, not to any certification of the application itself.",
+    nav_features:"Features", nav_shots:"Screenshots", nav_how:"How it works", nav_pricing:"Pricing", nav_download:"Download", nav_contact:"Contact", nav_road:"Features & roadmap", nav_root:"Temporary root", feat_more:"All features and what's coming next →", root_more:"🔑 Temporary root & RRC logging",
+    nav_viewer:"Recording viewer",
+    cta_download:"⬇ Get the app",
+    hero_badge:"Free trial available now · Android",
+    hero_h1:"A professional app to measure and optimize your network, <span class=\"grad\">powered by AI</span>",
+    hero_sub:"NetMon is a full drive-test tool in your pocket: live 4G/5G measurement, coverage maps, rooted RRC capture from the modem, and professional PDF, KML and Excel reports — no expensive gear.",
+    hero_cta1:"⬇ Download the trial", hero_cta2:"See features",
+    chip1:"<b>LTE</b> · CA · neighbors", chip2:"<b>5G NSA</b> · PCI/ARFCN", chip3:"<b>RRC / NAS</b> rooted", chip4:"<b>PDF + AI</b> report",
+    ph_rsrp:"RSRP · serving cell", ph_tech:"Technology", ph_ta:"TA ≈ distance", ph_ta_val:"3 · ~234 m", ph_rec:"Recording", ph_rec_val:"● recording route…",
+    feat_eyebrow:"Features", feat_h2:"Everything a radio engineer needs, in one app", feat_lead:"Accurate measurement, smart analysis, and client-ready reports — straight from the field.",
+    f1t:"Live measurement", f1d:"Live table of signal strength, SINR, neighbors, CA and 5G NSA, with dual-SIM support.",
+    f2t:"Maps & coverage", f2d:"Color the route by signal or band, a tower database, and PCI, azimuth and coverage audits.",
+    f3t:"RRC/NAS capture (root)", f3d:"Read modem messages directly via diag — decode RRC, NAS and the call-drop cause (RLF/T304).",
+    f4t:"Professional reports", f4d:"Export CSV, KML and Excel and a PDF report with AI explanation — ready for the client.",
+    f5t:"Band / RAT lock", f5d:"Pin the app to a specific band or technology for precise per-layer testing (root).",
+    f6t:"Before/after compare", f6d:"Compare two drives on the same route: KPI table, difference map, and worst spots in a PDF.",
+    f7t:"Uplink-limited map", f7d:"See where the phone hits max transmit power (uplink-limited) — a problem invisible on downlink coverage.",
+    f8t:"Best-band suggestion", f8d:"From one recording: which band to lock for speed and which for coverage, plus a per-band ownership map.",
+    f9t:"AI Q&A", f9d:"Ask a question about your recording in Arabic or English and get an answer straight from your data. It runs within monthly limits tied to your license with no key to enter; you can add your own API key (Anthropic, OpenAI or Google) for more usage or the Claude option.",
+    shots_eyebrow:"App screenshots", shots_h2:"See NetMon at work", shots_lead:"Real screenshots from the phone during measurement and recording — a clear UI and accurate data.",
+    s1t:"Live view", s1s:"RSRP · B3 · 5G NSA n78 · neighbors · CA", s2t:"Coverage map", s2s:"Route colored by signal + tower database",
+    s3t:"RRC / NAS signaling", s3s:"Live capture from the modem with counters and filters", s4t:"Neighbors & PCI conflict", s4s:"Cell comparison and automatic PCI-conflict detection",
+    s5t:"Events log", s6t:"Reports & export",
+    how_eyebrow:"How it works", how_h2:"From the road to the report in 3 steps", how_lead:"No long training and no gear — open, record, analyze.",
+    h1t:"Record as you drive", h1d:"Start recording and move around the area. NetMon captures signal, location and events automatically, plus RRC when root is enabled.",
+    h2t:"Analyze maps & reports", h2d:"See coverage, worst cells, handover, uplink and the best band — all on a clear map.",
+    h3t:"Export & improve", h3d:"Generate PDF/KML/Excel, share it with the client, and apply site improvements with confidence.",
+    pr_eyebrow:"Pricing", pr_h2:"Start free, upgrade when you need", pr_lead:"A full 14-day trial with no limits. After that, activate with a license key bound to your phone. Pay via BaridiMob or USDT, or by Visa / Mastercard in USD.",
+    pf_name:"Free", pf_price:"0 <small>forever</small>", pf_note:"For getting started and light use", pf_l1:"Live view", pf_l2:"Basic map", pf_l3:"Recording & reports", pf_l4:"Rooted RRC capture", pf_btn:"Download free",
+    pm_tag:"Most popular", pm_name:"Pro — Monthly", pm_price:"3000 DZD <small>/ mo</small>", pm_note:"≈ $15/mo · all features, key bound to your phone", pm_l1:"All recording & report features", pm_l2:"RRC/NAS and Band lock (root)", pm_l3:"Compare, uplink, best band", pm_l4:"PDF report + AI explanation", pm_btn:"🤖 Buy via the bot", pm_card:"💳 Visa / Mastercard — $15",
+    py_name:"Pro — Yearly", py_price:"30000 DZD <small>/ yr</small>", py_note:"≈ $150/yr · save 2 months vs monthly", py_l1:"All Pro-plan features", py_l2:"Savings vs monthly", py_l3:"Priority support", py_l4:"Updates all year", py_btn:"🤖 Buy via the bot", py_card:"💳 Visa / Mastercard — $150",
+    pr_small:"The key is bound to your phone to protect the license, and you can move it to another phone twice a month. Paying by Visa / Mastercard in USD (through Freemius), the license key arrives by email: copy it whole and paste it in NetMon → Activate license. Final pricing is confirmed at launch.",
+    dl_h2:"Download NetMon now", dl_p:"The trial is available for Android (12+). Some advanced features (RRC, Band lock) require root access.", dl_btn1:"⬇ Download APK", dl_btn2:"Join the test list", dl_small:"To install: enable “Install from unknown sources”, then open the file. The app is about 8 MB.", dl_ver:"Version 405 · 14 December 2026",
+    bot_h:"🤖 Get your key instantly via our Telegram bot", bot_p:"Pick a plan, pay with BaridiMob or USDT, and the key arrives in Telegram. To pay by Visa / Mastercard in USD, use the button under each plan; the key arrives by email.", bot_btn:"Open @NetMonDZ_bot", ct_bot:"Telegram bot",
+    ct_eyebrow:"Contact", ct_h2:"Have a question or idea?", ct_lead:"Reach out to request the trial, a partnership, or technical support. We usually reply within one business day.", ct_btn:"📧 Email us", ct_email:"Email", ct_phone:"Phone", ct_loc:"Location", ct_loc_val:"Algiers, Algeria",
+    foot_copy:"© 2026 NetMon · built by BEDIAF AHMED · all rights reserved", foot_top:"↑ Top", foot_privacy:"Privacy policy", foot_terms:"Terms of use", foot_method:"Methodology",
+    faq_eyebrow:"Questions and answers", faq_h2:"Questions engineers ask", q1:"Does the app need root?", a1:"No. Live measurement, the map, recording and reports work without it. RRC and NAS messages, cell lock and band lock need root on a phone with a Qualcomm chipset.", q2:"Which phones does it run on?", a2:"Android 12 and later. It has been field-tested on the Galaxy Z Fold4, Galaxy S22 Ultra and Galaxy F23, all with Snapdragon chipsets. On other chipsets, measurement, the map and reports are expected to work, but we have not field-tested them yet; the free trial lets you check on your own phone.", q3:"What stays free after the trial?", a3:"The live view and the map stay free. Everything else needs a subscription, and your earlier recordings and reports stay on your phone.", q4:"How do I pay and get my key?", a4:"Through the Telegram bot @NetMonDZ_bot: choose a plan, pay by BaridiMob or USDT, and the key is sent to you on Telegram. Or pay by Visa / Mastercard in USD from the pricing section; the key arrives by email.", q5:"What if I change my phone?", a5:"Write to us from the account you paid with. After a check we release the old phone, you enter the same key on the new one, and the expiry date stays the same. This is possible twice a month.", q6:"Does the subscription include AI analysis?", a6:"Yes — the app includes a built-in AI analysis within monthly limits tied to your license, with no key to enter. For more, or for the Claude option, you can add your own API key (Anthropic, OpenAI or Google), billed directly by that provider.", q7:"Where are my recordings kept?", a7:"On your phone. When you use AI analysis, data from your recording is sent to the provider you chose with your key; when you compare two phones live, the live readings pass through our relay server.",
+    q8:"Can I open a recording on an iPhone or a computer?", a8:"Yes. Open the <a href=\"/viewer\" style=\"color:var(--accent);font-weight:700\">recording viewer</a> in any browser and choose the CSV file the app recorded: you get the map, route, summary and events. The file is processed inside your browser and is not uploaded. Recording itself is done with an Android phone."
+  },
+  fr: {
+    about_eyebrow:"À propos du développeur", about_h2:"Conçu par un ingénieur télécom de terrain", about_lead:"NetMon est développé par BEDIAF AHMED, ingénieur d'essais sur le terrain et diplômé de la spécialisation Ingénierie des télécommunications intégrées (fibre optique, réseaux mobiles sans fil de bout en bout, transmission hertzienne).", about_cert1:"Certificat de spécialisation en ingénierie des télécommunications intégrées — Académie My-Communication", about_cert2:"Certificat officiel de formation (120 heures, tamponné) — Académie My-Communication", about_note:"Ce certificat atteste la formation du développeur en télécommunications, et non une certification de l'application elle-même.",
+    nav_features:"Fonctions", nav_shots:"Captures", nav_how:"Comment ça marche", nav_pricing:"Tarifs", nav_download:"Télécharger", nav_contact:"Contact", nav_road:"Nouveautés", nav_root:"Root temporaire", feat_more:"Toutes les fonctionnalités et la suite →", root_more:"🔑 Root temporaire & journal RRC",
+    nav_viewer:"Lecteur d'enregistrements",
+    cta_download:"⬇ Obtenir l'app",
+    hero_badge:"Version d'essai disponible · Android",
+    hero_h1:"Une application professionnelle pour mesurer et optimiser votre réseau, <span class=\"grad\">assistée par l'IA</span>",
+    hero_sub:"NetMon est un outil de drive-test complet dans votre poche : mesure live 4G/5G, cartes de couverture, capture RRC du modem (root), et rapports pro en PDF, KML et Excel — sans matériel coûteux.",
+    hero_cta1:"⬇ Télécharger l'essai", hero_cta2:"Voir les fonctions",
+    chip1:"<b>LTE</b> · CA · voisins", chip2:"<b>5G NSA</b> · PCI/ARFCN", chip3:"<b>RRC / NAS</b> root", chip4:"Rapport <b>PDF + IA</b>",
+    ph_rsrp:"RSRP · cellule active", ph_tech:"Technologie", ph_ta:"TA ≈ distance", ph_ta_val:"3 · ~234 m", ph_rec:"Enregistrement", ph_rec_val:"● enregistre le trajet…",
+    feat_eyebrow:"Fonctions", feat_h2:"Tout ce dont un ingénieur radio a besoin, dans une seule app", feat_lead:"Mesure précise, analyse intelligente et rapports prêts à livrer — directement du terrain.",
+    f1t:"Mesure live", f1d:"Tableau en direct : puissance du signal, SINR, voisins, CA et 5G NSA, avec double SIM.",
+    f2t:"Cartes & couverture", f2d:"Trajet coloré par signal ou band, base de pylônes, et audits PCI, azimut et couverture.",
+    f3t:"Capture RRC/NAS (root)", f3d:"Lecture directe des messages du modem via diag — décodage RRC, NAS et cause de coupure d'appel (RLF/T304).",
+    f4t:"Rapports professionnels", f4d:"Export CSV, KML et Excel et un rapport PDF avec explication par IA — prêt pour le client.",
+    f5t:"Verrouillage Band / RAT", f5d:"Fixez l'app sur un band ou une techno précise pour un test précis par couche (root).",
+    f6t:"Comparaison avant/après", f6d:"Comparez deux trajets sur la même route : tableau KPI, carte des écarts et pires points en PDF.",
+    f7t:"Carte limitée en uplink", f7d:"Où le téléphone atteint sa puissance d'émission max (uplink-limited) — un souci invisible en couverture downlink.",
+    f8t:"Suggestion du meilleur Band", f8d:"D'un seul enregistrement : quel band verrouiller pour le débit et lequel pour la couverture, avec une carte par band.",
+    f9t:"Questions-réponses IA", f9d:"Posez une question sur votre enregistrement en arabe ou en anglais et obtenez une réponse tirée de vos données. Cette fonction fonctionne dans des limites mensuelles liées à votre licence, sans aucune clé à saisir ; vous pouvez ajouter votre propre clé API (Anthropic, OpenAI ou Google) pour plus d'usage ou pour l'option Claude.",
+    shots_eyebrow:"Captures de l'app", shots_h2:"NetMon à l'œuvre", shots_lead:"De vraies captures du téléphone pendant la mesure et l'enregistrement — une UI claire et des données précises.",
+    s1t:"Vue live", s1s:"RSRP · B3 · 5G NSA n78 · voisins · CA", s2t:"Carte de couverture", s2s:"Trajet coloré par signal + base de pylônes",
+    s3t:"Signalisation RRC / NAS", s3s:"Capture live du modem avec compteurs et filtres", s4t:"Voisins & conflit PCI", s4s:"Comparaison des cellules et détection automatique de conflit PCI",
+    s5t:"Journal d'événements", s6t:"Rapports & export",
+    how_eyebrow:"Comment ça marche", how_h2:"De la route au rapport en 3 étapes", how_lead:"Sans longue formation ni matériel — ouvrez, enregistrez, analysez.",
+    h1t:"Enregistrez en roulant", h1d:"Lancez l'enregistrement et parcourez la zone. NetMon capte signal, position et événements automatiquement, plus le RRC si le root est activé.",
+    h2t:"Analysez cartes & rapports", h2d:"Voyez la couverture, les pires cellules, le handover, l'uplink et le meilleur band — tout sur une carte claire.",
+    h3t:"Exportez & améliorez", h3d:"Générez PDF/KML/Excel, partagez-le avec le client, et appliquez les améliorations sur site en confiance.",
+    pr_eyebrow:"Tarifs", pr_h2:"Commencez gratuitement, passez pro au besoin", pr_lead:"Un essai complet de 14 jours sans limites. Ensuite, activez avec une clé de licence liée à votre téléphone. Paiement via BaridiMob ou USDT, ou par carte Visa / Mastercard en USD.",
+    pf_name:"Gratuit", pf_price:"0 <small>toujours</small>", pf_note:"Pour débuter et un usage léger", pf_l1:"Vue live", pf_l2:"Carte de base", pf_l3:"Enregistrement & rapports", pf_l4:"Capture RRC (root)", pf_btn:"Télécharger gratuit",
+    pm_tag:"Le plus demandé", pm_name:"Pro — Mensuel", pm_price:"3000 DA <small>/ mois</small>", pm_note:"≈ 15$/mois · toutes les fonctions, clé liée au téléphone", pm_l1:"Toutes les fonctions d'enregistrement et rapports", pm_l2:"RRC/NAS et verrouillage Band (root)", pm_l3:"Comparaison, uplink, meilleur band", pm_l4:"Rapport PDF + explication IA", pm_btn:"🤖 Acheter via le bot", pm_card:"💳 Visa / Mastercard — 15$",
+    py_name:"Pro — Annuel", py_price:"30000 DA <small>/ an</small>", py_note:"≈ 150$/an · 2 mois offerts vs mensuel", py_l1:"Toutes les fonctions du plan Pro", py_l2:"Économie vs mensuel", py_l3:"Support prioritaire", py_l4:"Mises à jour toute l'année", py_btn:"🤖 Acheter via le bot", py_card:"💳 Visa / Mastercard — 150$",
+    pr_small:"La clé est liée au téléphone pour protéger la licence, et vous pouvez la transférer vers un autre téléphone deux fois par mois. En payant par Visa / Mastercard en USD (via Freemius), la clé de licence arrive par e-mail : copiez-la entièrement et collez-la dans NetMon → Activer la licence. Le tarif final sera confirmé au lancement.",
+    dl_h2:"Téléchargez NetMon maintenant", dl_p:"L'essai est disponible pour Android (12+). Certaines fonctions avancées (RRC, verrouillage Band) nécessitent le root.", dl_btn1:"⬇ Télécharger l'APK", dl_btn2:"Rejoindre la liste d'essai", dl_small:"Pour installer : activez « Installer depuis des sources inconnues », puis ouvrez le fichier. L'app pèse environ 8 Mo.", dl_ver:"Version 405 · 14 décembre 2026",
+    bot_h:"🤖 Obtenez votre clé tout de suite via notre bot Telegram", bot_p:"Choisissez une offre, payez par BaridiMob ou USDT, et la clé arrive dans Telegram. Pour payer par Visa / Mastercard en USD, utilisez le bouton sous chaque offre ; la clé arrive par e-mail.", bot_btn:"Ouvrir @NetMonDZ_bot", ct_bot:"Bot Telegram",
+    ct_eyebrow:"Contact", ct_h2:"Une question ou une idée ?", ct_lead:"Contactez-nous pour l'essai, un partenariat ou un support technique. Réponse généralement sous un jour ouvré.", ct_btn:"📧 Écrivez-nous", ct_email:"E-mail", ct_phone:"Téléphone", ct_loc:"Localisation", ct_loc_val:"Alger, Algérie",
+    foot_copy:"© 2026 NetMon · développé par BEDIAF AHMED · tous droits réservés", foot_top:"↑ Haut", foot_privacy:"Confidentialité", foot_terms:"Conditions d'utilisation", foot_method:"Méthodologie",
+    faq_eyebrow:"Questions et réponses", faq_h2:"Les questions que posent les ingénieurs", q1:"L'application nécessite-t-elle le root ?", a1:"Non. La mesure en direct, la carte, l'enregistrement et les rapports fonctionnent sans root. Les messages RRC et NAS, le verrouillage de cellule et de bande nécessitent le root sur un téléphone à puce Qualcomm.", q2:"Sur quels téléphones fonctionne-t-elle ?", a2:"Android 12 et versions ultérieures. Elle a été testée sur le terrain avec les Galaxy Z Fold4, Galaxy S22 Ultra et Galaxy F23, tous à puce Snapdragon. Sur les autres puces, la mesure, la carte et les rapports devraient fonctionner, mais nous ne les avons pas encore testés sur le terrain ; l'essai gratuit vous permet de vérifier sur votre téléphone.", q3:"Qu'est-ce qui reste gratuit après l'essai ?", a3:"La vue en direct et la carte restent gratuites. Le reste nécessite un abonnement, et vos enregistrements et rapports précédents restent sur votre téléphone.", q4:"Comment payer et recevoir ma clé ?", a4:"Via le bot Telegram @NetMonDZ_bot : choisissez l'abonnement, payez par BaridiMob ou USDT, et la clé vous est envoyée sur Telegram. Ou payez par Visa / Mastercard en USD depuis la section des tarifs ; la clé arrive par e-mail.", q5:"Et si je change de téléphone ?", a5:"Écrivez-nous depuis le compte utilisé pour le paiement. Après vérification, nous libérons l'ancien téléphone, vous saisissez la même clé sur le nouveau et la date d'expiration ne change pas. C'est possible deux fois par mois.", q6:"L'abonnement inclut-il l'analyse par IA ?", a6:"Oui — l'application inclut une analyse par IA intégrée, dans des limites mensuelles liées à votre licence, sans aucune clé à saisir. Pour aller plus loin, ou pour l'option Claude, vous pouvez ajouter votre propre clé API (Anthropic, OpenAI ou Google), facturée directement par ce fournisseur.", q7:"Où sont conservés mes enregistrements ?", a7:"Sur votre téléphone. Lorsque vous utilisez l'analyse par IA, des données de votre enregistrement sont envoyées au fournisseur que vous avez choisi avec votre clé ; lorsque vous comparez deux téléphones en direct, les mesures en direct passent par notre serveur relais.",
+    q8:"Puis-je ouvrir un enregistrement sur iPhone ou sur ordinateur ?", a8:"Oui. Ouvrez le <a href=\"/viewer\" style=\"color:var(--accent);font-weight:700\">lecteur d'enregistrements</a> dans n'importe quel navigateur et choisissez le fichier CSV enregistré par l'application : vous obtenez la carte, le trajet, le résumé et les événements. Le fichier est traité dans votre navigateur et n'est pas envoyé. L'enregistrement lui-même se fait avec un téléphone Android."
+  }
+};
+(function(){
+  var DIR = {ar:"rtl", en:"ltr", fr:"ltr"};
+  function apply(lang){
+    var dict = I18N[lang] || I18N.ar;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = DIR[lang] || "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    var vl = document.getElementById("viewerLink");
+    if (vl) { var vt = dict.nav_viewer || I18N.ar.nav_viewer; vl.title = vt; vl.setAttribute("aria-label", vt); }
+    document.querySelectorAll(".langsw button").forEach(function(b){
+      b.classList.toggle("on", b.getAttribute("data-lang") === lang);
+    });
+    try { localStorage.setItem("netmon_lang", lang); } catch(e){}
+  }
+  var saved = "ar";
+  try { saved = localStorage.getItem("netmon_lang") || "ar"; } catch(e){}
+  document.querySelectorAll(".langsw button").forEach(function(b){
+    b.addEventListener("click", function(){ apply(b.getAttribute("data-lang")); });
+  });
+  apply(saved);
+  // The version line follows version.json, so a new release needs no change to this page.
+  try {
+    fetch("version.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      var v = j && parseInt(j.latest, 10);
+      if (!v || v < 1) return;
+      var M = {ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+               en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+               fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]};
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(j.date || ""));
+      function day(l){ return m && M[l][+m[2]-1] ? " · " + (+m[3]) + " " + M[l][+m[2]-1] + " " + m[1] : ""; }
+      I18N.ar.dl_ver = "الإصدار " + v + day("ar");
+      I18N.en.dl_ver = "Version " + v + day("en");
+      I18N.fr.dl_ver = "Version " + v + day("fr");
+      apply(document.documentElement.lang || saved);
+    }).catch(function(){});
+  } catch(e){}
+})();
+</script>
+
+</body>
+</html>

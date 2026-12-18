@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetMon — منهجية القياس / Measurement methodology</title>
+<meta name="description" content="NetMon: مصدر كل مؤشر وحدوده — RSRP وRSRQ وSINR وRRC/NAS وTiming Advance والموقع والإنتاجية. Source and limits of every NetMon metric.">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  :root{--bg:#0b1020;--bg2:#0f1630;--card:#141c38;--line:#223056;--ink:#e8ecf5;--mut:#9fb0d6;--acc:#6366f1;--cy:#3dd6f5;--ok:#34d399;--warn:#f0b24b}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b1020,#0d1328);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+  .brand .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--cy));display:grid;place-items:center;color:#fff;font-weight:900}
+  .brand small{display:block;font-weight:600;font-size:12px;color:var(--mut)}
+  .tools{display:flex;gap:8px;align-items:center}
+  a.home{color:var(--cy);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:7px 12px;border-radius:10px}
+  .langsw button{background:#101a38;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:13px;cursor:pointer}
+  .langsw button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  h1{font-size:25px;margin:6px 0 4px}
+  .lead{color:var(--mut);margin:0 0 20px;font-size:15px}
+  h2{font-size:18px;margin:26px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:start}
+  th{background:#101a38;color:var(--cy);font-weight:700}
+  td.lim{color:var(--warn)}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:14px 0;font-size:14px;color:var(--mut)}
+  .note b{color:var(--ink)}
+  code{background:#101a38;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+  [data-lang]{display:none}
+  html[lang="ar"] [data-lang="ar"]{display:block}
+  html[lang="en"] [data-lang="en"]{display:block}
+  html[lang="en"]{direction:ltr}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https://us.i.posthog.com',capture_pageview:true,autocapture:true});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot">N</span><span>NetMon<small>منهجية القياس · Measurement methodology</small></span></div>
+    <div class="tools">
+      <a class="home" href="/">الرئيسية / Home</a>
+      <span class="langsw"><button data-set="ar" class="on">العربية</button><button data-set="en">English</button></span>
+    </div>
+  </header>
+
+  <!-- ====================== ARABIC (MSA) ====================== -->
+  <section data-lang="ar">
+    <h1>منهجية القياس في NetMon</h1>
+    <p class="lead">هذه الصفحة تشرح، بصدق، مصدر كل مؤشر يعرضه التطبيق وحدوده. الهدف أن يعرف المهندس من أين يأتي الرقم ومتى يُوثَق به ومتى لا.</p>
+
+    <h2>1. مؤشرات الإشارة (LTE / 4G)</h2>
+    <table>
+      <tr><th>المؤشر</th><th>المصدر</th><th>الحدود</th></tr>
+      <tr><td>RSRP, RSRQ, RSSI</td><td>واجهات أندرويد للراديو (TelephonyManager / SignalStrength)، وهي قراءات مودم الهاتف.</td><td class="lim">قيمة <code>-201</code> تعني «لا خدمة» وليست مستوى.</td></tr>
+      <tr><td>SINR</td><td>واجهة أندرويد؛ وتُشتقّ من المودم عند توفّر الجذر.</td><td class="lim">تُعلَّم قراءات SINR غير الموثوقة بعلامة «suspect» ولا تدخل المتوسط؛ على بعض الهواتف تُكرَّر قراءة محتجَزة أثناء تحرّك الإشارة، ويستثنيها NetMon.</td></tr>
+      <tr><td>CQI, Rank, PUSCH, Pathloss</td><td>سجل المودم (DIAG) عند تشغيل الالتقاط بالجذر فقط.</td><td class="lim">غير متوفّرة بدون جذر؛ قيم PUSCH خارج النطاق المعقول تُعامَل كمفقودة.</td></tr>
+    </table>
+
+    <h2>2. الجيل الخامس (5G NSA)</h2>
+    <table>
+      <tr><th>المؤشر</th><th>المصدر</th><th>الحدود</th></tr>
+      <tr><td>SS-RSRP, SS-RSRQ, SS-SINR, PCI, NR-ARFCN, band</td><td>واجهات أندرويد؛ وعند ترجيعها أصفاراً (مثل بعض هواتف سامسونغ) تُقرأ عبر Qualcomm DIAG.</td><td class="lim">الالتقاط العميق لـ5G يعمل على شرائح Qualcomm؛ لا توجد هوية خلية NR في صف القياس العادي.</td></tr>
+      <tr><td>دورة حياة خلية NR الثانوية (SCG): إضافة/إطلاق/فشل</td><td>تسجيل RRC (جذر): تُقرأ من قيمة حقل <code>nr-config</code> نفسه.</td><td class="lim">تتطلّب التقاط RRC مُشغّلاً أثناء الجولة.</td></tr>
+    </table>
+
+    <h2>3. رسائل الإشارات RRC / NAS</h2>
+    <table>
+      <tr><th>المؤشر</th><th>المصدر</th><th>الحدود</th></tr>
+      <tr><td>فكّ ترميز RRC وNAS وSIP وL2</td><td>سجل المودم (DIAG على Qualcomm، سجل المورّد على MediaTek) مُفكَّك وفق مواصفات 3GPP‏ (TS 36.331 لـRRC، TS 24.301 لـNAS) وRFC لـSIP.</td><td class="lim">تتطلّب الجذر؛ تُعرَض الحقول حين تُؤكَّد مقابل المواصفة أو مقابل التقاطات حقيقية، ولا تُخمَّن إزاحات بايت.</td></tr>
+    </table>
+
+    <h2>4. التقديم الزمني (Timing Advance) والمسافة</h2>
+    <div class="note"><b>تنبيه مهم:</b> على بعض الهواتف ترجع واجهة أندرويد قيمة TA تساوي صفراً في كل قراءة، وهي <b>ليست مسافة</b>. لذلك لا يستعمل NetMon قيمة TA من الواجهة كمسافة، ويعرضها «غير موثوقة». المسافة الموثوقة تُقرأ من سجل النفاذ العشوائي للمودم (<code>0xB167 / 0xB168</code>) عند توفّر الجذر.</div>
+
+    <h2>5. الموقع والهوية</h2>
+    <table>
+      <tr><th>المؤشر</th><th>المصدر</th><th>الحدود</th></tr>
+      <tr><td>خط الطول والعرض ودقّة GPS</td><td>مُستقبِل GPS في الهاتف.</td><td class="lim">تُستبعَد الصفوف بلا تثبيت موقع أو بدقّة أسوأ من 30 م في أي تحليل مكاني.</td></tr>
+      <tr><td>eNB, CI, TAC, band, EARFCN, PCI</td><td>واجهات أندرويد.</td><td class="lim">الـPCI يُعاد استعماله بين المواقع، فلا يُعامَل كهوية برج؛ الهوية تُحسم بـeNB / CI.</td></tr>
+      <tr><td>مسافة البرج والزاوية عن المحور (<code>site_dist_m</code>, <code>off_axis_deg</code>)</td><td>تُحسَب من ملف الأبراج الذي يدخله المستخدم بنفسه.</td><td class="lim">دقّتها رهن دقّة ملف الأبراج (الموقع والسمت).</td></tr>
+    </table>
+
+    <h2>6. الإنتاجية والمقارنة</h2>
+    <table>
+      <tr><th>المؤشر</th><th>المصدر</th><th>الحدود</th></tr>
+      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>اختبار نشط (طلب HTTPS صغير) يُشغَّل عند الطلب أو تلقائياً ضمن ميزانية بيانات.</td><td class="lim">يستهلك بيانات؛ يُقاس فقط حين يُشغَّل.</td></tr>
+      <tr><td>مقارنة بالرحلة السابقة</td><td>مطابقة مربّعات 30 م على نفس المسار بين تسجيلين حفظهما التطبيق.</td><td class="lim">لا تصحّ إلا بنفس الهاتف ونفس المتعامل/الشريحة ونفس الظروف؛ تقول «أفضل/أسوأ» لا «لماذا».</td></tr>
+    </table>
+
+    <div class="note">NetMon لا يعرض قيمة مُخمَّنة كأنها مقيسة. حين لا تكفي البيانات للحسم، يقول ذلك صراحةً. التحليل بالذكاء الاصطناعي يعمل ضمن حدود شهرية مرتبطة بالرخصة دون إدخال مفتاح، ويمكن إضافة مفتاح خاص للمزيد أو لخيار Claude.</div>
+
+    <p class="foot">صفحة حيّة تُحدَّث مع التطبيق. سيُضاف لاحقاً قسم «مقارنة ميدانية بأداة مرجعية» على نفس الهاتف وبنفس الظروف.</p>
+  </section>
+
+  <!-- ====================== ENGLISH ====================== -->
+  <section data-lang="en">
+    <h1>NetMon measurement methodology</h1>
+    <p class="lead">This page explains, honestly, where every metric the app shows comes from and what its limits are. The aim is that an engineer knows the source of each number and when to trust it.</p>
+
+    <h2>1. Signal metrics (LTE / 4G)</h2>
+    <table>
+      <tr><th>Metric</th><th>Source</th><th>Limits</th></tr>
+      <tr><td>RSRP, RSRQ, RSSI</td><td>Android radio APIs (TelephonyManager / SignalStrength) — the phone modem's own readings.</td><td class="lim">A value of <code>-201</code> means "no service", not a level.</td></tr>
+      <tr><td>SINR</td><td>Android API; derived from the modem when rooted.</td><td class="lim">Unreliable SINR readings are flagged "suspect" and excluded from the average; some phones repeat a held reading while the signal moves, which NetMon excludes.</td></tr>
+      <tr><td>CQI, Rank, PUSCH, Pathloss</td><td>Modem log (DIAG), only when root capture is running.</td><td class="lim">Not available without root; out-of-range PUSCH values are treated as missing.</td></tr>
+    </table>
+
+    <h2>2. 5G (NSA)</h2>
+    <table>
+      <tr><th>Metric</th><th>Source</th><th>Limits</th></tr>
+      <tr><td>SS-RSRP, SS-RSRQ, SS-SINR, PCI, NR-ARFCN, band</td><td>Android APIs; when they return zeros (e.g. some Samsung phones) the values are read via Qualcomm DIAG.</td><td class="lim">Deep 5G capture runs on Qualcomm chipsets; there is no NR cell identity in the normal measurement row.</td></tr>
+      <tr><td>NR secondary-cell (SCG) lifecycle: add / release / fail</td><td>RRC capture (root): read from the <code>nr-config</code> field's own value.</td><td class="lim">Requires an RRC capture running during the drive.</td></tr>
+    </table>
+
+    <h2>3. RRC / NAS signalling</h2>
+    <table>
+      <tr><th>Metric</th><th>Source</th><th>Limits</th></tr>
+      <tr><td>RRC, NAS, SIP and L2 decoding</td><td>Modem log (DIAG on Qualcomm, vendor log on MediaTek) decoded against 3GPP specs (TS 36.331 for RRC, TS 24.301 for NAS) and the RFCs for SIP.</td><td class="lim">Requires root; fields are shown when confirmed against the spec or real captures — byte offsets are never guessed.</td></tr>
+    </table>
+
+    <h2>4. Timing Advance and distance</h2>
+    <div class="note"><b>Important:</b> on some phones the Android API returns a TA of zero on every reading — this is <b>not a distance</b>. NetMon therefore does not use the API TA as a distance and shows it as "not trusted". The trusted distance is read from the modem's random-access log (<code>0xB167 / 0xB168</code>) when root is available.</div>
+
+    <h2>5. Position and identity</h2>
+    <table>
+      <tr><th>Metric</th><th>Source</th><th>Limits</th></tr>
+      <tr><td>Latitude, longitude, GPS accuracy</td><td>The phone's GPS receiver.</td><td class="lim">Rows with no fix, or accuracy worse than 30 m, are dropped from any spatial analysis.</td></tr>
+      <tr><td>eNB, CI, TAC, band, EARFCN, PCI</td><td>Android APIs.</td><td class="lim">PCI is reused across sites, so it is not treated as a tower identity; identity is decided by eNB / CI.</td></tr>
+      <tr><td>Tower distance and off-axis angle (<code>site_dist_m</code>, <code>off_axis_deg</code>)</td><td>Computed from the towers file the user enters.</td><td class="lim">As accurate as the towers file (position and azimuth) allows.</td></tr>
+    </table>
+
+    <h2>6. Throughput and comparison</h2>
+    <table>
+      <tr><th>Metric</th><th>Source</th><th>Limits</th></tr>
+      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>Active test (a small HTTPS request) run on demand or automatically within a data budget.</td><td class="lim">Uses data; measured only when run.</td></tr>
+      <tr><td>Comparison with the previous trip</td><td>Matching 30 m squares on the same route between two recordings the app saved.</td><td class="lim">Only valid with the same phone, the same operator/SIM and the same conditions; it says "better/worse", not "why".</td></tr>
+    </table>
+
+    <div class="note">NetMon never shows an estimated value as if it were measured. When the data cannot decide, it says so. The AI analysis runs within monthly limits tied to the license with no key to enter; you can add your own key for more usage or the Claude option.</div>
+
+    <p class="foot">A living page, updated with the app. A "field comparison against a reference tool" section — same phone, same conditions — will be added later.</p>
+  </section>
+</div>
+
+<script>
+  (function(){
+    function set(l){
+      document.documentElement.lang = l;
+      document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
+      document.querySelectorAll(".langsw button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-set")===l); });
+      try{ localStorage.setItem("netmon_lang", l); }catch(e){}
+    }
+    var saved="ar"; try{ saved=localStorage.getItem("netmon_lang")||"ar"; }catch(e){}
+    document.querySelectorAll(".langsw button").forEach(function(b){
+      b.addEventListener("click", function(){ set(b.getAttribute("data-set")); });
+    });
+    set(saved);
+  })();
+</script>
+</body>
+</html>

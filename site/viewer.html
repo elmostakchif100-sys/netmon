@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="app-icon.png">
+<title>NetMon — عارض التسجيلات</title>
+<meta name="description" content="افتح تسجيل NetMon (ملف CSV) في المتصفح: الخريطة والمسار والملخّص والأحداث. يُعالَج الملف في جهازك ولا يُرفع.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#0b1020;--bg2:#0f1630;--card:#141c38;--ink:#eef1fb;--mut:#9aa6cf;--line:#263156;--brand:#6366f1;--brand2:#8b5cf6;--accent:#22d3ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:1000}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.brand img{width:36px;height:36px;border-radius:9px}
+.langsw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.langsw button{background:transparent;color:var(--mut);border:0;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.langsw button.on{background:var(--brand);color:#fff}
+h1{font-size:30px;line-height:1.3;margin:28px 0 6px}
+.sub{color:var(--mut);margin:0 0 18px}
+.drop{border:2px dashed var(--line);border-radius:18px;background:var(--card);padding:28px 20px;text-align:center}
+.drop.over{border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.priv{color:var(--mut);font-size:14px;margin-top:12px}
+.err{color:#f87171;font-weight:700;margin-top:12px}
+#out{display:none;margin-top:22px}
+.fname{color:var(--mut);font-size:14px;direction:ltr;text-align:start;word-break:break-all}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card .k{color:var(--mut);font-size:13px}
+.card .v{font-size:22px;font-weight:800;direction:ltr;text-align:start;white-space:nowrap}
+.card .s{color:var(--mut);font-size:12px;direction:ltr;text-align:start}
+h2{font-size:20px;margin:26px 0 10px}
+#map{height:460px;border-radius:14px;border:1px solid var(--line);background:#1b2340;z-index:1}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--accent);color:#06202a;border-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:13px;color:var(--mut);direction:ltr}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+#chart{width:100%;height:200px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--mut);font-weight:700}
+td.n{direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:6px}
+.barrow{display:grid;grid-template-columns:110px 1fr 52px;gap:8px;align-items:center;font-size:13px;direction:ltr}
+.barrow .t{height:12px;background:#0f1630;border-radius:6px;overflow:hidden}
+.barrow .t b{display:block;height:100%}
+.ev{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ev div{padding:8px 12px;border-bottom:1px solid var(--line);font-size:14px;direction:ltr;text-align:left}
+.ev div span{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:10px}
+.note{color:var(--mut);font-size:13px;margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0;color:var(--mut);font-size:14px}
+.leaflet-container{font-family:inherit}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https://us.i.posthog.com',capture_pageview:true,autocapture:true});
+</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="/"><img src="app-icon.png" alt="NetMon"><span>NetMon</span></a>
+  <div class="langsw" role="group" aria-label="Language">
+    <button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <h1 data-i18n="h1">عارض تسجيلات NetMon</h1>
+  <p class="sub" data-i18n="sub">افتح تسجيلاً (ملف CSV) من تطبيق NetMon لترى الخريطة والمسار والملخّص والأحداث، على أي جهاز.</p>
+
+  <div class="drop" id="drop">
+    <label class="btn" for="file" data-i18n="pick">اختر ملف التسجيل (CSV)</label>
+    <input id="file" type="file" accept=".csv,text/csv,text/plain" hidden>
+    <div class="priv" data-i18n="priv">يُعالَج الملف داخل متصفحك. لا يُرفع إلى أي خادم.</div>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+
+  <section id="out">
+    <div class="fname" id="fname"></div>
+    <div class="cards" id="cards"></div>
+
+    <h2 data-i18n="h_map">المسار على الخريطة</h2>
+    <div class="tools" id="metricTools"></div>
+    <div id="map"></div>
+    <div class="legend" id="legend"></div>
+    <div class="note" id="mapNote"></div>
+
+    <h2 data-i18n="h_chart">مستوى الإشارة عبر الزمن</h2>
+    <canvas id="chart" width="1080" height="200"></canvas>
+
+    <h2 data-i18n="h_share">توزيع مستوى RSRP</h2>
+    <div class="bars" id="share"></div>
+
+    <h2 data-i18n="h_cells">خلايا 4G (LTE)</h2>
+    <table><thead><tr><th>PCI</th><th>EARFCN</th><th data-i18n="c_share">الحصة</th><th data-i18n="c_avg">متوسط RSRP</th></tr></thead><tbody id="cells"></tbody></table>
+
+    <div id="nrsec" style="display:none">
+    <h2 data-i18n="h_nrcells">خلايا 5G (NR)</h2>
+    <table><thead><tr><th>PCI</th><th>NR-ARFCN</th><th data-i18n="c_share">الحصة</th><th data-i18n="c_avgnr">متوسط SS-RSRP</th></tr></thead><tbody id="nrcells"></tbody></table>
+    </div>
+
+    <h2><span data-i18n="h_ev">الأحداث</span> <span id="evCount" style="color:var(--mut);font-size:15px"></span></h2>
+    <div class="tools" id="evTools"></div>
+    <div class="ev" id="events"></div>
+    <div class="note" data-i18n="note">الأرقام محسوبة من صفوف LTE في الملف. المسافة تقريبية (من نقاط GPS بدقة 30 متراً أو أفضل). تقرير PDF الكامل يُنتَج داخل التطبيق.</div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 NetMon · <span data-i18n="foot">تطوير BEDIAF AHMED</span> · <a href="/" style="color:var(--accent)">netmondz.com</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+/* ---------- texts ---------- */
+const I18N = {
+  ar: { title:"NetMon — عارض التسجيلات", h1:"عارض تسجيلات NetMon",
+    sub:"افتح تسجيلاً (ملف CSV) من تطبيق NetMon لترى الخريطة والمسار والملخّص والأحداث، على أي جهاز.",
+    pick:"اختر ملف التسجيل (CSV)", priv:"يُعالَج الملف داخل متصفحك. لا يُرفع إلى أي خادم.",
+    h_map:"المسار على الخريطة", h_chart:"مستوى الإشارة عبر الزمن", h_share:"توزيع مستوى RSRP", h_cells:"خلايا 4G (LTE)", h_nrcells:"خلايا 5G (NR)", c_avgnr:"متوسط SS-RSRP", k_nrrsrp:"متوسط SS-RSRP (5G)", nr_n:"قراءة", h_ev:"الأحداث",
+    c_share:"الحصة", c_avg:"متوسط RSRP", foot:"تطوير BEDIAF AHMED",
+    note:"الأرقام محسوبة من صفوف LTE في الملف. المسافة تقريبية (من نقاط GPS بدقة 30 متراً أو أفضل). تقرير PDF الكامل يُنتَج داخل التطبيق.",
+    k_dur:"المدة", k_dist:"المسافة", k_read:"قراءات LTE", k_rsrp:"متوسط RSRP", k_sinr:"متوسط SINR", k_nr:"زمن 5G NSA", k_3g:"زمن 3G/2G", k_ev:"الأحداث",
+    minmax:"أدنى / أعلى", all:"الكل", noGps:"لا توجد نقاط GPS في هذا التسجيل، فلا تُعرض الخريطة.", pts:"نقطة على الخريطة",
+    e_notcsv:"هذا ليس ملف تسجيل NetMon: الأعمدة time و rsrp غير موجودة.", e_empty:"الملف لا يحتوي على قراءات.", e_read:"تعذّرت قراءة الملف.", e_big:"الملف أكبر من 30 ميغابايت.",
+    f_ho:"تغيّر خلية LTE", f_nr:"تغيّر خلية 5G", f_sig:"تفاصيل handover", f_net:"تغيّر الشبكة", f_pp:"Ping-pong", f_mac:"RACH", f_call:"المكالمات", f_other:"أخرى" },
+  en: { title:"NetMon — recording viewer", h1:"NetMon recording viewer",
+    sub:"Open a recording (CSV file) from the NetMon app to see the map, route, summary and events, on any device.",
+    pick:"Choose the recording file (CSV)", priv:"The file is processed inside your browser. It is not uploaded to any server.",
+    h_map:"Route on the map", h_chart:"Signal level over time", h_share:"RSRP level share", h_cells:"4G cells (LTE)", h_nrcells:"5G cells (NR)", c_avgnr:"Average SS-RSRP", k_nrrsrp:"Average SS-RSRP (5G)", nr_n:"readings", h_ev:"Events",
+    c_share:"Share", c_avg:"Average RSRP", foot:"Built by BEDIAF AHMED",
+    note:"Figures are computed from the LTE rows of the file. Distance is approximate (from GPS points with 30 m accuracy or better). The full PDF report is made inside the app.",
+    k_dur:"Duration", k_dist:"Distance", k_read:"LTE readings", k_rsrp:"Average RSRP", k_sinr:"Average SINR", k_nr:"Time with 5G NSA", k_3g:"Time on 3G/2G", k_ev:"Events",
+    minmax:"min / max", all:"All", noGps:"This recording has no GPS points, so no map is shown.", pts:"points on the map",
+    e_notcsv:"This is not a NetMon recording: the columns time and rsrp are missing.", e_empty:"The file holds no readings.", e_read:"The file could not be read.", e_big:"The file is larger than 30 MB.",
+    f_ho:"LTE cell changes", f_nr:"5G cell changes", f_sig:"Handover details", f_net:"Network change", f_pp:"Ping-pong", f_mac:"RACH", f_call:"Calls", f_other:"Other" },
+  fr: { title:"NetMon — lecteur d'enregistrements", h1:"Lecteur d'enregistrements NetMon",
+    sub:"Ouvrez un enregistrement (fichier CSV) de l'application NetMon pour voir la carte, le trajet, le résumé et les événements, sur n'importe quel appareil.",
+    pick:"Choisir le fichier d'enregistrement (CSV)", priv:"Le fichier est traité dans votre navigateur. Il n'est envoyé à aucun serveur.",
+    h_map:"Trajet sur la carte", h_chart:"Niveau du signal dans le temps", h_share:"Répartition du niveau RSRP", h_cells:"Cellules 4G (LTE)", h_nrcells:"Cellules 5G (NR)", c_avgnr:"SS-RSRP moyen", k_nrrsrp:"SS-RSRP moyen (5G)", nr_n:"mesures", h_ev:"Événements",
+    c_share:"Part", c_avg:"RSRP moyen", foot:"Développé par BEDIAF AHMED",
+    note:"Les chiffres sont calculés à partir des lignes LTE du fichier. La distance est approximative (points GPS d'une précision de 30 m ou mieux). Le rapport PDF complet est produit dans l'application.",
+    k_dur:"Durée", k_dist:"Distance", k_read:"Mesures LTE", k_rsrp:"RSRP moyen", k_sinr:"SINR moyen", k_nr:"Temps en 5G NSA", k_3g:"Temps en 3G/2G", k_ev:"Événements",
+    minmax:"min / max", all:"Tout", noGps:"Cet enregistrement ne contient aucun point GPS : la carte n'est pas affichée.", pts:"points sur la carte",
+    e_notcsv:"Ce n'est pas un enregistrement NetMon : les colonnes time et rsrp sont absentes.", e_empty:"Le fichier ne contient aucune mesure.", e_read:"Le fichier n'a pas pu être lu.", e_big:"Le fichier dépasse 30 Mo.",
+    f_ho:"Changements de cellule LTE", f_nr:"Changements 5G", f_sig:"Détails handover", f_net:"Changement de réseau", f_pp:"Ping-pong", f_mac:"RACH", f_call:"Appels", f_other:"Autres" }
+};
+let lang = "ar";
+const T = k => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+
+/* ---------- pure logic (also used by the tests) ---------- */
+function parseCsv(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+    else if (c !== "\r") cur += c;
+  }
+  if (cur.length || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+const num = s => { if (s === undefined || s === null) return NaN; const t = String(s).trim(); return t === "" ? NaN : Number(t); };
+function tsOf(s) { const m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d):(\d\d)/.exec(s || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : NaN; }
+function haversine(a, b) { const R = 6371000, r = Math.PI / 180, dy = (b.lat - a.lat) * r, dx = (b.lon - a.lon) * r;
+  const h = Math.sin(dy / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dx / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+const validLevel = v => Number.isFinite(v) && v > -200 && v < 0;
+function eventKind(e) {
+  if (/^Ping-pong/i.test(e)) return "pp";
+  if (/^MAC random access/i.test(e)) return "mac";
+  if (/VoLTE|^Call |CSFB/i.test(e)) return "call";
+  if (/^Network type|^Network change|Fallback|^Started on/i.test(e)) return "net";
+  if (/^Cell change/i.test(e)) {
+    // "Cell change: [LTE pci=A arfcn=B | NR ...] -> [LTE pci=C arfcn=D | NR ...]": an LTE change only when the LTE part differs
+    const m = /\[LTE pci=([^ ]*) arfcn=([^ |\]]*)[^\]]*\]\s*->\s*\[LTE pci=([^ ]*) arfcn=([^ |\]]*)/.exec(e);
+    return m && m[1] === m[3] && m[2] === m[4] ? "nr" : "ho";
+  }
+  if (/^HO\b|Handover|^RRC handover/i.test(e)) return "sig";
+  return "other";
+}
+function analyse(text) {
+  const rows = parseCsv(text.replace(/^﻿/, ""));
+  if (rows.length < 2) return { error: "e_empty" };
+  const head = rows[0].map(h => h.trim().toLowerCase()); const ix = n => head.indexOf(n);
+  const c = { time: ix("time"), lat: ix("lat"), lon: ix("lon"), acc: ix("acc_m"), tech: ix("tech"), pci: ix("pci"), arfcn: ix("arfcn"), rsrp: ix("rsrp"), rsrq: ix("rsrq"), sinr: ix("sinr"), event: ix("event"), net: ix("network") };
+  if (c.time < 0 || c.rsrp < 0) return { error: "e_notcsv" };
+  const lte = [], nr = [], legacy = [], events = []; let t0 = NaN, t1 = NaN;
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i]; if (r.length < 2) continue;
+    const t = tsOf(r[c.time]); if (Number.isFinite(t)) { if (!(t0 <= t)) t0 = Number.isFinite(t0) ? Math.min(t0, t) : t; if (!(t1 >= t)) t1 = Number.isFinite(t1) ? Math.max(t1, t) : t; }
+    const ev = c.event >= 0 ? (r[c.event] || "").trim() : "";
+    const tech = c.tech >= 0 ? (r[c.tech] || "").trim().toUpperCase() : "LTE";
+    if (ev && !tech) { events.push({ t, clock: (r[c.time] || "").slice(11, 19), text: ev, kind: eventKind(ev) }); continue; }
+    const o = { t, clock: (r[c.time] || "").slice(11, 19), lat: num(r[c.lat]), lon: num(r[c.lon]), acc: c.acc >= 0 ? num(r[c.acc]) : NaN,
+      pci: num(r[c.pci]), arfcn: num(r[c.arfcn]), rsrp: num(r[c.rsrp]), rsrq: num(r[c.rsrq]), sinr: num(r[c.sinr]) };
+    if (tech === "LTE") lte.push(o); else if (tech === "NR") nr.push(o); else if (tech) legacy.push(o);
+  }
+  const ok = lte.filter(x => validLevel(x.rsrp));
+  if (!ok.length && !legacy.length) return { error: "e_empty" };
+  const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : NaN;
+  const rs = ok.map(x => x.rsrp), sn = ok.map(x => x.sinr).filter(v => Number.isFinite(v) && v > -30 && v < 60);
+  const gps = lte.concat(legacy).filter(x => Number.isFinite(x.lat) && Number.isFinite(x.lon) && !(x.acc > 30)).sort((a, b) => a.t - b.t);
+  let dist = 0, last = null;
+  for (const p of gps) { if (!last) { last = p; continue; } const d = haversine(last, p); if (d >= 3) { if (d < 2000) dist += d; last = p; } }
+  const buckets = [[-80, 0], [-90, -80], [-100, -90], [-110, -100], [-200, -110]].map(([lo, hi]) => rs.filter(v => v >= lo && v < hi).length);
+  const byCell = new Map();
+  for (const x of ok) { if (!Number.isFinite(x.pci)) continue; const k = x.pci + "/" + x.arfcn; const e = byCell.get(k) || { pci: x.pci, arfcn: x.arfcn, n: 0, sum: 0 }; e.n++; e.sum += x.rsrp; byCell.set(k, e); }
+  const cells = [...byCell.values()].sort((a, b) => b.n - a.n).map(e => ({ pci: e.pci, arfcn: e.arfcn, share: e.n / ok.length, avg: e.sum / e.n }));
+  const nrOk = nr.filter(x => validLevel(x.rsrp)), byNr = new Map();
+  for (const x of nrOk) { if (!Number.isFinite(x.pci)) continue; const k = x.pci + "/" + x.arfcn; const e = byNr.get(k) || { pci: x.pci, arfcn: x.arfcn, n: 0, sum: 0 }; e.n++; e.sum += x.rsrp; byNr.set(k, e); }
+  const nrCells = [...byNr.values()].sort((a, b) => b.n - a.n).map(e => ({ pci: e.pci, arfcn: e.arfcn, share: e.n / nrOk.length, avg: e.sum / e.n }));
+  const lteTimes = new Set(lte.map(x => x.t)), nrTimes = new Set(nr.map(x => x.t).filter(t => lteTimes.has(t)));
+  const secs = new Set(lte.concat(legacy).map(x => x.t).filter(Number.isFinite)).size;
+  return { durationS: Number.isFinite(t0) && Number.isFinite(t1) ? (t1 - t0) / 1000 : NaN, distanceM: dist, readings: ok.length,
+    rsrpAvg: avg(rs), rsrpMin: rs.length ? Math.min(...rs) : NaN, rsrpMax: rs.length ? Math.max(...rs) : NaN, sinrAvg: avg(sn),
+    buckets, cells, nrCells, nrReadings: nrOk.length, nrRsrpAvg: avg(nrOk.map(x => x.rsrp)), nrShare: lteTimes.size ? nrTimes.size / lteTimes.size : 0, legacyShare: secs ? new Set(legacy.map(x => x.t)).size / secs : 0,
+    events, points: ok.filter(x => Number.isFinite(x.lat) && Number.isFinite(x.lon) && !(x.acc > 30)), series: ok };
+}
+const COLORS = ["#22c55e", "#a3e635", "#facc15", "#fb923c", "#ef4444"];
+const SCALES = { rsrp: { lim: [-80, -90, -100, -110], unit: "dBm" }, rsrq: { lim: [-9, -12, -15, -18], unit: "dB" }, sinr: { lim: [20, 13, 5, 0], unit: "dB" } };
+function colorOf(metric, v) { if (!Number.isFinite(v)) return "#64748b"; const l = SCALES[metric].lim; for (let i = 0; i < 4; i++) if (v >= l[i]) return COLORS[i]; return COLORS[4]; }
+function fmtDur(s) { if (!Number.isFinite(s)) return "–"; s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; const p = n => String(n).padStart(2, "0"); return h ? h + ":" + p(m) + ":" + p(x) : m + ":" + p(x) + " min"; }
+function fmtDist(m) { return m >= 1000 ? (m / 1000).toFixed(2) + " km" : Math.round(m) + " m"; }
+
+/* ---------- page ---------- */
+let R = null, map = null, layer = null, metric = "rsrp", evFilter = "all";
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function setLang(l) {
+  lang = I18N[l] ? l : "en"; document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = T("title");
+  document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = T(e.getAttribute("data-i18n")); });
+  document.querySelectorAll(".langsw button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  try { localStorage.setItem("nm_lang", lang); } catch (e) {}
+  if (R) render();
+}
+function showError(key) { $("err").textContent = key ? T(key) : ""; }
+function card(k, v, s) { const c = el("div", "card"); c.append(el("div", "k", k), el("div", "v", v)); if (s) c.append(el("div", "s", s)); return c; }
+function render() {
+  $("out").style.display = "block";
+  const cards = $("cards"); cards.replaceChildren(
+    card(T("k_dur"), fmtDur(R.durationS)), card(T("k_dist"), fmtDist(R.distanceM)), card(T("k_read"), String(R.readings)),
+    card(T("k_rsrp"), Number.isFinite(R.rsrpAvg) ? R.rsrpAvg.toFixed(1) + " dBm" : "–", Number.isFinite(R.rsrpMin) ? T("minmax") + " " + R.rsrpMin + " / " + R.rsrpMax : ""),
+    card(T("k_sinr"), Number.isFinite(R.sinrAvg) ? R.sinrAvg.toFixed(1) + " dB" : "–"),
+    card(T("k_nr"), Math.round(R.nrShare * 100) + " %"),
+    ...(R.nrReadings ? [card(T("k_nrrsrp"), R.nrRsrpAvg.toFixed(1) + " dBm", R.nrReadings + " " + T("nr_n"))] : []), card(T("k_3g"), Math.round(R.legacyShare * 100) + " %"), card(T("k_ev"), String(R.events.length)));
+  const mt = $("metricTools"); mt.replaceChildren(...["rsrp", "rsrq", "sinr"].map(m => { const b = el("button", "chip" + (m === metric ? " on" : ""), m.toUpperCase()); b.type = "button"; b.onclick = () => { metric = m; render(); }; return b; }));
+  drawMap(); drawLegend(); drawChart(); drawShare(); drawCells(); drawEvents();
+}
+function drawLegend() { const l = SCALES[metric].lim, u = SCALES[metric].unit, names = ["≥ " + l[0], l[1] + " … " + l[0], l[2] + " … " + l[1], l[3] + " … " + l[2], "< " + l[3]];
+  $("legend").replaceChildren(...names.map((n, i) => { const s = el("span"); const d = el("i"); d.style.background = COLORS[i]; s.append(d, document.createTextNode(n + " " + u)); return s; })); }
+function drawMap() {
+  const box = $("map"), pts = R.points;
+  if (!pts.length || typeof L === "undefined") { box.style.display = "none"; $("mapNote").textContent = pts.length ? "" : T("noGps"); return; }
+  box.style.display = "block"; $("mapNote").textContent = pts.length + " " + T("pts");
+  if (!map) { map = L.map("map", { preferCanvas: true }); L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map); }
+  if (layer) layer.remove(); layer = L.layerGroup().addTo(map);
+  const step = Math.max(1, Math.ceil(pts.length / 6000)), ll = [];
+  for (let i = 0; i < pts.length; i += step) { const p = pts[i]; ll.push([p.lat, p.lon]);
+    L.circleMarker([p.lat, p.lon], { radius: 5, stroke: false, fillOpacity: .9, fillColor: colorOf(metric, p[metric]) })
+      .bindPopup(() => { const d = el("div"); d.style.direction = "ltr"; d.textContent = p.clock + " · PCI " + p.pci + " / " + p.arfcn + " · RSRP " + p.rsrp + " · RSRQ " + (Number.isFinite(p.rsrq) ? p.rsrq : "–") + " · SINR " + (Number.isFinite(p.sinr) ? p.sinr : "–"); return d; }).addTo(layer); }
+  map.invalidateSize(); map.fitBounds(L.latLngBounds(ll).pad(.08));
+}
+function drawChart() {
+  const cv = $("chart"), g = cv.getContext("2d"), W = cv.width, H = cv.height, s = R.series; g.clearRect(0, 0, W, H);
+  if (s.length < 2) return; const lo = -130, hi = -50, x0 = 44, y = v => 10 + (hi - v) / (hi - lo) * (H - 30), t0 = s[0].t, t1 = s[s.length - 1].t || t0 + 1;
+  g.font = "12px sans-serif"; g.fillStyle = "#9aa6cf"; g.strokeStyle = "#263156"; g.lineWidth = 1;
+  for (const v of [-60, -80, -100, -120]) { g.beginPath(); g.moveTo(x0, y(v)); g.lineTo(W - 8, y(v)); g.stroke(); g.fillText(String(v), 8, y(v) + 4); }
+  g.fillText(s[0].clock, x0, H - 4); const e = s[s.length - 1].clock; g.fillText(e, W - 8 - g.measureText(e).width, H - 4);
+  for (let i = 1; i < s.length; i++) { const a = s[i - 1], b = s[i]; if (b.t - a.t > 10000) continue;
+    g.strokeStyle = colorOf("rsrp", b.rsrp); g.lineWidth = 2; g.beginPath(); g.moveTo(x0 + (a.t - t0) / (t1 - t0 || 1) * (W - x0 - 8), y(a.rsrp)); g.lineTo(x0 + (b.t - t0) / (t1 - t0 || 1) * (W - x0 - 8), y(b.rsrp)); g.stroke(); }
+}
+function drawShare() { const names = ["≥ -80", "-90 … -80", "-100 … -90", "-110 … -100", "< -110"], n = R.readings || 1;
+  $("share").replaceChildren(...R.buckets.map((c, i) => { const r = el("div", "barrow"); const t = el("div", "t"), b = el("b"); b.style.width = (100 * c / n).toFixed(1) + "%"; b.style.background = COLORS[i]; t.append(b);
+    r.append(el("div", "", names[i] + " dBm"), t, el("div", "", (100 * c / n).toFixed(1) + " %")); return r; })); }
+function drawNrCells() { $("nrsec").style.display = R.nrCells.length ? "block" : "none"; $("nrcells").replaceChildren(...R.nrCells.slice(0, 12).map(c => { const tr = el("tr"); tr.append(el("td", "n", String(c.pci)), el("td", "n", Number.isFinite(c.arfcn) ? String(c.arfcn) : "–"), el("td", "n", (100 * c.share).toFixed(1) + " %"), el("td", "n", c.avg.toFixed(1) + " dBm")); return tr; })); }
+function drawCells() { drawNrCells(); $("cells").replaceChildren(...R.cells.slice(0, 12).map(c => { const tr = el("tr"); tr.append(el("td", "n", String(c.pci)), el("td", "n", Number.isFinite(c.arfcn) ? String(c.arfcn) : "–"), el("td", "n", (100 * c.share).toFixed(1) + " %"), el("td", "n", c.avg.toFixed(1) + " dBm")); return tr; })); }
+function drawEvents() {
+  const kinds = ["all", "ho", "nr", "sig", "net", "pp", "mac", "call", "other"].filter(k => k === "all" || R.events.some(e => e.kind === k));
+  if (!kinds.includes(evFilter)) evFilter = "all";
+  $("evTools").replaceChildren(...kinds.map(k => { const n = k === "all" ? R.events.length : R.events.filter(e => e.kind === k).length; const b = el("button", "chip" + (k === evFilter ? " on" : ""), (k === "all" ? T("all") : T("f_" + k)) + " " + n); b.type = "button"; b.onclick = () => { evFilter = k; drawEvents(); }; return b; }));
+  const list = R.events.filter(e => evFilter === "all" || e.kind === evFilter); $("evCount").textContent = "(" + list.length + ")";
+  $("events").replaceChildren(...list.slice(0, 2000).map(e => { const d = el("div"); d.append(el("span", "", e.clock), document.createTextNode(e.text)); return d; }));
+}
+function openFile(f) {
+  showError(""); if (!f) return; if (f.size > 30 * 1024 * 1024) { showError("e_big"); return; }
+  const rd = new FileReader();
+  rd.onerror = () => showError("e_read");
+  rd.onload = () => { let res; try { res = analyse(String(rd.result)); } catch (e) { res = { error: "e_read" }; }
+    if (res.error) { $("out").style.display = "none"; R = null; showError(res.error); return; }
+    R = res; $("fname").textContent = f.name; metric = "rsrp"; evFilter = "all"; render(); };
+  rd.readAsText(f);
+}
+document.querySelectorAll(".langsw button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+$("file").addEventListener("change", e => openFile(e.target.files[0]));
+const drop = $("drop");
+["dragenter", "dragover"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => openFile(e.dataTransfer.files[0]));
+let saved = null; try { saved = localStorage.getItem("nm_lang"); } catch (e) {}
+setLang(saved || "ar");
+</script>
+</body>
+</html>

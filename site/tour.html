@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetMon — جولة سريعة / Quick tour</title>
+<meta name="description" content="جولة سريعة في تطبيق NetMon لقياس الشبكة في الميدان · A quick tour of NetMon, field network testing on Android.">
+<link rel="icon" href="/app-icon.png">
+<meta property="og:title" content="NetMon — جولة سريعة / Quick tour">
+<meta property="og:description" content="قياس الشبكة في الميدان على هاتف أندرويد · Field network testing on an ordinary Android phone.">
+<meta property="og:image" content="https://netmondz.com/shot-live.jpg">
+<meta property="og:type" content="video.other">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0f1630; --card:#141c38; --card2:#182145;
+  --ink:#eef1fb; --mut:#9aa6cf; --line:#263156;
+  --brand:#6366f1; --brand2:#8b5cf6; --accent:#6cc45c;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:radial-gradient(1200px 600px at 50% -10%, #16204a 0%, var(--bg) 55%);
+  color:var(--ink); font-family:"Cairo",system-ui,Segoe UI,Roboto,sans-serif;
+  line-height:1.6; min-height:100vh;
+}
+.wrap{max-width:900px; margin:0 auto; padding:28px 20px 56px}
+header.top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:26px}
+.brand{display:flex; align-items:center; gap:12px; font-weight:800; font-size:22px}
+.brand img{width:40px;height:40px;border-radius:11px}
+.home{color:var(--mut); text-decoration:none; font-size:14px; font-weight:600}
+.home:hover{color:var(--ink)}
+.hero{text-align:center; margin-bottom:22px}
+.hero h1{font-size:34px; margin:0 0 6px; letter-spacing:.2px}
+.hero .grad{background:linear-gradient(90deg,var(--brand),var(--brand2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p{color:var(--mut); margin:0; font-size:17px}
+.player{
+  background:var(--card); border:1px solid var(--line); border-radius:20px;
+  padding:12px; box-shadow:0 20px 60px rgba(0,0,0,.35); margin:10px 0 26px;
+}
+.player video{width:100%; height:auto; display:block; border-radius:12px; background:#000}
+.btns{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin:4px 0 30px}
+.btn{
+  display:inline-flex; align-items:center; gap:9px; text-decoration:none;
+  padding:13px 22px; border-radius:13px; font-weight:800; font-size:16px; border:1px solid transparent;
+}
+.btn-primary{background:linear-gradient(90deg,var(--brand),var(--brand2)); color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent; border-color:var(--line); color:var(--ink)}
+.btn-ghost:hover{border-color:var(--brand2); color:#fff}
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.col{background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:18px 20px}
+.col h2{font-size:16px; margin:0 0 8px; color:var(--accent); font-weight:800}
+.col p{margin:0; color:#cdd5f3; font-size:15px}
+.col.en{direction:ltr; text-align:left}
+.col.ar{direction:rtl; text-align:right}
+footer{margin-top:30px; text-align:center; color:var(--mut); font-size:13px}
+footer a{color:var(--mut); text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media (max-width:640px){
+  .cols{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .brand{font-size:19px}
+}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https://us.i.posthog.com',capture_pageview:true,autocapture:true});
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><img src="/app-icon.png" alt="NetMon"> NetMon</div>
+    <a class="home" href="/">netmondz.com ←</a>
+  </header>
+
+  <div class="hero">
+    <h1>جولة سريعة في <span class="grad">NetMon</span></h1>
+    <p>قياس الشبكة في الميدان على هاتف أندرويد · Field testing on Android</p>
+  </div>
+
+  <div class="player">
+    <video src="/tour.mp4" controls playsinline preload="metadata" poster="/shot-live.jpg"></video>
+  </div>
+
+  <div class="btns">
+    <a class="btn btn-primary" href="/NetMon.apk">⬇ تحميل التطبيق · Download the app</a>
+    <a class="btn btn-ghost" href="/">الموقع · Visit the site</a>
+  </div>
+
+  <div class="cols">
+    <div class="col ar">
+      <h2>ما هو NetMon؟</h2>
+      <p>تطبيق أندرويد يسجّل اختبارات القيادة لشبكات 4G و5G NSA على الهواتف العادية، ويصدّر تقارير PDF وCSV وKML وExcel، ويقارن تسجيلين للمسار نفسه قبل التعديل وبعده.</p>
+    </div>
+    <div class="col en">
+      <h2>What is NetMon?</h2>
+      <p>An Android app that records 4G and 5G NSA drive tests on ordinary phones, exports PDF, CSV, KML and Excel reports, and compares two recordings of the same route before and after a change.</p>
+    </div>
+  </div>
+
+  <footer>© 2026 NetMon · تطوير BEDIAF AHMED · <a href="/">netmondz.com</a></footer>
+
+</div>
+</body>
+</html>

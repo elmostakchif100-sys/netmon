@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<title>NetMon — الروت المؤقت وصلاحيات القراءة المتقدّمة</title>
+<meta name="description" content="شرح عام للروت المؤقت على أندرويد، لماذا يحتاجه NetMon لتسجيل RRC وقراءة المودم، مع تحذيرات الأمان وروابط الأدوات الرسمية.">
+<meta name="theme-color" content="#4f46e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0f1630; --card:#141c38; --card2:#182145;
+  --ink:#eef1fb; --mut:#9aa6cf; --line:#263156;
+  --brand:#6366f1; --brand2:#8b5cf6; --accent:#22d3ee; --ok:#34d399; --warn:#fbbf24; --danger:#f87171;
+  --radius:18px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;overflow-x:hidden}
+html[lang="en"] body,html[lang="fr"] body{font-family:"Segoe UI",system-ui,"Cairo",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;padding:12px 20px;border-radius:12px;font-weight:700;font-family:inherit;font-size:15px}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)}
+
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(11,16,32,.8);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px;max-width:var(--max);margin:0 auto;padding:0 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink)}
+.logo .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;font-size:15px}
+.navr{display:flex;gap:10px;align-items:center}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.langsw button{background:transparent;border:0;color:var(--mut);font-family:inherit;font-weight:700;font-size:13px;padding:7px 10px;cursor:pointer}
+.langsw button+button{border-inline-start:1px solid var(--line)}
+.langsw button.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+@media(max-width:520px){.navr .btn-ghost{display:none}}
+
+.hero{padding:50px 0 20px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(600px 300px at 80% 0%,rgba(99,102,241,.28),transparent 60%),radial-gradient(500px 300px at 10% 30%,rgba(34,211,238,.14),transparent 60%)}
+.eyebrow{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:1px;margin-bottom:8px}
+h1{font-size:clamp(26px,5vw,42px);line-height:1.25;margin:0 0 14px;font-weight:800}
+h1 .grad{background:linear-gradient(120deg,var(--accent),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:clamp(15px,2.3vw,18px);margin:0 0 10px}
+
+section{padding:28px 0}
+h2{font-size:clamp(21px,3.4vw,28px);margin:0 0 12px;font-weight:800;display:flex;gap:10px;align-items:center}
+h2 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.3);flex:none}
+h3{font-size:18px;margin:18px 0 6px;font-weight:700}
+p{color:#d4dbf5;margin:0 0 12px}
+.small{font-size:13px;color:var(--mut)}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:16px}
+ul{padding-inline-start:20px;margin:0 0 12px}
+li{margin-bottom:6px;color:#d4dbf5}
+
+.note{border-radius:14px;padding:14px 18px;margin:14px 0;font-size:15px}
+.note.warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4)}
+.note.danger{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.45)}
+.note b{color:#fff}
+
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.links{grid-template-columns:1fr}}
+.link{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.link b{display:block;font-size:16px;margin-bottom:4px;color:#fff}
+.link span{color:var(--mut);font-size:14px;display:block;margin-bottom:8px}
+
+/* ===== EDITABLE AREA — Ahmed fills this ===== */
+.editable{background:repeating-linear-gradient(45deg,rgba(99,102,241,.05),rgba(99,102,241,.05) 12px,rgba(99,102,241,.1) 12px,rgba(99,102,241,.1) 24px);border:2px dashed rgba(99,102,241,.5);border-radius:18px;padding:22px}
+.editable .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(99,102,241,.2);color:#c4b5fd;margin-bottom:12px}
+.ph{color:var(--mut);font-style:italic}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:14px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:var(--max);margin:0 auto;padding:0 16px}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https://us.i.posthog.com',capture_pageview:true,autocapture:true});
+</script>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html"><img class="dot" src="app-icon.png" alt="NetMon" style="background:none;object-fit:cover"> NetMon</a>
+    <div class="navr">
+      <div class="langsw" role="group" aria-label="Language">
+        <button data-lang="ar">ع</button><button data-lang="en">EN</button><button data-lang="fr">FR</button>
+      </div>
+      <a class="btn btn-ghost" href="index.html" data-i18n="back">→ الصفحة الرئيسية</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="eyebrow">دليل تقني</div>
+    <h1 data-i18n="h1">الروت المؤقت <span class="grad" data-i18n="h1b">وصلاحيات القراءة المتقدّمة</span></h1>
+    <p class="sub" data-i18n="sub">كيف يحصل NetMon على البيانات الدقيقة من المودم (تسجيل RRC، CQI، قوة الإرسال)، ولماذا يحتاج بعض الهواتف إلى صلاحية مؤقتة لذلك.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="ic">🔑</span> <span data-i18n="s1_h">ما هو «الروت المؤقت»؟</span></h2>
+    <div class="card">
+      <p data-i18n="s1_p">الروت (Root) هو الحصول على أعلى صلاحية في نظام أندرويد. أما <b>الروت المؤقت</b> فهو صلاحية تدوم فقط إلى أن تُعيد تشغيل الهاتف — وبمجرد إطفائه وتشغيله من جديد يعود الهاتف إلى حالته العادية تمامًا، بلا أي تعديل دائم على النظام.</p>
+      <ul>
+        <li data-i18n="s1_l1"><b>لا يُعدّل نظام التشغيل:</b> لا يكتب في قسم النظام (system) ولا يثبّت تطبيق إدارة روت دائمًا.</li>
+        <li data-i18n="s1_l2"><b>مؤقت بطبيعته:</b> كل إعادة تشغيل تُلغيه، فتُعيده عند الحاجة.</li>
+        <li data-i18n="s1_l3"><b>مناسب للقياس فقط:</b> كافٍ لتشغيل أدوات قراءة الشبكة ثم إيقافها.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ic">📡</span> <span data-i18n="s2_h">لماذا يحتاجه NetMon؟</span></h2>
+    <div class="card">
+      <p data-i18n="s2_p">معظم مزايا NetMon تعمل <b>بدون أي روت</b>: القياس المباشر، الخريطة، الأحداث، تقارير القيادة (drive test). لكن هناك بيانات دقيقة لا يُتيحها نظام أندرويد لأي تطبيق عادي، ولا يمكن قراءتها إلا مباشرة من المودم عبر واجهة DIAG، وهذه تتطلب صلاحية مرتفعة:</p>
+      <ul>
+        <li data-i18n="s2_l1"><b>تسجيل RRC / NAS:</b> رسائل التحكم الحقيقية بين الهاتف والشبكة.</li>
+        <li data-i18n="s2_l2"><b>CQI المقيس من المودم</b> و<b>Rank Indicator</b> لكل حامل (carrier) في التجميع الكربوني (CA).</li>
+        <li data-i18n="s2_l3"><b>قوة الإرسال الصاعد (PUSCH)</b> والـ <b>pathloss</b>، وآخر RACH / TA.</li>
+        <li data-i18n="s2_l4">PCI/ARFCN/Band لـ <b>5G NSA</b> على هواتف تُظهرها صفرًا في واجهات أندرويد.</li>
+      </ul>
+      <p class="small" data-i18n="s2_note">بدون روت: يعرض NetMon القيم التي يسمح بها أندرويد فقط. مع صلاحية مؤقتة: يفتح طبقة البيانات المتقدّمة طوال جلسة التسجيل.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="ic">⚠️</span> <span data-i18n="s3_h">تحذيرات مهمّة قبل أي روت</span></h2>
+    <div class="note warn" data-i18n="s3_warn"><b>الضمان والأمان:</b> الحصول على الروت — حتى المؤقت — قد يُسقط ضمان الجهاز، وقد يُعطّل بعض خدمات الأمان (مثل الدفع). افعل ذلك على مسؤوليتك الشخصية وعلى جهاز تعرف تمامًا كيف تتعامل معه.</div>
+    <div class="note danger" data-i18n="s3_danger"><b>خطر على الجهاز:</b> أدوات الروت المؤقت تستغل ثغرات في نواة النظام. استعمال أداة غير مناسبة لطراز هاتفك قد يسبب إعادة تشغيل متكرّرة أو، نادرًا، تعطيلًا. تأكّد دائمًا أن الأداة تدعم <b>طرازك ونسخة النظام بالضبط</b>، وخذ نسخة احتياطية من بياناتك أولًا.</div>
+    <div class="note" data-i18n="s3_src"><b>مصادر رسمية فقط:</b> حمّل هذه الأدوات من صفحاتها الرسمية على GitHub فقط، لا من روابط مُعاد نشرها. NetMon لا يوزّع أدوات الروت ولا يطلب أي صلاحية دائمة.</div>
+  </section>
+
+  <section>
+    <h2><span class="ic">🔗</span> <span data-i18n="s4_h">الأدوات الشائعة (مرجع)</span></h2>
+    <p data-i18n="s4_p">هذه أدوات طرف ثالث مستقلّة تمامًا عن NetMon، نضع روابطها الرسمية للرجوع إليها فقط. اقرأ تعليمات كل أداة ومتطلّباتها بنفسك قبل الاستعمال:</p>
+    <div class="links">
+      <div class="link">
+        <b>DFRoot</b>
+        <span data-i18n="s4_t1">أداة روت مؤقت بدون حاسوب.</span>
+        <a href="https://github.com/diabl0w/DFRoot" target="_blank" rel="noopener">github.com/diabl0w/DFRoot ↗</a>
+      </div>
+      <div class="link">
+        <b>BakaSU / ReSukiSu</b>
+        <span data-i18n="s4_t2">أداة روت مؤقت بدون حاسوب.</span>
+        <a href="https://github.com/Baka-SU/BakaSU/releases" target="_blank" rel="noopener">github.com/Baka-SU/BakaSU ↗</a>
+      </div>
+    </div>
+    <p class="small" data-i18n="s4_vid">المرجع المصوّر (بالإسبانية): فيديو يشرح الفكرة العامة — César Martín على يوتيوب: <a href="https://youtu.be/nF200V09LeI" target="_blank" rel="noopener">youtu.be/nF200V09LeI ↗</a></p>
+  </section>
+
+  <!-- ===== EDITABLE AREA — Ahmed fills this (أحمد يكمّلها) ===== -->
+  <section>
+    <h2><span class="ic">✍️</span> <span data-i18n="s5_h">خطوات تفعيل الصلاحية على جهازك</span></h2>
+    <div class="card">
+      <h3 data-i18n="s5_h1">1. التحقّق من دعم جهازك</h3>
+      <p data-i18n="s5_p1">أندرويد 12 وما فوق، والمعالج Qualcomm Snapdragon.</p>
+      <h3 data-i18n="s5_h2">2. الحصول على الصلاحية المؤقتة</h3>
+      <div data-i18n="s5_p2">تفعيل روت مؤقت دون كمبيوتر ودون فتح الـ Bootloader، باستعمال تطبيقين، والروت يختفي عند إعادة تشغيل الهاتف:<ol><li>حمّل وثبّت تطبيق <b>DFRoot</b> (الرابط في الأعلى).</li><li>حمّل وثبّت تطبيق <b>ReSukiSu</b> (مدير الروت)، واختر نسخة <b>Universal</b>.</li><li>افتح ReSukiSu أولاً — سيبيّن أنه لا توجد صلاحيات روت حالياً.</li><li>افتح DFRoot، اختر ReSukiSu كمدير للروت، ثم اضغط <b>Launch Root</b>. إذا لم تنجح من أول مرة، أعِد المحاولة حتى تظهر رسالة <b>DF Root Success</b>.</li><li>امنح صلاحيات Superuser للتطبيقات التي تحتاجها يدوياً من واجهة ReSukiSu.</li></ol>ملاحظة: الطريقة مؤقتة — إعادة التشغيل الكامل تُلغي الروت فتعيد الخطوات، بينما إعادة التشغيل السلس (Soft Restart) قد لا تفقده.</div>
+<!-- أقسام إضافية جاهزة للتعبئة لاحقاً (مخفية حالياً):
+      <h3 data-i18n="s5_h3">3. تشغيل تسجيل RRC داخل NetMon</h3>
+      <p class="ph" data-i18n="s5_p3">(من أي زر داخل التطبيق، وماذا يظهر عند النجاح)</p>
+      <h3 data-i18n="s5_h4">4. حلول للمشاكل الشائعة</h3>
+      <p class="ph" data-i18n="s5_p4">(0 records، تعارض مع تطبيقات أخرى، إعادة التشغيل…)</p>
+-->
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 NetMon — BEDIAF AHMED</span>
+    <a href="index.html" data-i18n="back2">الصفحة الرئيسية</a>
+  </div>
+</footer>
+
+<script>
+const I18N={
+ ar:{
+  back:"→ الصفحة الرئيسية",back2:"الصفحة الرئيسية",
+  eyebrow:"دليل تقني",
+  h1:'الروت المؤقت <span class="grad">وصلاحيات القراءة المتقدّمة</span>',
+  sub:"كيف يحصل NetMon على البيانات الدقيقة من المودم (تسجيل RRC، CQI، قوة الإرسال)، ولماذا يحتاج بعض الهواتف إلى صلاحية مؤقتة لذلك.",
+  s1_h:"ما هو «الروت المؤقت»؟",
+  s1_p:"الروت (Root) هو الحصول على أعلى صلاحية في نظام أندرويد. أما <b>الروت المؤقت</b> فهو صلاحية تدوم فقط إلى أن تُعيد تشغيل الهاتف — وبمجرد إطفائه وتشغيله من جديد يعود الهاتف إلى حالته العادية تمامًا، بلا أي تعديل دائم على النظام.",
+  s1_l1:"<b>لا يُعدّل نظام التشغيل:</b> لا يكتب في قسم النظام (system) ولا يثبّت تطبيق إدارة روت دائمًا.",
+  s1_l2:"<b>مؤقت بطبيعته:</b> كل إعادة تشغيل تُلغيه، فتُعيده عند الحاجة.",
+  s1_l3:"<b>مناسب للقياس فقط:</b> كافٍ لتشغيل أدوات قراءة الشبكة ثم إيقافها.",
+  s2_h:"لماذا يحتاجه NetMon؟",
+  s2_p:"معظم مزايا NetMon تعمل <b>بدون أي روت</b>: القياس المباشر، الخريطة، الأحداث، تقارير القيادة (drive test). لكن هناك بيانات دقيقة لا يُتيحها نظام أندرويد لأي تطبيق عادي، ولا يمكن قراءتها إلا مباشرة من المودم عبر واجهة DIAG، وهذه تتطلب صلاحية مرتفعة:",
+  s2_l1:"<b>تسجيل RRC / NAS:</b> رسائل التحكم الحقيقية بين الهاتف والشبكة.",
+  s2_l2:"<b>CQI المقيس من المودم</b> و<b>Rank Indicator</b> لكل حامل (carrier) في التجميع الكربوني (CA).",
+  s2_l3:"<b>قوة الإرسال الصاعد (PUSCH)</b> والـ <b>pathloss</b>، وآخر RACH / TA.",
+  s2_l4:"PCI/ARFCN/Band لـ <b>5G NSA</b> على هواتف تُظهرها صفرًا في واجهات أندرويد.",
+  s2_note:"بدون روت: يعرض NetMon القيم التي يسمح بها أندرويد فقط. مع صلاحية مؤقتة: يفتح طبقة البيانات المتقدّمة طوال جلسة التسجيل.",
+  s3_h:"تحذيرات مهمّة قبل أي روت",
+  s3_warn:"<b>الضمان والأمان:</b> الحصول على الروت — حتى المؤقت — قد يُسقط ضمان الجهاز، وقد يُعطّل بعض خدمات الأمان (مثل الدفع). افعل ذلك على مسؤوليتك الشخصية وعلى جهاز تعرف تمامًا كيف تتعامل معه.",
+  s3_danger:"<b>خطر على الجهاز:</b> أدوات الروت المؤقت تستغل ثغرات في نواة النظام. استعمال أداة غير مناسبة لطراز هاتفك قد يسبب إعادة تشغيل متكرّرة أو، نادرًا، تعطيلًا. تأكّد دائمًا أن الأداة تدعم <b>طرازك ونسخة النظام بالضبط</b>، وخذ نسخة احتياطية من بياناتك أولًا.",
+  s3_src:"<b>مصادر رسمية فقط:</b> حمّل هذه الأدوات من صفحاتها الرسمية على GitHub فقط، لا من روابط مُعاد نشرها. NetMon لا يوزّع أدوات الروت ولا يطلب أي صلاحية دائمة.",
+  s4_h:"الأدوات الشائعة (مرجع)",
+  s4_p:"هذه أدوات طرف ثالث مستقلّة تمامًا عن NetMon، نضع روابطها الرسمية للرجوع إليها فقط. اقرأ تعليمات كل أداة ومتطلّباتها بنفسك قبل الاستعمال:",
+  s4_t1:"أداة روت مؤقت بدون حاسوب.",
+  s4_t2:"أداة روت مؤقت بدون حاسوب.",
+  s4_vid:'المرجع المصوّر (بالإسبانية): فيديو يشرح الفكرة العامة — César Martín على يوتيوب: <a href="https://youtu.be/nF200V09LeI" target="_blank" rel="noopener">youtu.be/nF200V09LeI ↗</a>',
+  s5_h:"خطوات تفعيل الصلاحية على جهازك",
+  s5_tag:"هذا القسم تكمّله بنفسك",
+  s5_intro:"— اكتب هنا خطوات تفعيل الروت المؤقت وتشغيل تسجيل RRC كما جرّبتها على هاتفك. مثال لعناوين فرعية تبدأ منها:",
+  s5_h1:"1. التحقّق من دعم جهازك", s5_p1:"أندرويد 12 وما فوق، والمعالج Qualcomm Snapdragon.",
+  s5_h2:"2. الحصول على الصلاحية المؤقتة", s5_p2:"تفعيل روت مؤقت دون كمبيوتر ودون فتح الـ Bootloader، باستعمال تطبيقين، والروت يختفي عند إعادة تشغيل الهاتف:<ol><li>حمّل وثبّت تطبيق <b>DFRoot</b> (الرابط في الأعلى).</li><li>حمّل وثبّت تطبيق <b>ReSukiSu</b> (مدير الروت)، واختر نسخة <b>Universal</b>.</li><li>افتح ReSukiSu أولاً — سيبيّن أنه لا توجد صلاحيات روت حالياً.</li><li>افتح DFRoot، اختر ReSukiSu كمدير للروت، ثم اضغط <b>Launch Root</b>. إذا لم تنجح من أول مرة، أعِد المحاولة حتى تظهر رسالة <b>DF Root Success</b>.</li><li>امنح صلاحيات Superuser للتطبيقات التي تحتاجها يدوياً من واجهة ReSukiSu.</li></ol>ملاحظة: الطريقة مؤقتة — إعادة التشغيل الكامل تُلغي الروت فتعيد الخطوات، بينما إعادة التشغيل السلس (Soft Restart) قد لا تفقده.",
+  s5_h3:"3. تشغيل تسجيل RRC داخل NetMon", s5_p3:"(من أي زر داخل التطبيق، وماذا يظهر عند النجاح)",
+  s5_h4:"4. حلول للمشاكل الشائعة", s5_p4:"(0 records، تعارض مع تطبيقات أخرى، إعادة التشغيل…)"
+ },
+ en:{
+  back:"→ Home",back2:"Home",
+  eyebrow:"Technical guide",
+  h1:'Temporary root <span class="grad">and advanced read access</span>',
+  sub:"How NetMon reads precise data straight from the modem (RRC logging, CQI, Tx power), and why some phones need a temporary permission for it.",
+  s1_h:"What is “temporary root”?",
+  s1_p:"Root means the highest privilege in Android. <b>Temporary root</b> is a privilege that lasts only until you restart the phone — once you power it off and on, the phone is back to completely normal, with no permanent change to the system.",
+  s1_l1:"<b>Does not modify the OS:</b> it does not write to the system partition or install a permanent root manager.",
+  s1_l2:"<b>Temporary by design:</b> every reboot clears it; you re-run it when needed.",
+  s1_l3:"<b>For measurement only:</b> enough to run the network-reading tools, then stop.",
+  s2_h:"Why does NetMon need it?",
+  s2_p:"Most of NetMon works <b>with no root</b>: live measurement, map, events, drive-test reports. But some precise data is never exposed by Android to a normal app and can only be read straight from the modem over the DIAG interface, which needs elevated privilege:",
+  s2_l1:"<b>RRC / NAS logging:</b> the real control messages between phone and network.",
+  s2_l2:"<b>Modem-measured CQI</b> and <b>Rank Indicator</b> per carrier in carrier aggregation (CA).",
+  s2_l3:"<b>Uplink Tx power (PUSCH)</b> and <b>pathloss</b>, plus the last RACH / TA.",
+  s2_l4:"PCI/ARFCN/Band for <b>5G NSA</b> on phones that report them as zero in the Android APIs.",
+  s2_note:"Without root: NetMon shows only what Android allows. With a temporary permission: it unlocks the advanced data layer for the whole logging session.",
+  s3_h:"Important warnings before any root",
+  s3_warn:"<b>Warranty & security:</b> gaining root — even temporary — may void the device warranty and can disable some security services (such as payments). Do it at your own risk and only on a device you fully understand.",
+  s3_danger:"<b>Risk to the device:</b> temporary-root tools exploit flaws in the system kernel. Using a tool that does not match your model can cause repeated reboots or, rarely, a failure. Always make sure the tool supports <b>your exact model and OS version</b>, and back up your data first.",
+  s3_src:"<b>Official sources only:</b> download these tools from their official GitHub pages only, not from re-posted links. NetMon does not distribute root tools and never requests any permanent permission.",
+  s4_h:"Common tools (reference)",
+  s4_p:"These are third-party tools, completely independent of NetMon; we list their official links for reference only. Read each tool’s own instructions and requirements before using it:",
+  s4_t1:"Temporary-root tool, no PC.",
+  s4_t2:"Temporary-root tool, no PC.",
+  s4_vid:'Video reference (Spanish): a clip explaining the general idea — César Martín on YouTube: <a href="https://youtu.be/nF200V09LeI" target="_blank" rel="noopener">youtu.be/nF200V09LeI ↗</a>',
+  s5_h:"Steps to enable the permission on your device",
+  s5_tag:"You fill in this section",
+  s5_intro:"— Write here the steps to enable temporary root and start RRC logging as you tested them on your phone. Example sub-headings to start from:",
+  s5_h1:"1. Check your device is supported", s5_p1:"Android 12 or newer, with a Qualcomm Snapdragon chipset.",
+  s5_h2:"2. Get the temporary permission", s5_p2:"Temporary root with no PC and without unlocking the bootloader, using two apps; the root is lost when the phone restarts:<ol><li>Download and install <b>DFRoot</b> (link above).</li><li>Download and install <b>ReSukiSu</b> (the root manager), and choose the <b>Universal</b> build.</li><li>Open ReSukiSu first — it will show that there is no root yet.</li><li>Open DFRoot, select ReSukiSu as the root manager, then tap <b>Launch Root</b>. If it fails the first time, retry until you see <b>DF Root Success</b>.</li><li>Grant Superuser rights to the apps you need, manually, from the ReSukiSu interface.</li></ol>Note: this is temporary — a full restart revokes root and you repeat the steps, while a soft restart may keep it.",
+  s5_h3:"3. Start RRC logging inside NetMon", s5_p3:"(which button in the app, and what appears on success)",
+  s5_h4:"4. Fixes for common issues", s5_p4:"(0 records, conflict with other apps, reboot…)"
+ },
+ fr:{
+  back:"→ Accueil",back2:"Accueil",
+  eyebrow:"Guide technique",
+  h1:'Root temporaire <span class="grad">et accès avancé en lecture</span>',
+  sub:"Comment NetMon lit les données précises directement depuis le modem (journal RRC, CQI, puissance d’émission), et pourquoi certains téléphones ont besoin d’une permission temporaire.",
+  s1_h:"Qu’est-ce que le « root temporaire » ?",
+  s1_p:"Le root est le plus haut privilège d’Android. Le <b>root temporaire</b> est un privilège qui ne dure que jusqu’au redémarrage du téléphone — une fois éteint puis rallumé, le téléphone redevient totalement normal, sans aucune modification permanente du système.",
+  s1_l1:"<b>Ne modifie pas l’OS :</b> n’écrit pas dans la partition système et n’installe pas de gestionnaire de root permanent.",
+  s1_l2:"<b>Temporaire par nature :</b> chaque redémarrage l’annule ; on le relance au besoin.",
+  s1_l3:"<b>Pour la mesure uniquement :</b> suffisant pour lancer les outils de lecture réseau, puis arrêter.",
+  s2_h:"Pourquoi NetMon en a-t-il besoin ?",
+  s2_p:"La plupart de NetMon fonctionne <b>sans aucun root</b> : mesure en direct, carte, événements, rapports de drive-test. Mais certaines données précises ne sont jamais exposées par Android à une application normale et ne se lisent que directement depuis le modem via l’interface DIAG, ce qui exige un privilège élevé :",
+  s2_l1:"<b>Journal RRC / NAS :</b> les vrais messages de contrôle entre le téléphone et le réseau.",
+  s2_l2:"<b>CQI mesuré par le modem</b> et <b>Rank Indicator</b> par porteuse en agrégation (CA).",
+  s2_l3:"<b>Puissance d’émission montante (PUSCH)</b> et <b>pathloss</b>, ainsi que le dernier RACH / TA.",
+  s2_l4:"PCI/ARFCN/Band pour la <b>5G NSA</b> sur les téléphones qui les renvoient à zéro dans les API Android.",
+  s2_note:"Sans root : NetMon n’affiche que ce qu’Android autorise. Avec une permission temporaire : il débloque la couche de données avancée pendant toute la session d’enregistrement.",
+  s3_h:"Avertissements importants avant tout root",
+  s3_warn:"<b>Garantie et sécurité :</b> obtenir le root — même temporaire — peut annuler la garantie de l’appareil et désactiver certains services de sécurité (comme les paiements). Faites-le à vos propres risques et uniquement sur un appareil que vous maîtrisez.",
+  s3_danger:"<b>Risque pour l’appareil :</b> les outils de root temporaire exploitent des failles du noyau. Utiliser un outil qui ne correspond pas à votre modèle peut provoquer des redémarrages répétés ou, rarement, une panne. Vérifiez toujours que l’outil prend en charge <b>votre modèle et votre version d’OS exacts</b>, et sauvegardez vos données d’abord.",
+  s3_src:"<b>Sources officielles uniquement :</b> téléchargez ces outils depuis leurs pages GitHub officielles uniquement, pas depuis des liens republiés. NetMon ne distribue pas d’outils de root et ne demande aucune permission permanente.",
+  s4_h:"Outils courants (référence)",
+  s4_p:"Ce sont des outils tiers, totalement indépendants de NetMon ; nous en donnons les liens officiels à titre de référence. Lisez les instructions et prérequis de chaque outil avant usage :",
+  s4_t1:"Outil de root temporaire, sans PC.",
+  s4_t2:"Outil de root temporaire, sans PC.",
+  s4_vid:'Référence vidéo (espagnol) : un clip expliquant l’idée générale — César Martín sur YouTube : <a href="https://youtu.be/nF200V09LeI" target="_blank" rel="noopener">youtu.be/nF200V09LeI ↗</a>',
+  s5_h:"Étapes pour activer la permission sur votre appareil",
+  s5_tag:"Vous complétez cette section",
+  s5_intro:"— Écrivez ici les étapes pour activer le root temporaire et démarrer le journal RRC telles que vous les avez testées sur votre téléphone. Exemples de sous-titres pour commencer :",
+  s5_h1:"1. Vérifier que votre appareil est pris en charge", s5_p1:"Android 12 ou plus récent, avec une puce Qualcomm Snapdragon.",
+  s5_h2:"2. Obtenir la permission temporaire", s5_p2:"Root temporaire sans PC et sans déverrouiller le bootloader, à l’aide de deux applications ; le root est perdu au redémarrage du téléphone :<ol><li>Téléchargez et installez <b>DFRoot</b> (lien ci-dessus).</li><li>Téléchargez et installez <b>ReSukiSu</b> (le gestionnaire de root), et choisissez la version <b>Universal</b>.</li><li>Ouvrez d’abord ReSukiSu — il indiquera qu’il n’y a pas encore de root.</li><li>Ouvrez DFRoot, sélectionnez ReSukiSu comme gestionnaire de root, puis appuyez sur <b>Launch Root</b>. En cas d’échec, réessayez jusqu’au message <b>DF Root Success</b>.</li><li>Accordez les droits Superuser aux applications voulues, manuellement, depuis l’interface ReSukiSu.</li></ol>Remarque : c’est temporaire — un redémarrage complet révoque le root et il faut recommencer, tandis qu’un redémarrage à chaud peut le conserver.",
+  s5_h3:"3. Démarrer le journal RRC dans NetMon", s5_p3:"(quel bouton dans l’app, et ce qui s’affiche en cas de succès)",
+  s5_h4:"4. Solutions aux problèmes courants", s5_p4:"(0 records, conflit avec d’autres apps, redémarrage…)"
+ }
+};
+function setLang(l){
+  const d=I18N[l]||I18N.ar;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==="ar")?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(d[k]!==undefined)el.innerHTML=d[k];});
+  document.querySelectorAll(".langsw button").forEach(b=>b.classList.toggle("on",b.getAttribute("data-lang")===l));
+  try{localStorage.setItem("netmon_lang",l);}catch(e){}
+}
+document.querySelectorAll(".langsw button").forEach(b=>b.addEventListener("click",()=>setLang(b.getAttribute("data-lang"))));
+let saved="ar";try{saved=localStorage.getItem("netmon_lang")||"ar";}catch(e){}
+setLang(saved);
+</script>
+
+</body>
+</html>
