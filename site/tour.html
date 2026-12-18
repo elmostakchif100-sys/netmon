@@ -106,5 +106,15 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
   <footer>© 2026 NetMon · تطوير BEDIAF AHMED · <a href="/">netmondz.com</a></footer>
 
 </div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(typeof posthog==='undefined')return;
+  var on=function(sel,fn){document.querySelectorAll(sel).forEach(function(el){el.addEventListener('click',function(){try{fn(el);}catch(e){}});});};
+  on('a[href$=".apk"]',function(el){posthog.capture('apk_download',{href:el.getAttribute('href')});});
+  on('a[href*="t.me/NetMonDZ_bot"]',function(el){posthog.capture('buy_click',{method:'telegram_bot'});});
+  on('a[href*="checkout.freemius.com"]',function(el){var h=el.getAttribute('href')||'';posthog.capture('buy_click',{method:'card_freemius',cycle:/annual/.test(h)?'annual':(/monthly/.test(h)?'monthly':'')});});
+  on('a[href="/viewer"], #viewerLink',function(el){posthog.capture('viewer_open');});
+});
+</script>
 </body>
 </html>
