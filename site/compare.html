@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetMon vs NSG vs G-NetTrack Pro — feature comparison</title>
+<style>
+  :root{
+    --blue:#1f6fb8; --dark:#1b2733; --grey:#667; --line:#dbe3ea; --bg:#f6f8fb;
+    --yes:#2e7d32; --no:#aab2bb; --part:#c9821a; --netmon:#fff6e0; --netmonbd:#e8c766;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,"Noto Sans Arabic",sans-serif;color:var(--dark);background:var(--bg);line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+  header h1{color:var(--blue);font-size:26px;margin:0 0 4px}
+  header p{color:var(--grey);margin:4px 0;font-size:14px}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 6px}
+  .toggle{display:inline-flex;border:1px solid var(--blue);border-radius:999px;overflow:hidden}
+  .toggle button{border:0;background:#fff;color:var(--blue);padding:7px 16px;font-size:14px;cursor:pointer;font-weight:600}
+  .toggle button.on{background:var(--blue);color:#fff}
+  .legend{font-size:12.5px;color:var(--grey);display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 2px}
+  .legend b{font-weight:700}
+  .yes{color:var(--yes);font-weight:700}.no{color:var(--no);font-weight:700}.part{color:var(--part);font-weight:700}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px;font-size:13.5px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  thead th{background:var(--blue);color:#fff;font-size:13px;position:sticky;top:0}
+  thead th.nm{background:#17589a}
+  td.feat{font-weight:600;width:33%}
+  td.c{width:22.3%}
+  td.nm{background:var(--netmon)}
+  tr.cat td{background:#eef2f6;color:var(--dark);font-weight:700;font-size:13px;letter-spacing:.3px}
+  .sym{font-size:15px;line-height:1}
+  .note{display:block;color:var(--grey);font-size:12px;margin-top:2px;font-weight:400}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .card.win{border-color:var(--netmonbd);background:var(--netmon)}
+  .card h3{margin:0 0 6px;color:var(--blue);font-size:15px}
+  .card ul{margin:0;padding-inline-start:18px;font-size:13px}
+  .foot{color:var(--grey);font-size:12px;margin-top:20px;border-top:1px solid var(--line);padding-top:10px}
+  html[dir=rtl] body{font-family:"Noto Sans Arabic",-apple-system,Segoe UI,Tahoma,sans-serif}
+  html[dir=rtl] th,html[dir=rtl] td{text-align:right}
+  html[dir=rtl] .card ul{padding-inline-start:0;padding-inline-end:18px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}table{font-size:12px}th,td{padding:7px 6px}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="h1"></h1>
+    <p id="sub"></p>
+  </header>
+
+  <div class="bar">
+    <div class="toggle">
+      <button id="btnEn" class="on" onclick="setLang('en')">English</button>
+      <button id="btnAr" onclick="setLang('ar')">العربية</button>
+    </div>
+    <div class="legend">
+      <span><span class="yes">✓</span> <b id="lgY"></b></span>
+      <span><span class="part">◑</span> <b id="lgP"></b></span>
+      <span><span class="no">✗</span> <b id="lgN"></b></span>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th id="thF"></th>
+      <th>Network Signal Guru</th>
+      <th>G-NetTrack Pro</th>
+      <th class="nm">NetMon</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+
+  <div class="cards">
+    <div class="card"><h3 id="cwNsgH"></h3><ul id="cwNsg"></ul></div>
+    <div class="card"><h3 id="cwGnH"></h3><ul id="cwGn"></ul></div>
+    <div class="card win"><h3 id="cwNmH"></h3><ul id="cwNm"></ul></div>
+    <div class="card"><h3 id="cwGapH"></h3><ul id="cwGap"></ul></div>
+  </div>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+// cell: "y" | "n" | "p" | ["y|n|p", en, ar]  — status + optional short note
+const DATA = [
+  {cat:{en:"Access & cost",ar:"الوصول والتكلفة"}, rows:[
+    {f:{en:"Platform",ar:"المنصّة"}, c:[["y","Android","أندرويد"],["y","Android","أندرويد"],["y","Android","أندرويد"]]},
+    {f:{en:"Root required",ar:"يحتاج root"}, c:[["p","Yes (Qualcomm advanced)","نعم (الوضع المتقدّم Qualcomm)"],["y","No","لا"],["p","Deep capture: yes · live: no","الالتقاط العميق: نعم · الحيّ: لا"]]},
+    {f:{en:"Chipsets",ar:"الشرائح"}, c:[["y","Qualcomm, MediaTek, Exynos, Kirin","Qualcomm وMediaTek وExynos وKirin"],["y","Any (Android API)","أي شريحة (عبر Android API)"],["p","Qualcomm (deep); MTK limited; Exynos planned","Qualcomm (عميق)؛ MTK محدود؛ Exynos مخطّط"]]},
+    {f:{en:"Price",ar:"السعر"}, c:[["p","~GBP 50 / month (paid options)","~50 جنيه/شهر (خيارات مدفوعة)"],["y","USD 17.99 once","17.99 دولار مرة واحدة"],["y","Free live + subscription","مجاني (حيّ) + اشتراك"]]},
+  ]},
+  {cat:{en:"RF measurement",ar:"قياس RF"}, rows:[
+    {f:{en:"2G/3G/4G serving + neighbours",ar:"2G/3G/4G خادمة + مجاورة"}, c:["y","y","y"]},
+    {f:{en:"5G NSA",ar:"5G NSA"}, c:["y","y","y"]},
+    {f:{en:"5G SA",ar:"5G SA"}, c:["y",["y","Yes (API)","نعم (API)"],["p","NSA now; SA planned","NSA حالياً؛ SA مخطّط"]]},
+    {f:{en:"SINR",ar:"SINR"}, c:["y",["p","4G only","4G فقط"],"y"]},
+    {f:{en:"Live PHY: MCS / modulation / BLER",ar:"PHY حيّ: MCS/modulation/BLER"}, c:[["y","Yes (L2)","نعم (L2)"],"n",["y","Yes (PDSCH 0xB173)","نعم (PDSCH 0xB173)"]]},
+    {f:{en:"CQI / RI / Timing Advance",ar:"CQI/RI/TA"}, c:["y",["p","API-limited","محدود بالـAPI"],["y","Yes (DIAG)","نعم (DIAG)"]]},
+  ]},
+  {cat:{en:"Signaling (Layer 3)",ar:"الإشارات (Layer 3)"}, rows:[
+    {f:{en:"RRC / NAS message capture",ar:"التقاط رسائل RRC/NAS"}, c:[["y","Yes (RRC R18)","نعم (RRC R18)"],"n",["y","Yes (DIAG RRC)","نعم (DIAG RRC)"]]},
+    {f:{en:"Message decode + filter",ar:"فك الرسائل + تصفية"}, c:["y","n",["p","Partial","جزئي"]]},
+  ]},
+  {cat:{en:"Control / forcing",ar:"التحكّم / الإجبار"}, rows:[
+    {f:{en:"Band / RAT lock",ar:"قفل Band/RAT"}, c:["y","n",["y","Band lock","قفل band"]]},
+    {f:{en:"Cell lock (LTE / NR)",ar:"قفل الخلية (LTE/NR)"}, c:["y","n","y"]},
+  ]},
+  {cat:{en:"Active testing",ar:"الاختبار الفعّال"}, rows:[
+    {f:{en:"Voice / data / SMS test sequences",ar:"تسلسلات اختبار صوت/بيانات/SMS"}, c:["y","y",["n","Planned","مخطّط"]]},
+    {f:{en:"Speed test (DL / UL / ping)",ar:"اختبار السرعة (DL/UL/ping)"}, c:["y","y","y"]},
+    {f:{en:"Voice quality (POLQA)",ar:"جودة الصوت (POLQA)"}, c:[["n","Pro tools only","أدوات محترفة فقط"],"n","n"]},
+  ]},
+  {cat:{en:"Analysis & reporting",ar:"التحليل والتقارير"}, rows:[
+    {f:{en:"Logfiles",ar:"ملفات السجل"}, c:[["y","Yes (+ replay)","نعم (+ إعادة تشغيل)"],["y","Text + KML","نص + KML"],["y","CSV","CSV"]]},
+    {f:{en:"Map",ar:"خريطة"}, c:["y",["y","3D map","خريطة 3D"],"y"]},
+    {f:{en:"Automated handover audit",ar:"تدقيق handover آلي"}, c:["n","n","y"]},
+    {f:{en:"PCI mod-3 / mod-6 collision detection",ar:"كشف تصادم PCI mod-3/mod-6"}, c:["n","n","y"]},
+    {f:{en:"Ping-pong / mobility analysis",ar:"تحليل ping-pong / التنقّل"}, c:[["p","Manual from logs","يدوي من السجل"],"n","y"]},
+    {f:{en:"Inverted idle-ladder detection",ar:"كشف السلّم المقلوب (idle)"}, c:["n","n","y"]},
+    {f:{en:"IMSI exposure detection",ar:"كشف كشف IMSI"}, c:["n","n","y"]},
+    {f:{en:"Automatic PDF report (bilingual)",ar:"تقرير PDF آلي (ثنائي اللغة)"}, c:["n","n",["y","Yes (Arabic + English)","نعم (عربي + إنجليزي)"]]},
+    {f:{en:"Post-processing ecosystem",ar:"منظومة معالجة لاحقة"}, c:[["y","Desktop","سطح المكتب"],["y","G-NetLook / G-NetView","G-NetLook / G-NetView"],["y","Built-in","مدمجة"]]},
+  ]},
+  {cat:{en:"Extras",ar:"إضافات"}, rows:[
+    {f:{en:"Dual SIM",ar:"شريحتان SIM"}, c:["y","y",["y","By switching","بالتبديل"]]},
+    {f:{en:"Voice announcements",ar:"إعلانات صوتية"}, c:["n","y",["y","Yes (Arabic TTS)","نعم (TTS عربي)"]]},
+    {f:{en:"3G soft-HO active-set view",ar:"عرض soft-HO للـ3G"}, c:["n","n",["y","Yes (teaching)","نعم (للتعليم)"]]},
+    {f:{en:"Indoor / floorplans",ar:"داخلي / مخطّطات"}, c:["y","y",["p","Partial","جزئي"]]},
+    {f:{en:"Scanner support",ar:"دعم الماسح"}, c:["n","n","n"]},
+  ]},
+];
+
+const T = {
+  en:{h1:"NetMon vs Network Signal Guru vs G-NetTrack Pro",
+      sub:"Feature-by-feature comparison of the three affordable Android drive-test apps · compiled from public sources, December 2026",
+      thF:"Feature", lgY:"has it", lgP:"partial / with conditions", lgN:"not available",
+      nsgH:"Network Signal Guru wins on", gnH:"G-NetTrack Pro wins on", nmH:"NetMon wins on", gapH:"NetMon's honest gaps",
+      nsg:["Deepest phone signaling: L2 / L3 / SIP, RRC R18","Band / RAT / cell forcing","Broadest chipset reach"],
+      gn:["No root — runs on any phone","Mature voice / data / SMS test sequences","Big user base + proven post-processing"],
+      nm:["Automated optimisation analysis (handover audit, PCI mod-3, ping-pong)","Unique checks: inverted idle-ladder, IMSI exposure","One-tap bilingual PDF/CSV report","Live PDSCH MCS / BLER from the modem"],
+      gap:["Qualcomm-focused today (MediaTek limited, Exynos planned)","No voice / data / SMS test sequences yet","Smaller tested-device list; no scanner","5G SA still planned"],
+      foot:"Features compiled from public vendor pages and app listings (QTRUN NSG, GyokovSolutions G-NetTrack, NetMon), December 2026. Prices, chipset support and features change — confirm before relying on any single cell. NetMon capabilities reflect the current build."},
+  ar:{h1:"NetMon مقابل Network Signal Guru مقابل G-NetTrack Pro",
+      sub:"مقارنة ميزة-بميزة بين تطبيقات drive-test الثلاثة الاقتصادية على أندرويد · مجمَّعة من مصادر عامّة، ديسمبر 2026",
+      thF:"الميزة", lgY:"متوفّرة", lgP:"جزئية / بشروط", lgN:"غير متوفّرة",
+      nsgH:"يتفوّق Network Signal Guru في", gnH:"يتفوّق G-NetTrack Pro في", nmH:"يتفوّق NetMon في", gapH:"فجوات NetMon الصادقة",
+      nsg:["أعمق إشارات على الهاتف: L2/L3/SIP وRRC R18","إجبار Band/RAT/الخلية (forcing)","أوسع دعم للشرائح"],
+      gn:["بلا root — يعمل على أي هاتف","تسلسلات اختبار صوت/بيانات/SMS ناضجة","قاعدة مستخدمين كبيرة + معالجة لاحقة مُثبَتة"],
+      nm:["تحليل أمثلة آلي (تدقيق handover، PCI mod-3، ping-pong)","فحوص فريدة: السلّم المقلوب، كشف IMSI","تقرير PDF/CSV ثنائي اللغة بلمسة واحدة","PDSCH MCS/BLER حيّ من المودم"],
+      gap:["مركّز على Qualcomm حالياً (MediaTek محدود، Exynos مخطّط)","بلا تسلسلات اختبار صوت/بيانات/SMS بعد","قائمة أجهزة أصغر؛ بلا ماسح","5G SA ما زال مخطّطاً"],
+      foot:"جُمعت الميزات من صفحات المزوّدين وقوائم المتاجر العامّة (QTRUN NSG، GyokovSolutions G-NetTrack، NetMon)، ديسمبر 2026. الأسعار ودعم الشرائح والميزات تتغيّر — تأكّد قبل الاعتماد على أي خانة. قدرات NetMon تعكس النسخة الحالية."}
+};
+
+const SYM={y:'<span class="sym yes">✓</span>',n:'<span class="sym no">✗</span>',p:'<span class="sym part">◑</span>'};
+let lang='ar';
+
+function cell(c){
+  let s,note='';
+  if(Array.isArray(c)){s=c[0];note=(lang==='en'?c[1]:c[2])||'';}
+  else{s=c;}
+  return SYM[s]+(note?'<span class="note">'+note+'</span>':'');
+}
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
+  document.getElementById('h1').textContent=t.h1;
+  document.getElementById('sub').textContent=t.sub;
+  document.getElementById('thF').textContent=t.thF;
+  document.getElementById('lgY').textContent=t.lgY;
+  document.getElementById('lgP').textContent=t.lgP;
+  document.getElementById('lgN').textContent=t.lgN;
+  document.getElementById('btnEn').classList.toggle('on',lang==='en');
+  document.getElementById('btnAr').classList.toggle('on',lang==='ar');
+  let h='';
+  for(const g of DATA){
+    h+='<tr class="cat"><td colspan="4">'+(lang==='en'?g.cat.en:g.cat.ar)+'</td></tr>';
+    for(const r of g.rows){
+      h+='<tr><td class="feat">'+(lang==='en'?r.f.en:r.f.ar)+'</td>'+
+         '<td class="c">'+cell(r.c[0])+'</td>'+
+         '<td class="c">'+cell(r.c[1])+'</td>'+
+         '<td class="c nm">'+cell(r.c[2])+'</td></tr>';
+    }
+  }
+  document.getElementById('tb').innerHTML=h;
+  const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.map(x=>'<li>'+x+'</li>').join('');
+  document.getElementById('cwNsgH').textContent=t.nsgH; fill('cwNsg',t.nsg);
+  document.getElementById('cwGnH').textContent=t.gnH; fill('cwGn',t.gn);
+  document.getElementById('cwNmH').textContent=t.nmH; fill('cwNm',t.nm);
+  document.getElementById('cwGapH').textContent=t.gapH; fill('cwGap',t.gap);
+  document.getElementById('foot').textContent=t.foot;
+}
+function setLang(l){lang=l;render();}
+render();
+</script>
+</body>
+</html>
