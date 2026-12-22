@@ -157,7 +157,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
     <h2 data-i18n="req_h2">الهواتف المدعومة</h2>
     <div class="req">
       <div><b data-i18n="r1t">كل هواتف أندرويد 12 فما فوق</b><span data-i18n="r1d">القياس الحيّ، والخريطة، والتسجيل، والتحليل، والتقارير.</span></div>
-      <div><b data-i18n="r2t">هواتف Qualcomm بصلاحية الجذر</b><span data-i18n="r2d">رسائل RRC/NAS، وقفل الـband والخلية (PCI)، وقدرة الإرسال، وقيمة TA من الوصول العشوائي، وتفاصيل 5G من المودم. جُرّبت على Galaxy S22 Ultra وGalaxy Z Fold4.</span></div>
+      <div><b data-i18n="r2t">هواتف Qualcomm بصلاحية الجذر</b><span data-i18n="r2d">رسائل RRC/NAS، وقفل الـband والخلية (PCI)، وقدرة الإرسال، وقيمة TA من الوصول العشوائي، وتفاصيل 5G من المودم. جُرّبت على Galaxy S22 Ultra وGalaxy Z Fold4. أما CQI وRank والطبقات وMCS لشبكة 5G فجُرّبت على Galaxy Z Fold4 مع موبيليس وأوريدو.</span></div>
       <div><b data-i18n="r3t">هواتف MediaTek بصلاحية الجذر</b><span data-i18n="r3d">رسائل RRC/NAS مباشرة من سجلّ المودم وفي تقرير التسجيل، وقفل الخلية (PCI + EARFCN) وقفل نطاقات LTE، وقيمة SINR الحقيقية. جُرّبت على Realme بمعالج Helio G99.</span></div>
     </div>
   </div>
@@ -197,7 +197,7 @@ ar:{
   road_lead:"هذه المزايا قيد العمل أو مخطّط لها. الترتيب يعكس أولوياتنا الحالية، وقد يتغيّر حسب ملاحظات المستخدمين.",
   req_h2:"الهواتف المدعومة",
   r1t:"كل هواتف أندرويد 12 فما فوق", r1d:"القياس الحيّ، والخريطة، والتسجيل، والتحليل، والتقارير.",
-  r2t:"هواتف Qualcomm بصلاحية الجذر", r2d:"رسائل RRC/NAS، وقفل الـband والخلية (PCI)، وقدرة الإرسال، وقيمة TA من الوصول العشوائي، وتفاصيل 5G من المودم. جُرّبت على Galaxy S22 Ultra وGalaxy Z Fold4.",
+  r2t:"هواتف Qualcomm بصلاحية الجذر", r2d:"رسائل RRC/NAS، وقفل الـband والخلية (PCI)، وقدرة الإرسال، وقيمة TA من الوصول العشوائي، وتفاصيل 5G من المودم. جُرّبت على Galaxy S22 Ultra وGalaxy Z Fold4. أما CQI وRank والطبقات وMCS لشبكة 5G فجُرّبت على Galaxy Z Fold4 مع موبيليس وأوريدو.",
   r3t:"هواتف MediaTek بصلاحية الجذر", r3d:"رسائل RRC/NAS مباشرة من سجلّ المودم وفي تقرير التسجيل، وقفل الخلية (PCI + EARFCN) وقفل نطاقات LTE، وقيمة SINR الحقيقية. جُرّبت على Realme بمعالج Helio G99.",
   cta_h2:"جرّب NetMon مجاناً لمدة ١٤ يوماً", cta_p:"النسخة المجانية تشمل العرض الحيّ والخريطة دائماً. الاشتراك الاحترافي: 3000 دج شهرياً أو 30000 دج سنوياً.",
   cta_b1:"⬇ تحميل APK", cta_b2:"🤖 اشترِ عبر البوت", foot:"© 2026 NetMon · تطوير BEDIAF AHMED", foot_home:"الصفحة الرئيسية",
@@ -206,9 +206,11 @@ ar:{
     {ic:"📶",img:"shot-live.jpg",t:"القياس الحيّ",d:"جدول مباشر يعرض حالة الشبكة لحظة بلحظة، للشريحتين معاً.",
      l:["RSRP وRSRQ وSINR للخلية الخدمية","الخلايا المجاورة وتجميع الحزم (CA)","5G NSA: قيم PCI وARFCN والـband","نمط الإرسال (TM) وعدد الطبقات","قدرة الإرسال (uplink) وفقد المسار","آخر عملية RACH وقيمة TA"]},
     {ic:"🗺️",img:"shot-map.jpg",t:"الخريطة والأبراج",d:"كل قياس يُسجَّل على الخريطة مع موقعه، مع قاعدة بيانات للأبراج والقطاعات.",
-     l:["تلوين المسار حسب الإشارة أو الـband","قاعدة بيانات للأبراج والقطاعات","ملء PCI/CI للأبراج تلقائياً مع تقرير الأسباب","تدقيق PCI والاتجاهات (azimuth) والتغطية","محاكي القطاعات والأبراج الافتراضية","حفظ مساحات العمل واسترجاعها"]},
+     l:["تلوين المسار حسب الإشارة أو الـband","إبراز برج الخلية الخادمة بحلقة حوله","قياس داخلي على مخطّط المبنى","قاعدة بيانات للأبراج والقطاعات","ملء PCI/CI للأبراج تلقائياً مع تقرير الأسباب","تدقيق PCI والاتجاهات (azimuth) والتغطية","محاكي القطاعات والأبراج الافتراضية","حفظ مساحات العمل واسترجاعها"]},
     {ic:"🔬",img:"shot-rrc.jpg",t:"إشارات RRC / NAS",root:1,d:"التقاط رسائل المودم مباشرة على هواتف Qualcomm وMediaTek، وفكّ ترميزها وشرحها بلغة واضحة.",
-     l:["فكّ ترميز RRC وNAS مباشرة","سبب انقطاع المكالمة (RLF، T310، T304)","أسباب الرفض من الشبكة (EMM / CC)","فشل SCG في 5G EN-DC مع شرح السبب","CQI مقيس من المودم لكل حامل (carrier)","عدّادات وفلاتر للرسائل المهمة","مراجعة الجلسات المسجّلة لاحقاً"]},
+     l:["فكّ ترميز RRC وNAS مباشرة","سبب انقطاع المكالمة (RLF، T310، T304)","أسباب الرفض من الشبكة (EMM / CC)","فشل SCG في 5G EN-DC مع شرح السبب","CQI مقيس من المودم لكل حامل (carrier)","MCS والتعديل وBLER لشبكة 4G (Qualcomm)","عدّادات وفلاتر للرسائل المهمة","مراجعة الجلسات المسجّلة لاحقاً"]},
+    {ic:"5️⃣",t:"تفاصيل 5G من المودم",root:1,d:"خليتا 4G و5G جنباً إلى جنب على الشاشة، بقيم يقرؤها التطبيق من مودم Qualcomm أثناء تسجيل RRC.",
+     l:["PCI وNR-ARFCN والنطاق وعرض النطاق (MHz)","CQI وRank كما يبلّغ عنهما الهاتف للشبكة","عدد طبقات الوصلة الهابطة وMCS اللذان تستعملهما الشبكة","حفظ PCI وعرض النطاق وCQI وRank في ملف CSV","في تقرير PDF: قيم CQI وRank ومتوسط CQI لكل خلية 5G","عدّ إضافة خلايا 5G والانتقال بينها وتحديث إعداداتها","تظهر شرطة مكان أي قيمة لا يوفّرها المودم"]},
     {ic:"📡",img:"shot-neighbors.jpg",t:"الجيران وتضارب PCI",d:"مقارنة الخلايا المجاورة بالخلية الخدمية، وكشف المشكلات الشائعة في التخطيط.",
      l:["قائمة الجيران مع القيم الكاملة","كشف تضارب PCI تلقائياً","الـbands والترددات لكل خلية","قفل الـband أو الخلية (PCI) أو التقنية (بالجذر)"]},
     {ic:"⚡",img:"shot-events.jpg",t:"سجلّ الأحداث",d:"كل حدث مهم في الشبكة يُسجَّل بوقته وموقعه.",
@@ -246,7 +248,7 @@ en:{
   road_lead:"These features are in progress or planned. The order reflects our current priorities and may change with user feedback.",
   req_h2:"Supported phones",
   r1t:"Any phone on Android 12 or later", r1d:"Live view, map, recording, analysis and reports.",
-  r2t:"Rooted Qualcomm phones", r2d:"RRC/NAS messages, band and cell (PCI) lock, uplink power, Timing Advance from random access, and 5G detail from the modem. Tested on Galaxy S22 Ultra and Galaxy Z Fold4.",
+  r2t:"Rooted Qualcomm phones", r2d:"RRC/NAS messages, band and cell (PCI) lock, uplink power, Timing Advance from random access, and 5G detail from the modem. Tested on Galaxy S22 Ultra and Galaxy Z Fold4. 5G CQI, rank, layers and MCS: tested on Galaxy Z Fold4 with Mobilis and Ooredoo.",
   r3t:"Rooted MediaTek phones", r3d:"RRC/NAS messages live from the modem log and in the recording report, cell lock (PCI + EARFCN), LTE band lock, and the real SINR. Tested on a Realme with Helio G99.",
   cta_h2:"Try NetMon free for 14 days", cta_p:"The free tier always includes the live view and the map. Pro plan: 3000 DZD/month or 30000 DZD/year.",
   cta_b1:"⬇ Download APK", cta_b2:"🤖 Buy via the bot", foot:"© 2026 NetMon · by BEDIAF AHMED", foot_home:"Home",
@@ -255,9 +257,11 @@ en:{
     {ic:"📶",img:"shot-live.jpg",t:"Live measurement",d:"A live table of the network state, second by second, for both SIMs.",
      l:["Serving-cell RSRP, RSRQ and SINR","Neighbour cells and carrier aggregation (CA)","5G NSA: PCI, ARFCN and band","Transmission mode (TM) and layers","Uplink power and pathloss","Last RACH and timing advance (TA)"]},
     {ic:"🗺️",img:"shot-map.jpg",t:"Map & towers",d:"Every sample lands on the map with its position, plus a tower and sector database.",
-     l:["Track coloured by signal or band","Tower and sector database","Automatic tower PCI/CI fill with a reasons report","PCI, azimuth and coverage audits","Sector simulator and virtual towers","Save and load workspaces"]},
+     l:["Track coloured by signal or band","Serving tower highlighted with a ring","Indoor survey on a building floorplan","Tower and sector database","Automatic tower PCI/CI fill with a reasons report","PCI, azimuth and coverage audits","Sector simulator and virtual towers","Save and load workspaces"]},
     {ic:"🔬",img:"shot-rrc.jpg",t:"RRC / NAS signaling",root:1,d:"Capture modem messages directly on Qualcomm and MediaTek phones, decoded and explained in plain words.",
-     l:["Live RRC and NAS decoding","Call-drop cause (RLF, T310, T304)","Network reject causes (EMM / CC)","5G EN-DC SCG failures with the reason","Measured CQI from the modem, per carrier","Counters and filters for key messages","Review recorded sessions later"]},
+     l:["Live RRC and NAS decoding","Call-drop cause (RLF, T310, T304)","Network reject causes (EMM / CC)","5G EN-DC SCG failures with the reason","Measured CQI from the modem, per carrier","4G MCS, modulation and BLER (Qualcomm)","Counters and filters for key messages","Review recorded sessions later"]},
+    {ic:"5️⃣",t:"5G detail from the modem",root:1,d:"The 4G and 5G cells side by side on screen, with values the app reads from a Qualcomm modem while the RRC capture runs.",
+     l:["PCI, NR-ARFCN, band and bandwidth (MHz)","CQI and rank, as the phone reports them to the network","Downlink layers and MCS the network uses","PCI, bandwidth, CQI and rank saved in the CSV","In the PDF report: CQI, rank and the average CQI of each 5G cell","5G cell additions, moves and setting updates counted separately","A dash wherever the modem does not provide a value"]},
     {ic:"📡",img:"shot-neighbors.jpg",t:"Neighbours & PCI conflicts",d:"Compare neighbours with the serving cell and catch common planning problems.",
      l:["Full neighbour list with values","Automatic PCI conflict detection","Bands and frequencies per cell","Band, cell (PCI) or RAT lock (root)"]},
     {ic:"⚡",img:"shot-events.jpg",t:"Event log",d:"Every important network event is logged with its time and place.",
@@ -295,7 +299,7 @@ fr:{
   road_lead:"Ces fonctionnalités sont en cours ou prévues. L'ordre reflète nos priorités actuelles et peut évoluer selon vos retours.",
   req_h2:"Téléphones pris en charge",
   r1t:"Tout téléphone Android 12 ou plus", r1d:"Vue en direct, carte, enregistrement, analyse et rapports.",
-  r2t:"Téléphones Qualcomm rootés", r2d:"Messages RRC/NAS, verrouillage de bande et de cellule (PCI), puissance uplink, Timing Advance de l'accès aléatoire et détails 5G du modem. Testé sur Galaxy S22 Ultra et Galaxy Z Fold4.",
+  r2t:"Téléphones Qualcomm rootés", r2d:"Messages RRC/NAS, verrouillage de bande et de cellule (PCI), puissance uplink, Timing Advance de l'accès aléatoire et détails 5G du modem. Testé sur Galaxy S22 Ultra et Galaxy Z Fold4. CQI, rang, couches et MCS en 5G : testés sur Galaxy Z Fold4 avec Mobilis et Ooredoo.",
   r3t:"Téléphones MediaTek rootés", r3d:"Messages RRC/NAS en direct depuis le journal du modem et dans le rapport, verrouillage de cellule (PCI + EARFCN), verrouillage de bandes LTE et vrai SINR. Testé sur un Realme Helio G99.",
   cta_h2:"Essayez NetMon gratuitement 14 jours", cta_p:"La version gratuite inclut toujours la vue en direct et la carte. Pro : 3000 DZD/mois ou 30000 DZD/an.",
   cta_b1:"⬇ Télécharger l'APK", cta_b2:"🤖 Acheter via le bot", foot:"© 2026 NetMon · par BEDIAF AHMED", foot_home:"Accueil",
@@ -304,9 +308,11 @@ fr:{
     {ic:"📶",img:"shot-live.jpg",t:"Mesure en direct",d:"Un tableau en direct de l'état du réseau, seconde par seconde, pour les deux SIM.",
      l:["RSRP, RSRQ et SINR de la cellule serveuse","Cellules voisines et agrégation (CA)","5G NSA : PCI, ARFCN et bande","Mode de transmission (TM) et couches","Puissance uplink et pathloss","Dernier RACH et timing advance (TA)"]},
     {ic:"🗺️",img:"shot-map.jpg",t:"Carte et antennes",d:"Chaque mesure est placée sur la carte, avec une base d'antennes et de secteurs.",
-     l:["Trajet coloré par signal ou bande","Base d'antennes et de secteurs","Remplissage auto PCI/CI avec rapport des raisons","Audits PCI, azimut et couverture","Simulateur de secteurs et antennes virtuelles","Sauvegarde des espaces de travail"]},
+     l:["Trajet coloré par signal ou bande","Antenne serveuse mise en évidence par un anneau","Mesure en intérieur sur le plan du bâtiment","Base d'antennes et de secteurs","Remplissage auto PCI/CI avec rapport des raisons","Audits PCI, azimut et couverture","Simulateur de secteurs et antennes virtuelles","Sauvegarde des espaces de travail"]},
     {ic:"🔬",img:"shot-rrc.jpg",t:"Signalisation RRC / NAS",root:1,d:"Capture des messages du modem sur téléphones Qualcomm et MediaTek, décodés et expliqués simplement.",
-     l:["Décodage RRC et NAS en direct","Cause de coupure d'appel (RLF, T310, T304)","Causes de rejet réseau (EMM / CC)","Échecs SCG en 5G EN-DC avec la raison","CQI mesuré par le modem, par porteuse","Compteurs et filtres","Relecture des sessions enregistrées"]},
+     l:["Décodage RRC et NAS en direct","Cause de coupure d'appel (RLF, T310, T304)","Causes de rejet réseau (EMM / CC)","Échecs SCG en 5G EN-DC avec la raison","CQI mesuré par le modem, par porteuse","MCS, modulation et BLER en 4G (Qualcomm)","Compteurs et filtres","Relecture des sessions enregistrées"]},
+    {ic:"5️⃣",t:"Détails 5G du modem",root:1,d:"Les cellules 4G et 5G côte à côte à l'écran, avec des valeurs lues dans le modem Qualcomm pendant la capture RRC.",
+     l:["PCI, NR-ARFCN, bande et largeur de bande (MHz)","CQI et rang, tels que le téléphone les signale au réseau","Couches et MCS utilisés par le réseau en liaison descendante","PCI, largeur de bande, CQI et rang enregistrés dans le CSV","Dans le rapport PDF : CQI, rang et CQI moyen de chaque cellule 5G","Ajouts, changements et mises à jour des cellules 5G comptés séparément","Un tiret lorsque le modem ne fournit pas la valeur"]},
     {ic:"📡",img:"shot-neighbors.jpg",t:"Voisines et conflits PCI",d:"Comparer les voisines à la cellule serveuse et repérer les erreurs de planification.",
      l:["Liste complète des voisines","Détection auto des conflits PCI","Bandes et fréquences par cellule","Verrouillage bande, cellule (PCI) ou techno (root)"]},
     {ic:"⚡",img:"shot-events.jpg",t:"Journal des événements",d:"Chaque événement réseau important est enregistré avec l'heure et le lieu.",
