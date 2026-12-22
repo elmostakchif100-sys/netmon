@@ -166,6 +166,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
     <div class="card">
       <h3 data-i18n="s5_h1">1. التحقّق من دعم جهازك</h3>
       <p data-i18n="s5_p1">أندرويد 12 وما فوق، بمعالج Qualcomm Snapdragon أو MediaTek.</p>
+      <p data-i18n="s5_ok">✅ مُجرّب ميدانياً: Realme (معالج Helio G99)، أندرويد 14 — بـDF Root ثم ReSukiSu، مع NetMon إصدار 453.</p>
       <h3 data-i18n="s5_h2">2. الحصول على الصلاحية المؤقتة</h3>
       <div data-i18n="s5_p2">تفعيل روت مؤقت دون كمبيوتر ودون فتح الـ Bootloader، باستعمال تطبيقين، والروت يختفي عند إعادة تشغيل الهاتف:<ol><li>حمّل وثبّت تطبيق <b>DFRoot</b> (الرابط في الأعلى).</li><li>حمّل وثبّت تطبيق <b>ReSukiSu</b> (مدير الروت)، واختر نسخة <b>Universal</b>.</li><li>افتح ReSukiSu أولاً — سيبيّن أنه لا توجد صلاحيات روت حالياً.</li><li>افتح DFRoot، اختر ReSukiSu كمدير للروت، ثم اضغط <b>Launch Root</b>. إذا لم تنجح من أول مرة، أعِد المحاولة حتى تظهر رسالة <b>DF Root Success</b>.</li><li>امنح صلاحيات Superuser للتطبيقات التي تحتاجها يدوياً من واجهة ReSukiSu.</li></ol>ملاحظة: الطريقة مؤقتة — إعادة التشغيل الكامل تُلغي الروت فتعيد الخطوات، بينما إعادة التشغيل السلس (Soft Restart) قد لا تفقده.</div>
 <!-- أقسام إضافية جاهزة للتعبئة لاحقاً (مخفية حالياً):
@@ -218,7 +219,7 @@ const I18N={
   s5_h:"خطوات تفعيل الصلاحية على جهازك",
   s5_tag:"هذا القسم تكمّله بنفسك",
   s5_intro:"— اكتب هنا خطوات تفعيل الروت المؤقت وتشغيل تسجيل RRC كما جرّبتها على هاتفك. مثال لعناوين فرعية تبدأ منها:",
-  s5_h1:"1. التحقّق من دعم جهازك", s5_p1:"أندرويد 12 وما فوق، بمعالج Qualcomm Snapdragon أو MediaTek.",
+  s5_h1:"1. التحقّق من دعم جهازك", s5_p1:"أندرويد 12 وما فوق، بمعالج Qualcomm Snapdragon أو MediaTek.", s5_ok:"✅ مُجرّب ميدانياً: Realme (معالج Helio G99)، أندرويد 14 — بـDF Root ثم ReSukiSu، مع NetMon إصدار 453.",
   s5_h2:"2. الحصول على الصلاحية المؤقتة", s5_p2:"تفعيل روت مؤقت دون كمبيوتر ودون فتح الـ Bootloader، باستعمال تطبيقين، والروت يختفي عند إعادة تشغيل الهاتف:<ol><li>حمّل وثبّت تطبيق <b>DFRoot</b> (الرابط في الأعلى).</li><li>حمّل وثبّت تطبيق <b>ReSukiSu</b> (مدير الروت)، واختر نسخة <b>Universal</b>.</li><li>افتح ReSukiSu أولاً — سيبيّن أنه لا توجد صلاحيات روت حالياً.</li><li>افتح DFRoot، اختر ReSukiSu كمدير للروت، ثم اضغط <b>Launch Root</b>. إذا لم تنجح من أول مرة، أعِد المحاولة حتى تظهر رسالة <b>DF Root Success</b>.</li><li>امنح صلاحيات Superuser للتطبيقات التي تحتاجها يدوياً من واجهة ReSukiSu.</li></ol>ملاحظة: الطريقة مؤقتة — إعادة التشغيل الكامل تُلغي الروت فتعيد الخطوات، بينما إعادة التشغيل السلس (Soft Restart) قد لا تفقده.",
   s5_h3:"3. تشغيل تسجيل RRC داخل NetMon", s5_p3:"(من أي زر داخل التطبيق، وماذا يظهر عند النجاح)",
   s5_h4:"4. حلول للمشاكل الشائعة", s5_p4:"(0 records، تعارض مع تطبيقات أخرى، إعادة التشغيل…)"
@@ -253,7 +254,7 @@ const I18N={
   s5_h:"Steps to enable the permission on your device",
   s5_tag:"You fill in this section",
   s5_intro:"— Write here the steps to enable temporary root and start RRC logging as you tested them on your phone. Example sub-headings to start from:",
-  s5_h1:"1. Check your device is supported", s5_p1:"Android 12 or newer, with a Qualcomm Snapdragon or MediaTek chipset.",
+  s5_h1:"1. Check your device is supported", s5_p1:"Android 12 or newer, with a Qualcomm Snapdragon or MediaTek chipset.", s5_ok:"✅ Field-verified: Realme (Helio G99 chipset), Android 14 — using DF Root then ReSukiSu, with NetMon v453.",
   s5_h2:"2. Get the temporary permission", s5_p2:"Temporary root with no PC and without unlocking the bootloader, using two apps; the root is lost when the phone restarts:<ol><li>Download and install <b>DFRoot</b> (link above).</li><li>Download and install <b>ReSukiSu</b> (the root manager), and choose the <b>Universal</b> build.</li><li>Open ReSukiSu first — it will show that there is no root yet.</li><li>Open DFRoot, select ReSukiSu as the root manager, then tap <b>Launch Root</b>. If it fails the first time, retry until you see <b>DF Root Success</b>.</li><li>Grant Superuser rights to the apps you need, manually, from the ReSukiSu interface.</li></ol>Note: this is temporary — a full restart revokes root and you repeat the steps, while a soft restart may keep it.",
   s5_h3:"3. Start RRC logging inside NetMon", s5_p3:"(which button in the app, and what appears on success)",
   s5_h4:"4. Fixes for common issues", s5_p4:"(0 records, conflict with other apps, reboot…)"
@@ -288,7 +289,7 @@ const I18N={
   s5_h:"Étapes pour activer la permission sur votre appareil",
   s5_tag:"Vous complétez cette section",
   s5_intro:"— Écrivez ici les étapes pour activer le root temporaire et démarrer le journal RRC telles que vous les avez testées sur votre téléphone. Exemples de sous-titres pour commencer :",
-  s5_h1:"1. Vérifier que votre appareil est pris en charge", s5_p1:"Android 12 ou plus récent, avec une puce Qualcomm Snapdragon ou MediaTek.",
+  s5_h1:"1. Vérifier que votre appareil est pris en charge", s5_p1:"Android 12 ou plus récent, avec une puce Qualcomm Snapdragon ou MediaTek.", s5_ok:"✅ Testé sur le terrain : Realme (puce Helio G99), Android 14 — avec DF Root puis ReSukiSu, avec NetMon v453.",
   s5_h2:"2. Obtenir la permission temporaire", s5_p2:"Root temporaire sans PC et sans déverrouiller le bootloader, à l’aide de deux applications ; le root est perdu au redémarrage du téléphone :<ol><li>Téléchargez et installez <b>DFRoot</b> (lien ci-dessus).</li><li>Téléchargez et installez <b>ReSukiSu</b> (le gestionnaire de root), et choisissez la version <b>Universal</b>.</li><li>Ouvrez d’abord ReSukiSu — il indiquera qu’il n’y a pas encore de root.</li><li>Ouvrez DFRoot, sélectionnez ReSukiSu comme gestionnaire de root, puis appuyez sur <b>Launch Root</b>. En cas d’échec, réessayez jusqu’au message <b>DF Root Success</b>.</li><li>Accordez les droits Superuser aux applications voulues, manuellement, depuis l’interface ReSukiSu.</li></ol>Remarque : c’est temporaire — un redémarrage complet révoque le root et il faut recommencer, tandis qu’un redémarrage à chaud peut le conserver.",
   s5_h3:"3. Démarrer le journal RRC dans NetMon", s5_p3:"(quel bouton dans l’app, et ce qui s’affiche en cas de succès)",
   s5_h4:"4. Solutions aux problèmes courants", s5_p4:"(0 records, conflit avec d’autres apps, redémarrage…)"
