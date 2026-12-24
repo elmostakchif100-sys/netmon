@@ -49,7 +49,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>الموقع الجغرافي (GPS):</b> أثناء القياس والتسجيل فقط، لرسم التغطية على الخريطة. يمكن أن يستمر في الخلفية أثناء التسجيل (مع إشعار ظاهر).</li>
 <li><b>رسائل التأشير RRC/NAS</b> (للهواتف المروّتة root فقط، وبطلب منك): قد تحتوي على معرّفات شبكة، منها معرّفات مؤقتة للمشترك، وأحيانًا معرّف الشريحة (IMSI) في بعض الرسائل.</li>
 <li><b>الإعدادات:</b> مفتاح الرخصة، ومفاتيح API للذكاء الاصطناعي إن أدخلتها، وتفضيلاتك.</li>
-<li><b>اختبار المكالمات والرسائل القصيرة (SMS)</b> (اختياري): رقم الهاتف الذي تكتبه أنت للاختبار. لا يتصل التطبيق ولا يرسل رسالة إلا عندما تبدأ أنت الاختبار، ولا يقرأ رسائلك ولا جهات اتصالك. تُحتسب المكالمة والرسالة من رصيدك لدى المشغّل.</li>
+<li><b>اختبار المكالمات والرسائل القصيرة (SMS)</b> (اختياري): رقم الهاتف الذي تكتبه أنت للاختبار. لا يتصل التطبيق ولا يرسل رسالة إلا عندما تبدأ أنت الاختبار، ولا يقرأ رسائلك ولا جهات اتصالك. تُحتسب المكالمة والرسالة من رصيدك لدى المشغّل. منذ الإصدار 497 لا يُكتب من الرقم في التسجيلات والتقارير إلا آخر رقمين؛ أما ملفات CSV المسجّلة بإصدارات سابقة فقد تحتوي على الرقم كاملاً.</li>
 </ul>
 <p>هذه البيانات لا تُرسل إلينا. الملفات التي تصدّرها (CSV، PDF، KML، Excel، pcap) تبقى عندك، وأنت من يقرّر مع من يشاركها. انتبه: ملفات التسجيل تحتوي على مسار تنقّلك ومعرّفات شبكتك.</p>
 <h2>3. البيانات التي تصل إلى خادمنا</h2>
@@ -92,7 +92,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>Localisation (GPS) :</b> uniquement pendant la mesure et l'enregistrement, pour tracer la couverture sur la carte. Elle peut continuer en arrière-plan pendant un enregistrement (avec une notification visible).</li>
 <li><b>Messages de signalisation RRC/NAS</b> (téléphones rootés uniquement, à votre demande) : ils peuvent contenir des identifiants réseau, dont des identifiants temporaires d'abonné et parfois l'identifiant de la carte SIM (IMSI) dans certains messages.</li>
 <li><b>Réglages :</b> clé de licence, clés API d'IA si vous les saisissez, préférences.</li>
-<li><b>Test d'appel et de SMS</b> (facultatif) : le numéro que vous saisissez vous-même pour le test. L'application n'appelle et n'envoie un SMS que lorsque vous lancez le test ; elle ne lit ni vos SMS ni vos contacts. L'appel et le SMS sont facturés par votre opérateur.</li>
+<li><b>Test d'appel et de SMS</b> (facultatif) : le numéro que vous saisissez vous-même pour le test. L'application n'appelle et n'envoie un SMS que lorsque vous lancez le test ; elle ne lit ni vos SMS ni vos contacts. L'appel et le SMS sont facturés par votre opérateur. Depuis la version 497, seuls les deux derniers chiffres du numéro figurent dans les enregistrements et les rapports ; les fichiers CSV enregistrés avec une version antérieure peuvent contenir le numéro complet.</li>
 </ul>
 <p>Ces données ne nous sont pas envoyées. Les fichiers que vous exportez (CSV, PDF, KML, Excel, pcap) restent chez vous, et c'est vous qui décidez avec qui les partager. Attention : un enregistrement contient votre trajet et les identifiants de votre réseau.</p>
 <h2>3. Données reçues par notre serveur</h2>
@@ -135,7 +135,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>Location (GPS):</b> only while measuring and recording, to draw coverage on the map. It can continue in the background during a recording (with a visible notification).</li>
 <li><b>RRC/NAS signalling messages</b> (rooted phones only, at your request): these can contain network identifiers, including temporary subscriber identities and, in some messages, the SIM identity (IMSI).</li>
 <li><b>Settings:</b> license key, AI API keys if you enter them, preferences.</li>
-<li><b>Call and SMS test</b> (optional): the phone number you type yourself for the test. The app calls or sends an SMS only when you start the test; it does not read your messages or your contacts. Your operator charges for the call and the SMS.</li>
+<li><b>Call and SMS test</b> (optional): the phone number you type yourself for the test. The app calls or sends an SMS only when you start the test; it does not read your messages or your contacts. Your operator charges for the call and the SMS. Since version 497 only the last two digits of the number are written in recordings and reports; CSV files recorded with an earlier version may contain the full number.</li>
 </ul>
 <p>This data is not sent to us. Files you export (CSV, PDF, KML, Excel, pcap) stay with you, and you decide whom to share them with. Note that a recording contains your route and your network identifiers.</p>
 <h2>3. Data our server receives</h2>
