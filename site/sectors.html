@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetMon — فحص قطاعات الأبراج / Tower sector check</title>
+<meta name="description" content="NetMon: فحص ملف الأبراج من الجولات الميدانية، أي خلية (PCI) على أي قطاع. Check a towers file from drive tests: which PCI is on which sector.">
+<meta name="theme-color" content="#4f46e5">
+<style>
+  :root{--bg:#0b1020;--bg2:#0f1630;--card:#141c38;--line:#223056;--ink:#e8ecf5;--mut:#9fb0d6;--acc:#6366f1;--cy:#3dd6f5;--ok:#34d399;--warn:#f0b24b}
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#0b1020,#0d1328);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;line-height:1.7}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 18px;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+  .brand .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--cy));display:grid;place-items:center;color:#fff;font-weight:900}
+  .brand small{display:block;font-weight:600;font-size:12px;color:var(--mut)}
+  .tools{display:flex;gap:8px;align-items:center}
+  a.home{color:var(--cy);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:7px 12px;border-radius:10px}
+  .langsw button{background:#101a38;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 11px;font-size:13px;cursor:pointer}
+  .langsw button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+  h1{font-size:25px;margin:6px 0 4px}
+  .lead{color:var(--mut);margin:0 0 20px;font-size:15px}
+  h2{font-size:18px;margin:26px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:start}
+  th{background:#101a38;color:var(--cy);font-weight:700}
+  td.lim{color:var(--warn)}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:14px 0;font-size:14px;color:var(--mut)}
+  .note b{color:var(--ink)}
+  code{background:#101a38;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+  [data-lang]{display:none}
+  html[lang="ar"] [data-lang="ar"]{display:block}
+  html[lang="en"] [data-lang="en"]{display:block}
+  html[lang="fr"] [data-lang="fr"]{display:block}
+  ul,ol{margin:8px 0;padding-inline-start:20px} li{margin:7px 0}
+  .c{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:9px;vertical-align:-1px}
+  .tw{overflow-x:auto}
+</style>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https://netmondz.com/ingest',ui_host:'https://us.posthog.com',capture_pageview:true,autocapture:true});
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="dot">N</span><span>NetMon<small>فحص القطاعات · Sector check</small></span></div>
+    <div class="tools"><a class="home" href="/features.html" id="back">المميزات</a>
+      <span class="langsw"><button data-l="ar">ع</button> <button data-l="en">EN</button> <button data-l="fr">FR</button></span></div>
+  </header>
+<section data-lang="ar">
+<h1>فحص قطاعات الأبراج</h1>
+<p class="lead">يفحص NetMon ملف أبراجك من جولاتك: أي خلية على أي قطاع، مع الدليل.</p>
+<h2>الغرض من هذا الفحص</h2>
+<p>يحتاج ملف الأبراج إلى معرفة القطاع الذي تنتمي إليه كل خلية (PCI) والاتجاه (azimuth) الذي ينظر إليه كل هوائي. يقارن NetMon الملف بما قاسه الهاتف أثناء الجولات، ويبيّن ما يوافق وما يحتاج إلى تحقّق.</p>
+<p>تُقرأ أرقام PCI و EARFCN و CI و eNB من الهاتف مباشرة. أما اتجاه الهوائي فلا يستطيع أي هاتف قراءته.</p>
+<h2>معنى الكلمات</h2>
+<ul><li>القطاع S0: الأقرب إلى الشمال، ثم S1 و S2 مع عقارب الساعة. يُحسب هذا الترقيم من الاتجاهات، وليس رقم القطاع عند المشغّل.</li><li>المكان: مربع طوله نحو 30 متراً. الوقوف طويلاً في مكان واحد يُحسب مرة واحدة.</li><li>جهة الخدمة: متوسط الجهة التي خدمت فيها الخلية الهاتف، انطلاقاً من البرج. تتبع هذه الجهة الطرق التي سرت فيها، فهي ليست اتجاه الهوائي.</li><li>الأقوى أمام القطاع: خلية البرج التي كانت أقوى إشارة في الأماكن الواقعة أمام القطاع (25 درجة على كل جانب، بين 80 و900 متر)، ولو لم تكن هي الخادمة.</li><li>بالإقصاء: خلية بين قطاعين أحدهما له خليته، فيُقترح عليها القطاع الآخر. هذا استنتاج وليس قياساً.</li></ul>
+<h2>ألوان الخريطة</h2>
+<ul style="list-style:none;padding:0"><li><span class="c" style="background:#2bc878"></span>أخضر: مكتوبة على القطاع الذي يوافق القياس.</li><li><span class="c" style="background:#5ab4ff"></span>أزرق: واضحة، لكنها غير مكتوبة في الملف.</li><li><span class="c" style="background:#ff4d5e"></span>أحمر: مكتوبة على قطاع آخر أو في الجهة المعاكسة.</li><li><span class="c" style="background:#ffa532"></span>برتقالي: الأماكن قليلة.</li><li><span class="c" style="background:#d68cff"></span>بنفسجي: الأماكن كافية لكنها لا توافق اتجاهات الملف.</li><li><span class="c" style="background:transparent;border:2px solid #ff4d5e"></span>علامة S1? في دائرة حمراء: خلية أخرى أقوى بوضوح أمام هذا القطاع.</li></ul>
+<h2>طريقة العمل</h2>
+<ol><li>سجّل جولات حول البرج من كل الجهات، بين 100 و400 متر، دون قفل الخلية.</li><li>افتح قائمة الأبراج ثم «ترتيب القطاعات من كل التسجيلات».</li><li>راجع الاقتراحات، واترك العلامة على ما تتأكد منه فقط، ثم احفظ. تُحفظ نسخة من الملف السابق قبل كل تغيير.</li><li>إذا طُلب التحقّق من الهوائي، فقف تحت البرج وانظر إلى جهة الهوائي أو قِسها بالبوصلة بعيداً عن الحديد.</li><li>صحّح الاتجاه بضغطة مطوّلة على البرج في الخريطة، ثم أعد الفحص.</li></ol>
+<h2>مثال لقراءة النتائج</h2><p class="lead">الأرقام في هذا المثال مخترعة للشرح فقط، ولا تخصّ برجاً حقيقياً.</p><div class="tw"><table><tr><th>PCI</th><th>في الملف</th><th>جهة الخدمة (الأماكن)</th><th>الأقوى أمام القطاع</th><th>النتيجة</th></tr><tr><td><bdi dir=ltr>101</bdi></td><td><bdi dir=ltr>S0 20°</bdi></td><td><bdi dir=ltr>28° (64)</bdi></td><td><bdi dir=ltr>PCI 101: 40/42 · PCI 102: 2/42</bdi></td><td>لا تناقض مع الملف</td></tr><tr><td><bdi dir=ltr>102</bdi></td><td><bdi dir=ltr>S1 140°</bdi></td><td><bdi dir=ltr>205° (51)</bdi></td><td><bdi dir=ltr>PCI 102: 7/24 · PCI 101: 17/24</bdi></td><td>خلية أخرى أقوى أمام القطاع: تحقّق من الهوائي</td></tr><tr><td><bdi dir=ltr>103</bdi></td><td><bdi dir=ltr>S2 260°</bdi></td><td><bdi dir=ltr>248° (9)</bdi></td><td>لم يُفحص (3 من 8)</td><td>توافق الملف، ولم يُفحص ما أمام القطاع</td></tr></table></div><ul><li>الخلية 101 (القطاع S0): الأقوى في 40 من 42 مكاناً أمام قطاعها، وجهة خدمتها قريبة من الاتجاه المكتوب. لا شيء يحتاج إلى تغيير.</li><li>الخلية 102 (القطاع S1): الخلية 101 أقوى منها في 17 من 24 مكاناً أمام القطاع، وقد خدمت في جهة 205 درجات بينما الاتجاه المكتوب 140. يجب النظر إلى الهوائي قبل تغيير الملف.</li><li>الخلية 103 (القطاع S2): توافق الملف، لكن القياس شمل 3 أماكن فقط أمام القطاع والمطلوب 8. تلزم جولة أخرى في هذه الجهة.</li></ul>
+<h2>حدود هذه الطريقة</h2>
+<ul><li>المباني وميل الهوائي والانعكاسات تغيّر الخلية الأقوى، ولذلك فالنتيجة دليل وليست إثباتاً.</li><li>قياسات جولة واحدة أضعف من قياسات عدة جولات في طرق مختلفة.</li><li>عبارة «لم يُفحص» تعني عدم وجود قياس كافٍ، ولا تعني أن الاتجاه صحيح.</li><li>إذا كان لبرج واحد أكثر من موقع أو أكثر من هوائي للقطاع نفسه، فقد لا تنطبق النتيجة.</li></ul>
+<div class="note">القواعد ثابتة ومعلنة، ويمكنك التحقّق من كل نتيجة بالأعداد المذكورة معها. تُحسب على الهاتف، ولا يُكتب شيء في ملفك دون موافقتك. جُرّبت الميزة ميدانياً على Samsung Galaxy Z Fold 4.</div>
+<p class="foot">متاحة ابتداءً من الإصدار 509.</p>
+</section>
+<section data-lang="en">
+<h1>Checking the sectors of the towers</h1>
+<p class="lead">NetMon checks your towers file from your own drives: which cell is on which sector, with the evidence.</p>
+<h2>What this check is for</h2>
+<p>A towers file has to say which sector each cell (PCI) belongs to and where each antenna looks (azimuth). NetMon compares the file with what the phone measured while driving, and shows what fits and what needs a check.</p>
+<p>PCI, EARFCN, CI and eNB are read by the phone. The azimuth of an antenna cannot be read by any phone.</p>
+<h2>What the words mean</h2>
+<ul><li>S0: the sector nearest to north, then S1 and S2 clockwise. This number is worked out from the azimuths; it is not the operator&#x27;s sector number.</li><li>Place: a square of about 30 metres. Standing still for a long time counts once.</li><li>Served towards: the average side, seen from the tower, where the cell served the phone. It follows the roads you drove, so it is not the azimuth of the antenna.</li><li>Strongest in front: the cell of the tower with the strongest signal at the places in front of a sector (25 degrees on each side, 80 to 900 metres), even when it was not the serving cell.</li><li>By elimination: a cell between two sectors, one of which already has its cell, is proposed on the other. This is a deduction, not a measurement.</li></ul>
+<h2>Colours on the map</h2>
+<ul style="list-style:none;padding:0"><li><span class="c" style="background:#2bc878"></span>Green: written on the sector that fits the measurement.</li><li><span class="c" style="background:#5ab4ff"></span>Blue: clear, but not written in the file.</li><li><span class="c" style="background:#ff4d5e"></span>Red: written on another sector or on the opposite side.</li><li><span class="c" style="background:#ffa532"></span>Orange: too few places.</li><li><span class="c" style="background:#d68cff"></span>Violet: enough places, but they do not fit the azimuths of the file.</li><li><span class="c" style="background:transparent;border:2px solid #ff4d5e"></span>S1? in a red ring: another cell is clearly stronger in front of this sector.</li></ul>
+<h2>How to work</h2>
+<ol><li>Record drives on every side of the tower, 100 to 400 metres away, without a cell lock.</li><li>Open Towers, then &quot;Arrange the sectors from all recordings&quot;.</li><li>Read the proposals, keep the tick only on those you are sure of, then save. A copy of the previous file is saved before each change.</li><li>When asked to check an antenna, stand below the tower and look where it points, or measure it with a compass away from metal.</li><li>Correct the azimuth with a long press on the tower on the map, then check again.</li></ol>
+<h2>How to read the results: an example</h2><p class="lead">The numbers of this example are invented for the explanation. They belong to no real tower.</p><div class="tw"><table><tr><th>PCI</th><th>In the file</th><th>Served towards (places)</th><th>Strongest in front</th><th>Result</th></tr><tr><td><bdi dir=ltr>101</bdi></td><td><bdi dir=ltr>S0 20°</bdi></td><td><bdi dir=ltr>28° (64)</bdi></td><td><bdi dir=ltr>PCI 101: 40/42 · PCI 102: 2/42</bdi></td><td>No contradiction with the file</td></tr><tr><td><bdi dir=ltr>102</bdi></td><td><bdi dir=ltr>S1 140°</bdi></td><td><bdi dir=ltr>205° (51)</bdi></td><td><bdi dir=ltr>PCI 102: 7/24 · PCI 101: 17/24</bdi></td><td>Another cell is stronger in front: check the antenna</td></tr><tr><td><bdi dir=ltr>103</bdi></td><td><bdi dir=ltr>S2 260°</bdi></td><td><bdi dir=ltr>248° (9)</bdi></td><td>not checked (3 of 8)</td><td>Fits the file; the front was not checked</td></tr></table></div><ul><li>Cell 101 (sector S0): the strongest at 40 of 42 places in front of its sector, and it served close to the written azimuth. Nothing to change.</li><li>Cell 102 (sector S1): cell 101 is stronger at 17 of 24 places in front of the sector, and 102 served towards 205 degrees while the file says 140. Look at the antenna before changing the file.</li><li>Cell 103 (sector S2): it fits the file, but only 3 places were measured in front of the sector and 8 are needed. Drive again on that side.</li></ul>
+<h2>Limits of the method</h2>
+<ul><li>Buildings, antenna tilt and reflections change which cell is the strongest, so the result is evidence, not proof.</li><li>One drive is weaker evidence than several drives on different roads.</li><li>&quot;Not checked&quot; means there is not enough measurement. It does not mean that the azimuth is right.</li><li>The result may not apply to a tower with several positions, or with several antennas for one sector.</li></ul>
+<div class="note">The rules are fixed and stated, and each result can be checked from the counts shown with it. It is worked out on the phone, and nothing is written in your file without your approval. Field-tested on a Samsung Galaxy Z Fold 4.</div>
+<p class="foot">Available from version 509.</p>
+</section>
+<section data-lang="fr">
+<h1>Vérifier les secteurs des antennes</h1>
+<p class="lead">NetMon vérifie votre fichier d&#x27;antennes à partir de vos parcours : quelle cellule est sur quel secteur, avec les preuves chiffrées.</p>
+<h2>À quoi sert cette vérification</h2>
+<p>Un fichier d&#x27;antennes doit indiquer à quel secteur appartient chaque cellule (PCI) et vers où regarde chaque antenne (azimut). NetMon compare ce fichier à ce que le téléphone a mesuré pendant les parcours et montre ce qui concorde et ce qui demande un contrôle.</p>
+<p>PCI, EARFCN, CI et eNB sont lus par le téléphone. L&#x27;azimut d&#x27;une antenne ne peut être lu par aucun téléphone.</p>
+<h2>Le sens des mots</h2>
+<ul><li>S0 : le secteur le plus proche du nord, puis S1 et S2 dans le sens horaire. Ce numéro est calculé à partir des azimuts ; ce n&#x27;est pas le numéro de secteur de l&#x27;opérateur.</li><li>Lieu : un carré d&#x27;environ 30 mètres. Rester longtemps au même endroit compte une seule fois.</li><li>Côté servi : la direction moyenne, vue du site, où la cellule a servi le téléphone. Elle suit les routes parcourues ; ce n&#x27;est donc pas l&#x27;azimut de l&#x27;antenne.</li><li>La plus forte devant : la cellule du site dont le signal est le plus fort aux lieux situés devant un secteur (25 degrés de chaque côté, de 80 à 900 mètres), même si elle n&#x27;était pas la cellule serveuse.</li><li>Par élimination : une cellule entre deux secteurs, dont l&#x27;un a déjà la sienne, est proposée sur l&#x27;autre. C&#x27;est une déduction, pas une mesure.</li></ul>
+<h2>Les couleurs sur la carte</h2>
+<ul style="list-style:none;padding:0"><li><span class="c" style="background:#2bc878"></span>Vert : inscrite sur le secteur qui concorde avec la mesure.</li><li><span class="c" style="background:#5ab4ff"></span>Bleu : claire, mais absente du fichier.</li><li><span class="c" style="background:#ff4d5e"></span>Rouge : inscrite sur un autre secteur ou du côté opposé.</li><li><span class="c" style="background:#ffa532"></span>Orange : trop peu de lieux.</li><li><span class="c" style="background:#d68cff"></span>Violet : assez de lieux, mais ils ne concordent pas avec les azimuts du fichier.</li><li><span class="c" style="background:transparent;border:2px solid #ff4d5e"></span>S1? dans un cercle rouge : une autre cellule est nettement plus forte devant ce secteur.</li></ul>
+<h2>Comment procéder</h2>
+<ol><li>Enregistrez des parcours de tous les côtés du site, à 100 à 400 mètres, sans verrouillage de cellule.</li><li>Ouvrez le menu des antennes, puis « Arrange the sectors from all recordings ».</li><li>Lisez les propositions, ne laissez cochées que celles dont vous êtes sûr, puis enregistrez. Une copie du fichier précédent est gardée avant chaque modification.</li><li>Si un contrôle de l&#x27;antenne est demandé, placez-vous sous le site et regardez vers où elle pointe, ou mesurez à la boussole loin du métal.</li><li>Corrigez l&#x27;azimut par un appui long sur le site sur la carte, puis vérifiez de nouveau.</li></ol>
+<h2>Lire les résultats : un exemple</h2><p class="lead">Les chiffres de cet exemple sont inventés pour l&#x27;explication. Ils ne correspondent à aucun site réel.</p><div class="tw"><table><tr><th>PCI</th><th>Dans le fichier</th><th>Côté servi (lieux)</th><th>La plus forte devant</th><th>Résultat</th></tr><tr><td><bdi dir=ltr>101</bdi></td><td><bdi dir=ltr>S0 20°</bdi></td><td><bdi dir=ltr>28° (64)</bdi></td><td><bdi dir=ltr>PCI 101: 40/42 · PCI 102: 2/42</bdi></td><td>Aucune contradiction avec le fichier</td></tr><tr><td><bdi dir=ltr>102</bdi></td><td><bdi dir=ltr>S1 140°</bdi></td><td><bdi dir=ltr>205° (51)</bdi></td><td><bdi dir=ltr>PCI 102: 7/24 · PCI 101: 17/24</bdi></td><td>Une autre cellule est plus forte devant : contrôlez l&#x27;antenne</td></tr><tr><td><bdi dir=ltr>103</bdi></td><td><bdi dir=ltr>S2 260°</bdi></td><td><bdi dir=ltr>248° (9)</bdi></td><td>non vérifié (3 sur 8)</td><td>Concorde avec le fichier ; l&#x27;avant n&#x27;a pas été vérifié</td></tr></table></div><ul><li>Cellule 101 (secteur S0) : la plus forte à 40 des 42 lieux devant son secteur, et servie près de l&#x27;azimut inscrit. Rien à changer.</li><li>Cellule 102 (secteur S1) : la cellule 101 est plus forte à 17 des 24 lieux devant le secteur, et la 102 a servi vers 205 degrés alors que le fichier indique 140. Regardez l&#x27;antenne avant de modifier le fichier.</li><li>Cellule 103 (secteur S2) : elle concorde avec le fichier, mais 3 lieux seulement ont été mesurés devant le secteur et il en faut 8. Refaites un parcours de ce côté.</li></ul>
+<h2>Les limites de la méthode</h2>
+<ul><li>Les bâtiments, le tilt et les réflexions changent la cellule la plus forte : le résultat est un indice, pas une preuve.</li><li>Un seul parcours pèse moins que plusieurs parcours sur des routes différentes.</li><li>« Non vérifié » signifie que les mesures manquent, pas que l&#x27;azimut est juste.</li><li>Le résultat peut ne pas s&#x27;appliquer à un site réparti sur plusieurs positions, ou à plusieurs antennes pour un même secteur.</li></ul>
+<div class="note">Les règles sont fixes et décrites ici, et chaque résultat peut être contrôlé avec les nombres affichés. Le calcul se fait sur le téléphone, et rien n&#x27;est écrit dans votre fichier sans votre accord. Testé sur le terrain avec un Samsung Galaxy Z Fold 4.</div>
+<p class="foot">Disponible à partir de la version 509. Interface en arabe et en anglais.</p>
+</section>
+</div>
+<script>
+(function(){
+  var T={ar:'المميزات',en:'Features',fr:'Fonctions'};
+  function set(l){ if(!T[l])l='ar'; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    document.getElementById('back').textContent=T[l];
+    document.querySelectorAll('[data-l]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});
+    try{localStorage.setItem('netmon_lang',l)}catch(e){} }
+  document.querySelectorAll('[data-l]').forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-l'))})});
+  var s='ar'; try{s=localStorage.getItem('netmon_lang')||'ar'}catch(e){} set(s);
+})();
+</script>
+</body>
+</html>
