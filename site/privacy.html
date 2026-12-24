@@ -39,7 +39,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button>
 </div></div></header>
 <main>
-<article id="ar" lang="ar" dir="rtl"><h1>سياسة الخصوصية</h1><p class="date">آخر تحديث: 11 ديسمبر 2026</p><div class="sum">باختصار: لا حساب، لا إعلانات، ولا أدوات تتبّع أو تحليلات في التطبيق. قياساتك وتسجيلاتك تبقى في هاتفك، ولا تخرج منه إلا إذا اخترت أنت مشاركتها. خادمنا لا يستقبل إلا ما يلزم لتفعيل الرخصة، وملخّص التسجيل إذا طلبت تحليلًا من NetMon AI.</div>
+<article id="ar" lang="ar" dir="rtl"><h1>سياسة الخصوصية</h1><p class="date">آخر تحديث: 24 ديسمبر 2026</p><div class="sum">باختصار: لا حساب، لا إعلانات، ولا أدوات تتبّع أو تحليلات في التطبيق. قياساتك وتسجيلاتك تبقى في هاتفك، ولا تخرج منه إلا إذا اخترت أنت مشاركتها. خادمنا لا يستقبل إلا ما يلزم لتفعيل الرخصة، وملخّص التسجيل إذا طلبت تحليلًا من NetMon AI.</div>
 <h2>1. من نحن</h2>
 <p>NetMon تطبيق أندرويد لقياس شبكات الهاتف المحمول (4G/5G)، يطوّره BEDIAF AHMED، الجزائر العاصمة، الجزائر ("نحن"). تشرح هذه السياسة ما يعالجه التطبيق والموقع netmondz.com من بيانات، ولماذا. للتواصل: البريد: <a href="mailto:netmontestdriver@gmail.com">netmontestdriver@gmail.com</a> · الهاتف: <span dir="ltr">+213 662 14 04 49</span> · تيليغرام: <a href="https://t.me/NetMonDZ_bot" dir="ltr">@NetMonDZ_bot</a></p>
 <h2>2. البيانات التي تبقى في هاتفك</h2>
@@ -49,6 +49,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>الموقع الجغرافي (GPS):</b> أثناء القياس والتسجيل فقط، لرسم التغطية على الخريطة. يمكن أن يستمر في الخلفية أثناء التسجيل (مع إشعار ظاهر).</li>
 <li><b>رسائل التأشير RRC/NAS</b> (للهواتف المروّتة root فقط، وبطلب منك): قد تحتوي على معرّفات شبكة، منها معرّفات مؤقتة للمشترك، وأحيانًا معرّف الشريحة (IMSI) في بعض الرسائل.</li>
 <li><b>الإعدادات:</b> مفتاح الرخصة، ومفاتيح API للذكاء الاصطناعي إن أدخلتها، وتفضيلاتك.</li>
+<li><b>اختبار المكالمات والرسائل القصيرة (SMS)</b> (اختياري): رقم الهاتف الذي تكتبه أنت للاختبار. لا يتصل التطبيق ولا يرسل رسالة إلا عندما تبدأ أنت الاختبار، ولا يقرأ رسائلك ولا جهات اتصالك. تُحتسب المكالمة والرسالة من رصيدك لدى المشغّل.</li>
 </ul>
 <p>هذه البيانات لا تُرسل إلينا. الملفات التي تصدّرها (CSV، PDF، KML، Excel، pcap) تبقى عندك، وأنت من يقرّر مع من يشاركها. انتبه: ملفات التسجيل تحتوي على مسار تنقّلك ومعرّفات شبكتك.</p>
 <h2>3. البيانات التي تصل إلى خادمنا</h2>
@@ -57,6 +58,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>المقارنة الحية بين هاتفين</b> (إن استعملتها): الرمز الذي تكتبه، وطراز الهاتف، والتقنية، والقيمة المعروضة ومعرّفات الخلية. تُحفظ مؤقتًا فقط وتُحذف بعد نحو دقيقة.</li>
 <li><b>NetMon AI</b> (المدمج، يعمل برخصة مفعّلة): عند طلب تقرير PDF أو سؤال أو شرح مقارنة بـ NetMon AI، يُرسَل ملخّص التسجيل ونصّ سؤالك إن كتبت سؤالًا (أرقام الإشارة والخلايا والأحداث؛ والإحداثيات مدوّرة إلى نحو 1 كم فقط إذا فعّلت ذلك، وإلا لا تُرسل) مع مفتاح الرخصة ومعرّف الجهاز المشفّر إلى خادم NetMon على Cloudflare، ثم إلى نموذج Claude لدى شركة Anthropic لكتابة الجواب؛ وإذا تعذّر ذلك، إلى نموذج ذكاء اصطناعي على Cloudflare Workers AI. الأرقام من 14 إلى 16 خانة (مثل IMEI وIMSI) تُحذف قبل وصولها إلى النموذج، ولا يُرسَل إلى Anthropic مفتاح الرخصة ولا معرّف الجهاز. وفق الشروط التجارية لـ Anthropic، لا تُستعمل هذه البيانات لتدريب نماذجها، وتُحذف من خوادمها خلال 30 يومًا، إلا إذا لزم الاحتفاظ بها مدة أطول لفرض سياسة الاستخدام أو بحكم القانون. لا نحتفظ نحن بنص الطلب ولا بالجواب.</li>
 <li><b>التحقق من التحديثات:</b> يقرأ التطبيق مرة في اليوم ملف الإصدار من netmondz.com.</li>
+<li><b>موقع netmondz.com</b> (وليس التطبيق): نحسب الزيارات بخدمة PostHog: الصفحات المفتوحة، والنقر على الروابط والأزرار (مثل التحميل والشراء)، ونوع المتصفح والجهاز. قد تحفظ الخدمة معرّفًا في متصفحك، ويمكنك حذفه بمسح بيانات الموقع.</li>
 </ul>
 <p>كأي اتصال بالإنترنت، يرى الخادم ومزوّد الاستضافة (Cloudflare) عنوان IP الخاص بك لأسباب تقنية وأمنية. لا نربط هذه البيانات بقياساتك ولا بموقعك الجغرافي.</p>
 <h2>4. خدمات خارجية تختار أنت استعمالها</h2>
@@ -80,7 +82,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <h2>10. تعديل هذه السياسة</h2>
 <p>قد نحدّث هذه السياسة. أي تغيير مهم يُنشر هنا مع تاريخ التحديث، وقد ننبّه إليه داخل التطبيق.</p>
 </article>
-<article id="fr" lang="fr" dir="ltr"><h1>Politique de confidentialité</h1><p class="date">Dernière mise à jour : 11 décembre 2026</p><div class="sum">En bref : pas de compte, pas de publicité, aucun outil de suivi ni d'analyse dans l'application. Vos mesures et enregistrements restent sur votre téléphone et n'en sortent que si vous choisissez de les partager. Notre serveur ne reçoit que ce qui est nécessaire à l'activation de la licence, et un résumé de l'enregistrement si vous demandez une analyse à NetMon AI.</div>
+<article id="fr" lang="fr" dir="ltr"><h1>Politique de confidentialité</h1><p class="date">Dernière mise à jour : 24 décembre 2026</p><div class="sum">En bref : pas de compte, pas de publicité, aucun outil de suivi ni d'analyse dans l'application. Vos mesures et enregistrements restent sur votre téléphone et n'en sortent que si vous choisissez de les partager. Notre serveur ne reçoit que ce qui est nécessaire à l'activation de la licence, et un résumé de l'enregistrement si vous demandez une analyse à NetMon AI.</div>
 <h2>1. Qui sommes-nous</h2>
 <p>NetMon est une application Android de mesure des réseaux mobiles (4G/5G), développée par BEDIAF AHMED, Alger, Algérie (« nous »). Cette politique explique quelles données l'application et le site netmondz.com traitent, et pourquoi. Contact : E-mail : <a href="mailto:netmontestdriver@gmail.com">netmontestdriver@gmail.com</a> · Téléphone : +213 662 14 04 49 · Telegram : <a href="https://t.me/NetMonDZ_bot">@NetMonDZ_bot</a></p>
 <h2>2. Données qui restent sur votre téléphone</h2>
@@ -90,6 +92,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>Localisation (GPS) :</b> uniquement pendant la mesure et l'enregistrement, pour tracer la couverture sur la carte. Elle peut continuer en arrière-plan pendant un enregistrement (avec une notification visible).</li>
 <li><b>Messages de signalisation RRC/NAS</b> (téléphones rootés uniquement, à votre demande) : ils peuvent contenir des identifiants réseau, dont des identifiants temporaires d'abonné et parfois l'identifiant de la carte SIM (IMSI) dans certains messages.</li>
 <li><b>Réglages :</b> clé de licence, clés API d'IA si vous les saisissez, préférences.</li>
+<li><b>Test d'appel et de SMS</b> (facultatif) : le numéro que vous saisissez vous-même pour le test. L'application n'appelle et n'envoie un SMS que lorsque vous lancez le test ; elle ne lit ni vos SMS ni vos contacts. L'appel et le SMS sont facturés par votre opérateur.</li>
 </ul>
 <p>Ces données ne nous sont pas envoyées. Les fichiers que vous exportez (CSV, PDF, KML, Excel, pcap) restent chez vous, et c'est vous qui décidez avec qui les partager. Attention : un enregistrement contient votre trajet et les identifiants de votre réseau.</p>
 <h2>3. Données reçues par notre serveur</h2>
@@ -98,6 +101,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>Comparaison en direct entre deux téléphones</b> (si vous l'utilisez) : le code que vous saisissez, le modèle du téléphone, la technologie, la valeur affichée et les identifiants de cellule. Conservés temporairement, supprimés après environ une minute.</li>
 <li><b>NetMon AI</b> (intégré, avec une licence activée) : quand vous demandez un rapport PDF, une question ou l'explication d'une comparaison à NetMon AI, un résumé de l'enregistrement et le texte de votre question si vous en posez une (valeurs de signal, cellules et événements ; coordonnées arrondies à environ 1 km seulement si vous l'activez, sinon non envoyées) est envoyé avec la clé de licence et l'identifiant haché de l'appareil au serveur NetMon sur Cloudflare, puis au modèle Claude de la société Anthropic qui rédige la réponse ; en cas d'échec, à un modèle d'IA de Cloudflare Workers AI. Les nombres de 14 à 16 chiffres (comme l'IMEI et l'IMSI) sont retirés avant d'atteindre le modèle, et ni la clé de licence ni l'identifiant de l'appareil ne sont envoyés à Anthropic. Selon les conditions commerciales d'Anthropic, ces données ne servent pas à entraîner ses modèles et sont supprimées de ses serveurs sous 30 jours, sauf si une conservation plus longue est nécessaire pour faire respecter sa politique d'utilisation ou imposée par la loi. Nous ne gardons, de notre côté, ni le texte de la demande ni la réponse.</li>
 <li><b>Vérification des mises à jour :</b> l'application lit une fois par jour le fichier de version sur netmondz.com.</li>
+<li><b>Site netmondz.com</b> (pas l'application) : nous mesurons les visites avec le service PostHog : pages ouvertes, clics sur les liens et boutons (téléchargement, achat…), type de navigateur et d'appareil. Le service peut conserver un identifiant dans votre navigateur ; vous pouvez l'effacer en supprimant les données du site.</li>
 </ul>
 <p>Comme pour toute connexion Internet, le serveur et l'hébergeur (Cloudflare) voient votre adresse IP pour des raisons techniques et de sécurité. Nous ne relions pas ces données à vos mesures ni à votre position.</p>
 <h2>4. Services tiers que vous choisissez d'utiliser</h2>
@@ -121,7 +125,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <h2>10. Modifications</h2>
 <p>Nous pouvons mettre à jour cette politique. Toute modification importante sera publiée ici avec sa date et pourra être signalée dans l'application.</p>
 </article>
-<article id="en" lang="en" dir="ltr"><h1>Privacy Policy</h1><p class="date">Last updated: 11 December 2026</p><div class="sum">In short: no account, no ads, and no tracking or analytics tools in the app. Your measurements and recordings stay on your phone and leave it only if you choose to share them. Our server receives only what is needed to activate your license, and a summary of the recording when you ask NetMon AI for an analysis.</div>
+<article id="en" lang="en" dir="ltr"><h1>Privacy Policy</h1><p class="date">Last updated: 24 December 2026</p><div class="sum">In short: no account, no ads, and no tracking or analytics tools in the app. Your measurements and recordings stay on your phone and leave it only if you choose to share them. Our server receives only what is needed to activate your license, and a summary of the recording when you ask NetMon AI for an analysis.</div>
 <h2>1. Who we are</h2>
 <p>NetMon is an Android app for measuring mobile networks (4G/5G), developed by BEDIAF AHMED, Algiers, Algeria ("we"). This policy explains what data the app and the netmondz.com website process, and why. Contact: Email: <a href="mailto:netmontestdriver@gmail.com">netmontestdriver@gmail.com</a> · Phone: +213 662 14 04 49 · Telegram: <a href="https://t.me/NetMonDZ_bot">@NetMonDZ_bot</a></p>
 <h2>2. Data that stays on your phone</h2>
@@ -131,6 +135,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>Location (GPS):</b> only while measuring and recording, to draw coverage on the map. It can continue in the background during a recording (with a visible notification).</li>
 <li><b>RRC/NAS signalling messages</b> (rooted phones only, at your request): these can contain network identifiers, including temporary subscriber identities and, in some messages, the SIM identity (IMSI).</li>
 <li><b>Settings:</b> license key, AI API keys if you enter them, preferences.</li>
+<li><b>Call and SMS test</b> (optional): the phone number you type yourself for the test. The app calls or sends an SMS only when you start the test; it does not read your messages or your contacts. Your operator charges for the call and the SMS.</li>
 </ul>
 <p>This data is not sent to us. Files you export (CSV, PDF, KML, Excel, pcap) stay with you, and you decide whom to share them with. Note that a recording contains your route and your network identifiers.</p>
 <h2>3. Data our server receives</h2>
@@ -139,6 +144,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <li><b>Live comparison between two phones</b> (if you use it): the code you type, the phone model, the technology, the displayed value and cell identifiers. Kept temporarily and deleted after about one minute.</li>
 <li><b>NetMon AI</b> (built in, with an activated license): when you ask NetMon AI for a PDF report, a question or a comparison explanation, a summary of the recording and the text of your question if you type one (signal, cell and event figures; coordinates rounded to about 1 km only if you turn that on, otherwise not sent) is sent with the license key and the hashed device identifier to NetMon's server on Cloudflare, then to Anthropic's Claude model, which writes the answer; if that fails, to an AI model on Cloudflare Workers AI. Numbers of 14 to 16 digits (such as IMEI and IMSI) are removed before they reach the model, and neither the license key nor the device identifier is sent to Anthropic. Under Anthropic's commercial terms, this data is not used to train its models and is deleted from its servers within 30 days, unless it must be kept longer to enforce its usage policy or by law. We do not keep the request text or the answer ourselves.</li>
 <li><b>Update check:</b> once a day the app reads the version file on netmondz.com.</li>
+<li><b>The netmondz.com website</b> (not the app): we measure visits with the PostHog service: pages opened, clicks on links and buttons (such as download and buy), browser and device type. The service may keep an identifier in your browser; you can remove it by clearing the site data.</li>
 </ul>
 <p>As with any Internet connection, the server and the hosting provider (Cloudflare) see your IP address for technical and security reasons. We do not link this data to your measurements or your location.</p>
 <h2>4. Third-party services you choose to use</h2>
