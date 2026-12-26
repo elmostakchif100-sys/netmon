@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NetMon — منهجية القياس / Measurement methodology</title>
 <meta name="description" content="NetMon: مصدر كل مؤشر وحدوده — RSRP وRSRQ وSINR وRRC/NAS وTiming Advance والموقع والإنتاجية. Source and limits of every NetMon metric.">
+<link rel="canonical" href="https://netmondz.com/methodology.html">
+<meta property="og:site_name" content="NetMon">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://netmondz.com/methodology.html">
+<meta property="og:title" content="NetMon — منهجية القياس">
+<meta property="og:description" content="NetMon: مصدر كل مؤشر وحدوده — RSRP وRSRQ وSINR وRRC/NAS وTiming Advance والموقع والإنتاجية. Source and limits of every NetMon metric.">
+<meta property="og:image" content="https://netmondz.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4f46e5">
 <style>
   :root{--bg:#0b1020;--bg2:#0f1630;--card:#141c38;--line:#223056;--ink:#e8ecf5;--mut:#9fb0d6;--acc:#6366f1;--cy:#3dd6f5;--ok:#34d399;--warn:#f0b24b}
@@ -34,7 +44,7 @@
   [data-lang]{display:none}
   html[lang="ar"] [data-lang="ar"]{display:block}
   html[lang="en"] [data-lang="en"]{display:block}
-  html[lang="en"]{direction:ltr}
+  html[lang="fr"] [data-lang="fr"]{display:block}
 </style>
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -44,10 +54,10 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="/" style="color:inherit;text-decoration:none"><img src="/app-icon.png" alt="" width="30" height="30" style="border-radius:8px;display:block"><span>NetMon<small>منهجية القياس · Measurement methodology</small></span></a>
+    <a class="brand" href="/" style="color:inherit;text-decoration:none"><img src="/app-icon.png" alt="" width="30" height="30" style="border-radius:8px;display:block"><span>NetMon<small>منهجية القياس · Methodology · Méthodologie</small></span></a>
     <div class="tools">
-      <a class="home" href="/">الرئيسية / Home</a>
-      <span class="langsw"><button data-set="ar" class="on">العربية</button><button data-set="en">English</button></span>
+      <a class="home" href="/">الرئيسية / Home / Accueil</a>
+      <span class="langsw"><button data-set="ar" class="on">العربية</button><button data-set="en">English</button><button data-set="fr">Français</button></span>
     </div>
   </header>
 
@@ -148,11 +158,63 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 
     <p class="foot">A living page, updated with the app. A "field comparison against a reference tool" section — same phone, same conditions — will be added later.</p>
   </section>
+
+  <!-- ====================== FRENCH ====================== -->
+  <section data-lang="fr">
+    <h1>Méthodologie de mesure de NetMon</h1>
+    <p class="lead">Cette page indique, sans détour, d’où vient chaque mesure affichée par l’application et quelles sont ses limites. L’ingénieur sait ainsi d’où vient un chiffre et quand il peut s’y fier.</p>
+
+    <h2>1. Mesures du signal (LTE / 4G)</h2>
+    <table>
+      <tr><th>Mesure</th><th>Source</th><th>Limites</th></tr>
+      <tr><td>RSRP, RSRQ, RSSI</td><td>Interfaces radio d’Android (TelephonyManager / SignalStrength) : ce sont les lectures du modem du téléphone.</td><td class="lim">La valeur <code>-201</code> signifie « pas de service » ; ce n’est pas un niveau.</td></tr>
+      <tr><td>SINR</td><td>Interface Android ; calculé à partir du modem lorsque le téléphone est rooté.</td><td class="lim">Les lectures de SINR peu fiables portent la mention « suspect » et sont exclues de la moyenne ; certains téléphones répètent une même lecture alors que le signal varie, et NetMon les écarte.</td></tr>
+      <tr><td>CQI, Rank, PUSCH, Pathloss</td><td>Journal du modem (DIAG), uniquement pendant la capture avec root.</td><td class="lim">Indisponibles sans root ; les valeurs PUSCH hors plage sont traitées comme absentes.</td></tr>
+    </table>
+
+    <h2>2. 5G (NSA)</h2>
+    <table>
+      <tr><th>Mesure</th><th>Source</th><th>Limites</th></tr>
+      <tr><td>SS-RSRP, SS-RSRQ, SS-SINR, PCI, NR-ARFCN, bande</td><td>Interfaces Android ; lorsqu’elles renvoient des zéros (certains téléphones Samsung, par exemple), les valeurs sont lues par Qualcomm DIAG.</td><td class="lim">La capture 5G profonde fonctionne sur les puces Qualcomm ; la ligne de mesure normale ne contient pas d’identité de cellule NR.</td></tr>
+      <tr><td>Cycle de vie de la cellule NR secondaire (SCG) : ajout, libération, échec</td><td>Capture RRC (root) : lu dans la valeur même du champ <code>nr-config</code>.</td><td class="lim">Nécessite une capture RRC active pendant le parcours.</td></tr>
+    </table>
+
+    <h2>3. Signalisation RRC / NAS</h2>
+    <table>
+      <tr><th>Mesure</th><th>Source</th><th>Limites</th></tr>
+      <tr><td>Décodage RRC, NAS, SIP et L2</td><td>Journal du modem (DIAG sur Qualcomm, journal du fabricant sur MediaTek), décodé selon les spécifications 3GPP (TS 36.331 pour RRC, TS 24.301 pour NAS) et les RFC pour SIP.</td><td class="lim">Nécessite le root ; un champ est affiché lorsqu’il est confirmé par la spécification ou par des captures réelles. Les positions d’octets ne sont jamais devinées.</td></tr>
+    </table>
+
+    <h2>4. Timing Advance et distance</h2>
+    <div class="note"><b>Important :</b> sur certains téléphones, l’interface Android renvoie un TA égal à zéro à chaque lecture : <b>ce n’est pas une distance</b>. NetMon n’utilise donc pas ce TA comme distance et l’affiche comme « non fiable ». La distance fiable est lue dans le journal d’accès aléatoire du modem (<code>0xB167 / 0xB168</code>) lorsque le root est disponible.</div>
+
+    <h2>5. Position et identité</h2>
+    <table>
+      <tr><th>Mesure</th><th>Source</th><th>Limites</th></tr>
+      <tr><td>Latitude, longitude, précision GPS</td><td>Récepteur GPS du téléphone.</td><td class="lim">Les lignes sans position, ou dont la précision est moins bonne que 30 m, sont exclues de toute analyse spatiale.</td></tr>
+      <tr><td>eNB, CI, TAC, bande, EARFCN, PCI</td><td>Interfaces Android.</td><td class="lim">Le PCI est réutilisé d’un site à l’autre : il ne sert pas d’identité de site. L’identité est établie par eNB / CI.</td></tr>
+      <tr><td>Distance au site et angle par rapport à l’axe (<code>site_dist_m</code>, <code>off_axis_deg</code>)</td><td>Calculés à partir du fichier de sites saisi par l’utilisateur.</td><td class="lim">Leur exactitude dépend de celle du fichier de sites (position et azimut).</td></tr>
+    </table>
+
+    <h2>6. Débit et comparaison</h2>
+    <table>
+      <tr><th>Mesure</th><th>Source</th><th>Limites</th></tr>
+      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>Test actif (petite requête HTTPS), lancé à la demande ou automatiquement dans la limite d’un budget de données.</td><td class="lim">Consomme des données ; mesuré seulement lorsqu’il est lancé.</td></tr>
+      <tr><td>Comparaison avec le parcours précédent</td><td>Rapprochement par carrés de 30 m, sur le même trajet, entre deux enregistrements conservés par l’application.</td><td class="lim">Valable seulement avec le même téléphone, le même opérateur (même SIM) et les mêmes conditions ; elle dit « mieux » ou « moins bien », pas « pourquoi ».</td></tr>
+    </table>
+
+    <div class="note">NetMon ne présente jamais une valeur estimée comme une mesure. Lorsque les données ne permettent pas de trancher, il le dit. L’analyse par IA fonctionne dans des limites mensuelles liées à la licence, sans clé à saisir ; vous pouvez ajouter votre propre clé pour en faire davantage ou pour l’option Claude.</div>
+
+    <p class="foot">Page mise à jour avec l’application. Une section « comparaison sur le terrain avec un outil de référence », avec le même téléphone et dans les mêmes conditions, sera ajoutée plus tard.</p>
+  </section>
+<style>.nmf{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;line-height:1.9;padding:10px 0;width:100%}.nmf a{color:inherit;text-decoration:underline;text-underline-offset:3px}.nmf span{display:none}html[lang="ar"] .nmf .a,html[lang="en"] .nmf .e,html[lang="fr"] .nmf .f{display:inline}</style>
+<nav class="nmf" aria-label="NetMon"><a href="/"><span class="a">الرئيسية</span><span class="e">Home</span><span class="f">Accueil</span></a><a href="/features.html"><span class="a">المزايا</span><span class="e">Features</span><span class="f">Fonctions</span></a><a href="/compare.html"><span class="a">المقارنة</span><span class="e">Comparison</span><span class="f">Comparatif</span></a><a href="/methodology.html"><span class="a">المنهجية</span><span class="e">Methodology</span><span class="f">Méthodologie</span></a><a href="/viewer.html"><span class="a">عارض التسجيلات</span><span class="e">Recording viewer</span><span class="f">Lecteur d’enregistrements</span></a><a href="/privacy.html"><span class="a">سياسة الخصوصية</span><span class="e">Privacy policy</span><span class="f">Confidentialité</span></a><a href="/terms.html"><span class="a">شروط الاستعمال</span><span class="e">Terms of use</span><span class="f">Conditions d’utilisation</span></a></nav>
 </div>
 
 <script>
   (function(){
     function set(l){
+      if(l!=="en"&&l!=="fr") l="ar";
       document.documentElement.lang = l;
       document.documentElement.dir = l==="ar" ? "rtl" : "ltr";
       document.querySelectorAll(".langsw button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-set")===l); });

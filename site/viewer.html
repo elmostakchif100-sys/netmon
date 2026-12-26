@@ -6,6 +6,16 @@
 <link rel="icon" type="image/png" href="app-icon.png">
 <title>NetMon — عارض التسجيلات</title>
 <meta name="description" content="افتح تسجيل NetMon (ملف CSV) في المتصفح: الخريطة والمسار والملخّص والأحداث. يُعالَج الملف في جهازك ولا يُرفع.">
+<link rel="canonical" href="https://netmondz.com/viewer.html">
+<meta property="og:site_name" content="NetMon">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://netmondz.com/viewer.html">
+<meta property="og:title" content="NetMon — عارض التسجيلات">
+<meta property="og:description" content="افتح تسجيل NetMon (ملف CSV) في المتصفح: الخريطة والمسار والملخّص والأحداث. يُعالَج الملف في جهازك ولا يُرفع.">
+<meta property="og:image" content="https://netmondz.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#4f46e5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,13 +32,13 @@ header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
 .brand img{width:36px;height:36px;border-radius:9px}
 .langsw{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.langsw button{background:transparent;color:var(--mut);border:0;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.langsw button{background:transparent;color:var(--mut);border:0;padding:6px 12px;font-family:inherit;font-size:inherit;line-height:inherit;font-weight:700;cursor:pointer}
 .langsw button.on{background:var(--brand);color:#fff}
 h1{font-size:30px;line-height:1.3;margin:28px 0 6px}
 .sub{color:var(--mut);margin:0 0 18px}
 .drop{border:2px dashed var(--line);border-radius:18px;background:var(--card);padding:28px 20px;text-align:center}
 .drop.over{border-color:var(--accent)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;color:#fff;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-size:inherit;line-height:inherit;font-weight:800;color:#fff;padding:12px 22px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2))}
 .priv{color:var(--mut);font-size:14px;margin-top:12px}
 .err{color:#f87171;font-weight:700;margin-top:12px}
 #out{display:none;margin-top:22px}
@@ -41,7 +51,7 @@ h1{font-size:30px;line-height:1.3;margin:28px 0 6px}
 h2{font-size:20px;margin:26px 0 10px}
 #map{height:460px;border-radius:14px;border:1px solid var(--line);background:#1b2340;z-index:1}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:5px 14px;font-family:inherit;line-height:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .chip.on{background:var(--accent);color:#06202a;border-color:var(--accent)}
 .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:13px;color:var(--mut);direction:ltr}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
@@ -116,7 +126,9 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 NetMon · <span data-i18n="foot">تطوير BEDIAF AHMED</span> · <a href="/" style="color:var(--accent)">netmondz.com</a></div></footer>
+<footer><div class="wrap">© 2026 NetMon · <span data-i18n="foot">تطوير BEDIAF AHMED</span>
+<style>.nmf{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;line-height:1.9;padding:10px 0;width:100%}.nmf a{color:inherit;text-decoration:underline;text-underline-offset:3px}.nmf span{display:none}html[lang="ar"] .nmf .a,html[lang="en"] .nmf .e,html[lang="fr"] .nmf .f{display:inline}</style>
+<nav class="nmf" aria-label="NetMon"><a href="/"><span class="a">الرئيسية</span><span class="e">Home</span><span class="f">Accueil</span></a><a href="/features.html"><span class="a">المزايا</span><span class="e">Features</span><span class="f">Fonctions</span></a><a href="/compare.html"><span class="a">المقارنة</span><span class="e">Comparison</span><span class="f">Comparatif</span></a><a href="/methodology.html"><span class="a">المنهجية</span><span class="e">Methodology</span><span class="f">Méthodologie</span></a><a href="/viewer.html"><span class="a">عارض التسجيلات</span><span class="e">Recording viewer</span><span class="f">Lecteur d’enregistrements</span></a><a href="/privacy.html"><span class="a">سياسة الخصوصية</span><span class="e">Privacy policy</span><span class="f">Confidentialité</span></a><a href="/terms.html"><span class="a">شروط الاستعمال</span><span class="e">Terms of use</span><span class="f">Conditions d’utilisation</span></a></nav></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -241,7 +253,7 @@ function setLang(l) {
   lang = I18N[l] ? l : "en"; document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = T("title");
   document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = T(e.getAttribute("data-i18n")); });
   document.querySelectorAll(".langsw button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
-  try { localStorage.setItem("nm_lang", lang); } catch (e) {}
+  try { localStorage.setItem("netmon_lang", lang); } catch (e) {}
   if (R) render();
 }
 function showError(key) { $("err").textContent = key ? T(key) : ""; }
@@ -307,7 +319,7 @@ const drop = $("drop");
 ["dragenter", "dragover"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach(n => drop.addEventListener(n, e => { e.preventDefault(); drop.classList.remove("over"); }));
 drop.addEventListener("drop", e => openFile(e.dataTransfer.files[0]));
-let saved = null; try { saved = localStorage.getItem("nm_lang"); } catch (e) {}
+let saved = null; try { saved = localStorage.getItem("netmon_lang") || localStorage.getItem("nm_lang"); } catch (e) {}
 setLang(saved || "ar");
 </script>
 <script>

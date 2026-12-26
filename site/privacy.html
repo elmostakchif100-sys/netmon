@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · NetMon</title>
+<meta name="description" content="سياسة الخصوصية لتطبيق NetMon وموقعه، بالعربية والفرنسية والإنجليزية.">
+<link rel="canonical" href="https://netmondz.com/privacy.html">
+<meta property="og:site_name" content="NetMon">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://netmondz.com/privacy.html">
+<meta property="og:title" content="سياسة الخصوصية · NetMon">
+<meta property="og:description" content="سياسة الخصوصية لتطبيق NetMon وموقعه، بالعربية والفرنسية والإنجليزية.">
+<meta property="og:image" content="https://netmondz.com/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--bg:#0f1419;--card:#171e26;--fg:#e6edf3;--mut:#9aa7b4;--acc:#2ea8ff;--line:#26313d}
 @media (prefers-color-scheme: light){:root{--bg:#f6f8fa;--card:#fff;--fg:#1f2328;--mut:#59636e;--acc:#0969da;--line:#d1d9e0}}
@@ -13,7 +24,7 @@ header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--
 .bar{max-width:820px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
 .bar a.home{color:var(--fg);text-decoration:none;font-weight:700}
 .langs{margin-inline-start:auto;display:flex;gap:6px}
-.langs button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font:inherit;font-size:14px;cursor:pointer}
+.langs button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-family:inherit;line-height:inherit;font-size:14px;cursor:pointer}
 .langs button.on{color:var(--fg);border-color:var(--acc)}
 main{max-width:820px;margin:auto;padding:16px}
 article{scroll-margin-top:64px;display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 22px 18px}
@@ -169,7 +180,9 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
 <p>We may update this policy. Any significant change will be published here with its date and may be announced in the app.</p>
 </article>
 </main>
-<footer>© 2026 NetMon · BEDIAF AHMED · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
+<footer>© 2026 NetMon · BEDIAF AHMED
+<style>.nmf{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;line-height:1.9;padding:10px 0;width:100%}.nmf a{color:inherit;text-decoration:underline;text-underline-offset:3px}.nmf span{display:none}html[lang="ar"] .nmf .a,html[lang="en"] .nmf .e,html[lang="fr"] .nmf .f{display:inline}</style>
+<nav class="nmf" aria-label="NetMon"><a href="/"><span class="a">الرئيسية</span><span class="e">Home</span><span class="f">Accueil</span></a><a href="/features.html"><span class="a">المزايا</span><span class="e">Features</span><span class="f">Fonctions</span></a><a href="/compare.html"><span class="a">المقارنة</span><span class="e">Comparison</span><span class="f">Comparatif</span></a><a href="/methodology.html"><span class="a">المنهجية</span><span class="e">Methodology</span><span class="f">Méthodologie</span></a><a href="/viewer.html"><span class="a">عارض التسجيلات</span><span class="e">Recording viewer</span><span class="f">Lecteur d’enregistrements</span></a><a href="/privacy.html"><span class="a">سياسة الخصوصية</span><span class="e">Privacy policy</span><span class="f">Confidentialité</span></a><a href="/terms.html"><span class="a">شروط الاستعمال</span><span class="e">Terms of use</span><span class="f">Conditions d’utilisation</span></a></nav></footer>
 <script>
 (function(){
   var titles={ar:"سياسة الخصوصية",fr:"Politique de confidentialité",en:"Privacy Policy"};
@@ -179,10 +192,9 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
     document.querySelectorAll(".langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});
     document.documentElement.lang=l; document.documentElement.dir=(l==="ar"?"rtl":"ltr");
     document.title=titles[l]+" · NetMon";
-    try{localStorage.setItem("nm_lang",l)}catch(e){}
   }
-  document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){show(b.dataset.l);history.replaceState(null,"","#"+b.dataset.l)}});
-  var h=location.hash.replace("#",""), s=null; try{s=localStorage.getItem("nm_lang")}catch(e){}
+  document.querySelectorAll(".langs button").forEach(function(b){b.onclick=function(){show(b.dataset.l);try{localStorage.setItem("netmon_lang",b.dataset.l)}catch(e){}history.replaceState(null,"","#"+b.dataset.l)}});
+  var h=location.hash.replace("#",""), s=null; try{s=localStorage.getItem("netmon_lang")||localStorage.getItem("nm_lang")}catch(e){}
   var n=(navigator.language||"").slice(0,2);
   show(h||s||(n==="fr"||n==="en"?n:"ar"));
   window.addEventListener("hashchange",function(){show(location.hash.replace("#",""))});
