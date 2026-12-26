@@ -369,6 +369,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
       </div>
       <p class="small" data-i18n="dl_small">للتثبيت: فعّل خيار «التثبيت من مصادر غير معروفة» ثم افتح الملف. حجم التطبيق نحو ٣ ميغابايت.</p>
       <p class="small" data-i18n="dl_ver">الإصدار 529 · 25 ديسمبر 2026</p>
+      <p class="small">SHA-256 (APK): <span id="apkSha" dir="ltr" style="font-family:monospace;overflow-wrap:anywhere">cf75f17cac97d1fca3471a1abe5a2dcc1b1103e1c56010b6e9f1520358cab168</span></p>
     </div>
   </div>
 </section>
@@ -570,6 +571,7 @@ const I18N = {
     fetch("version.json", {cache:"no-store"}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       var v = j && parseInt(j.latest, 10);
       if (!v || v < 1) return;
+      if (/^[0-9a-f]{64}$/.test(String(j.sha256 || ""))) document.getElementById("apkSha").textContent = j.sha256;
       var M = {ar:["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
                en:["January","February","March","April","May","June","July","August","September","October","November","December"],
                fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]};
