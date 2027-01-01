@@ -116,6 +116,10 @@ h2{font-size:clamp(26px,4vw,38px);margin:0 0 14px;font-weight:800;letter-spacing
 .shot:hover{transform:translateY(-4px);border-color:rgba(99,102,241,.5)}
 .shot img{width:100%;border-radius:14px;display:block;border:1px solid rgba(255,255,255,.05)}
 .shot .cap{margin-top:12px}
+.bigshot{max-width:760px;margin:0 auto 34px;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:14px}
+.bigshot img{width:100%;height:auto;border-radius:14px;display:block}
+.bigshot b{display:block;margin-top:12px;font-size:16px}
+.bigshot span{color:var(--mut);font-size:13.5px}
 .shot .cap b{display:block;font-size:15.5px;font-weight:700}
 .shot .cap span{color:var(--mut);font-size:13px}
 
@@ -246,6 +250,7 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
     <div class="eyebrow" data-i18n="feat_eyebrow">المزايا</div>
     <h2 data-i18n="feat_h2">كل ما يحتاجه مهندس الراديو، في تطبيق واحد</h2>
     <p class="lead" data-i18n="feat_lead">قياس دقيق، تحليل ذكي، وتقارير جاهزة للتسليم — من الميدان مباشرة.</p>
+    <figure class="bigshot"><img src="shot-coverage.jpg" alt="NetMon predicted coverage map" width="1100" height="1192" loading="lazy"><figcaption><b data-i18n="cov_t">خريطة من هاتف واحد: القياس على الطرق، والمستوى المتوقّع بينها</b><span data-i18n="cov_d">النقاط قيسَت في الميدان، والمساحات الملوّنة حساب من التطبيق يذكر خطأه. أُخفيت أرقام الأبراج واسم المشغّل.</span></figcaption></figure>
     <div class="grid">
       <div class="feat"><div class="ic">📶</div><h3 data-i18n="f1t">قياس حيّ</h3><p data-i18n="f1d">جدول مباشر لقوة الإشارة وSINR والخلايا المجاورة وCA و5G NSA، مع دعم الشريحتين (dual SIM).</p></div>
       <div class="feat"><div class="ic">🗺️</div><h3 data-i18n="f2t">خرائط وتغطية</h3><p data-i18n="f2d">تلوين المسار حسب الإشارة أو الـband، وقاعدة بيانات للأبراج، وتدقيق PCI والاتجاهات والتغطية.</p></div>
@@ -444,6 +449,7 @@ const I18N = {
     chip1:"<b>LTE</b> · CA · جيران", chip2:"<b>5G NSA</b> · PCI/ARFCN", chip3:"<b>RRC / NAS</b> بالجذر", chip4:"تقرير <b>PDF + AI</b>",
     ph_rsrp:"RSRP · الخلية الحالية", ph_tech:"التقنية", ph_ta:"TA ≈ المسافة", ph_ta_val:"3 · ~234 م", ph_rec:"التسجيل", ph_rec_val:"● يسجّل المسار…",
     feat_eyebrow:"المزايا", feat_h2:"كل ما يحتاجه مهندس الراديو، في تطبيق واحد", feat_lead:"قياس دقيق، تحليل ذكي، وتقارير جاهزة للتسليم — من الميدان مباشرة.",
+    cov_t:"خريطة من هاتف واحد: القياس على الطرق، والمستوى المتوقّع بينها", cov_d:"النقاط قيسَت في الميدان، والمساحات الملوّنة حساب من التطبيق يذكر خطأه. أُخفيت أرقام الأبراج واسم المشغّل.",
     f1t:"قياس حيّ", f1d:"جدول مباشر لقوة الإشارة وSINR والخلايا المجاورة وCA و5G NSA، مع دعم الشريحتين (dual SIM).",
     f2t:"خرائط وتغطية", f2d:"تلوين المسار حسب الإشارة أو الـband، وقاعدة بيانات للأبراج، وتدقيق PCI والاتجاهات والتغطية.",
     f3t:"التقاط RRC/NAS (جذر)", f3d:"قراءة رسائل المودم مباشرة عبر diag — فكّ ترميز RRC وNAS ومعرفة سبب انقطاع المكالمة (RLF/T304).",
@@ -486,6 +492,7 @@ const I18N = {
     chip1:"<b>LTE</b> · CA · neighbors", chip2:"<b>5G NSA</b> · PCI/ARFCN", chip3:"<b>RRC / NAS</b> rooted", chip4:"<b>PDF + AI</b> report",
     ph_rsrp:"RSRP · serving cell", ph_tech:"Technology", ph_ta:"TA ≈ distance", ph_ta_val:"3 · ~234 m", ph_rec:"Recording", ph_rec_val:"● recording route…",
     feat_eyebrow:"Features", feat_h2:"Everything a radio engineer needs, in one app", feat_lead:"Accurate measurement, smart analysis, and client-ready reports — straight from the field.",
+    cov_t:"One map from one phone: measured on the streets, predicted between them", cov_d:"The dots were measured in the field; the coloured areas are worked out by the app, which states its error. Tower numbers and the operator's name are hidden.",
     f1t:"Live measurement", f1d:"Live table of signal strength, SINR, neighbors, CA and 5G NSA, with dual-SIM support.",
     f2t:"Maps & coverage", f2d:"Color the route by signal or band, a tower database, and PCI, azimuth and coverage audits.",
     f3t:"RRC/NAS capture (root)", f3d:"Read modem messages directly via diag — decode RRC, NAS and the call-drop cause (RLF/T304).",
@@ -528,6 +535,7 @@ const I18N = {
     chip1:"<b>LTE</b> · CA · voisins", chip2:"<b>5G NSA</b> · PCI/ARFCN", chip3:"<b>RRC / NAS</b> root", chip4:"Rapport <b>PDF + IA</b>",
     ph_rsrp:"RSRP · cellule active", ph_tech:"Technologie", ph_ta:"TA ≈ distance", ph_ta_val:"3 · ~234 m", ph_rec:"Enregistrement", ph_rec_val:"● enregistre le trajet…",
     feat_eyebrow:"Fonctions", feat_h2:"Tout ce dont un ingénieur radio a besoin, dans une seule app", feat_lead:"Mesure précise, analyse intelligente et rapports prêts à livrer — directement du terrain.",
+    cov_t:"Une carte, un seul téléphone : mesuré dans les rues, prédit entre elles", cov_d:"Les points ont été mesurés sur le terrain ; les zones colorées sont calculées par l'application, qui indique son erreur. Les numéros des sites et le nom de l'opérateur sont masqués.",
     f1t:"Mesure live", f1d:"Tableau en direct : puissance du signal, SINR, voisins, CA et 5G NSA, avec double SIM.",
     f2t:"Cartes & couverture", f2d:"Trajet coloré par signal ou band, base de pylônes, et audits PCI, azimut et couverture.",
     f3t:"Capture RRC/NAS (root)", f3d:"Lecture directe des messages du modem via diag — décodage RRC, NAS et cause de coupure d'appel (RLF/T304).",
