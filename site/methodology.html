@@ -70,7 +70,8 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
     <table>
       <tr><th>المؤشر</th><th>المصدر</th><th>الحدود</th></tr>
       <tr><td>RSRP, RSRQ, RSSI</td><td>واجهات أندرويد للراديو (TelephonyManager / SignalStrength)، وهي قراءات مودم الهاتف.</td><td class="lim">قيمة <code>-201</code> تعني «لا خدمة» وليست مستوى.</td></tr>
-      <tr><td>SINR</td><td>واجهة أندرويد؛ وتُشتقّ من المودم عند توفّر الجذر.</td><td class="lim">تُعلَّم قراءات SINR غير الموثوقة بعلامة «suspect» ولا تدخل المتوسط؛ على بعض الهواتف تُكرَّر قراءة محتجَزة أثناء تحرّك الإشارة، ويستثنيها NetMon.</td></tr>
+      <tr><td>SINR</td><td>واجهة أندرويد، وفيها مصدران: قائمة الخلايا وحدث الإشارة. يأخذ التطبيق القراءة الأحدث التي تعود إلى الخلية الخادمة نفسها، ويكتب المصدر وعمر القراءة في ملف CSV.</td><td class="lim">القراءة التي يتجاوز عمرها ثانيتين تُعرض ولا تدخل قواعد الجودة في التشخيص الذكي. وعلى بعض هواتف MediaTek يعطي أحد المصدرين 0 دائمًا، فلا يُعتمد عليه. تُعلَّم قراءات SINR غير الموثوقة بعلامة «suspect» ولا تدخل المتوسط؛ على بعض الهواتف تُكرَّر قراءة محتجَزة أثناء تحرّك الإشارة، ويستثنيها NetMon.</td></tr>
+      <tr><td>حداثة قراءة الخلية الخادمة</td><td>طابع الوقت الذي يعطيه أندرويد مع كل قراءة.</td><td class="lim">مع إطفاء الشاشة يجدد أندرويد هذه القراءة كل 10 ثوانٍ تقريبًا بدل ثانيتين. أبقِ الشاشة مضيئة أثناء التسجيل. يستثني التشخيص الذكي الصفوف التي تكرر قراءة قديمة ويذكر عددها؛ أما تقرير PDF فما زال يحسبها.</td></tr>
       <tr><td>CQI, Rank, PUSCH, Pathloss</td><td>سجل المودم (DIAG) عند تشغيل الالتقاط بالجذر فقط.</td><td class="lim">غير متوفّرة بدون جذر؛ قيم PUSCH خارج النطاق المعقول تُعامَل كمفقودة.</td></tr>
     </table>
 
@@ -98,10 +99,13 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
       <tr><td>مسافة البرج والزاوية عن المحور (<code>site_dist_m</code>, <code>off_axis_deg</code>)</td><td>تُحسَب من ملف الأبراج الذي يدخله المستخدم بنفسه.</td><td class="lim">دقّتها رهن دقّة ملف الأبراج (الموقع والسمت).</td></tr>
     </table>
 
-    <h2>6. الإنتاجية والمقارنة</h2>
+    <h2>6. الإنتاجية والأحكام والمقارنة</h2>
     <table>
       <tr><th>المؤشر</th><th>المصدر</th><th>الحدود</th></tr>
-      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>اختبار نشط (طلب HTTPS صغير) يُشغَّل عند الطلب أو تلقائياً ضمن ميزانية بيانات.</td><td class="lim">يستهلك بيانات؛ يُقاس فقط حين يُشغَّل.</td></tr>
+      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>اختبار نشط (HTTPS أو ping) يُشغَّل عند الطلب أو تلقائياً ضمن ميزانية بيانات. تُحسب في الرفع البيانات التي أكدها الخادم فقط.</td><td class="lim">يستهلك بيانات؛ يُقاس فقط حين يُشغَّل. اتصال واحد بخادم واحد: النتيجة ليست سعة الخلية.</td></tr>
+      <tr><td>أحكام الـhandover (متأخر، مبكر، ping-pong، خلية خاطئة)</td><td>قاعدة من التطبيق على المستويات المقيسة، ومع رسائل RRC عند توفرها.</td><td class="lim">«خلية خاطئة» تعني أن الاتصال فُقد بعد الانتقال وعاد على خلية ثالثة. هاتف واحد في رحلة واحدة: عدّادات الشبكة هي التي تبيّن مدى التكرار.</td></tr>
+      <tr><td>أنماط التشخيص الذكي</td><td>5 قراءات منفصلة على الأقل خلال 4 ثوانٍ، لنفس الخلية والتردد.</td><td class="lim">العتبات للفرز وليست حدودًا تعاقدية. النمط المتكرر يبيّن ما رآه الهاتف، ولا يثبت السبب.</td></tr>
+      <tr><td>حامل صوت VoLTE (QCI)</td><td>عدّادات المودم والحوامل التي فتحتها الشبكة أثناء مكالمة تجريها بنفسك (بالجذر، Qualcomm).</td><td class="lim">لا يُسجَّل صوت المكالمة ولا رقمها. جُرّب على Galaxy Z Fold4.</td></tr>
       <tr><td>مقارنة بالرحلة السابقة</td><td>مطابقة مربّعات 30 م على نفس المسار بين تسجيلين حفظهما التطبيق.</td><td class="lim">لا تصحّ إلا بنفس الهاتف ونفس المتعامل/الشريحة ونفس الظروف؛ تقول «أفضل/أسوأ» لا «لماذا».</td></tr>
     </table>
 
@@ -119,7 +123,8 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
     <table>
       <tr><th>Metric</th><th>Source</th><th>Limits</th></tr>
       <tr><td>RSRP, RSRQ, RSSI</td><td>Android radio APIs (TelephonyManager / SignalStrength) — the phone modem's own readings.</td><td class="lim">A value of <code>-201</code> means "no service", not a level.</td></tr>
-      <tr><td>SINR</td><td>Android API; derived from the modem when rooted.</td><td class="lim">Unreliable SINR readings are flagged "suspect" and excluded from the average; some phones repeat a held reading while the signal moves, which NetMon excludes.</td></tr>
+      <tr><td>SINR</td><td>Android API, which has two sources: the cell list and the signal event. The app takes the fresher reading that belongs to the serving cell, and writes its source and age in the CSV file.</td><td class="lim">A reading older than 2 seconds is shown but left out of the quality rules of the Smart diagnosis. On some MediaTek phones one of the two sources always gives 0, so it is not used. Unreliable SINR readings are flagged "suspect" and excluded from the average; some phones repeat a held reading while the signal moves, which NetMon excludes.</td></tr>
+      <tr><td>Freshness of the serving cell</td><td>The time stamp Android gives with each reading.</td><td class="lim">With the screen off, Android renews this reading about every 10 seconds instead of 2. Keep the screen on while recording. The Smart diagnosis leaves out the rows that repeat an old reading and says how many there are; the PDF report still counts them.</td></tr>
       <tr><td>CQI, Rank, PUSCH, Pathloss</td><td>Modem log (DIAG), only when root capture is running.</td><td class="lim">Not available without root; out-of-range PUSCH values are treated as missing.</td></tr>
     </table>
 
@@ -147,10 +152,13 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
       <tr><td>Tower distance and off-axis angle (<code>site_dist_m</code>, <code>off_axis_deg</code>)</td><td>Computed from the towers file the user enters.</td><td class="lim">As accurate as the towers file (position and azimuth) allows.</td></tr>
     </table>
 
-    <h2>6. Throughput and comparison</h2>
+    <h2>6. Throughput, verdicts and comparison</h2>
     <table>
       <tr><th>Metric</th><th>Source</th><th>Limits</th></tr>
-      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>Active test (a small HTTPS request) run on demand or automatically within a data budget.</td><td class="lim">Uses data; measured only when run.</td></tr>
+      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>Active test (HTTPS or ping) run on demand or automatically within a data budget. Upload counts only the data the server confirmed.</td><td class="lim">Uses data; measured only when run. One connection to one server: the result is not the capacity of the cell.</td></tr>
+      <tr><td>Handover verdicts (late, early, ping-pong, wrong cell)</td><td>A rule of the app on the measured levels, with the RRC messages when there are any.</td><td class="lim">"Wrong cell" means the connection was lost after the handover and came back on a third cell. One phone on one drive: the counters of the network tell how often it happens.</td></tr>
+      <tr><td>Smart diagnosis patterns</td><td>At least 5 separate readings over 4 seconds, on the same cell and carrier.</td><td class="lim">The thresholds are for screening, not contract limits. A repeated pattern shows what the phone saw; it does not prove the cause.</td></tr>
+      <tr><td>VoLTE voice bearer (QCI)</td><td>Modem counters and the bearers the network opened, during a call you make yourself (root, Qualcomm).</td><td class="lim">The sound and the number of the call are not recorded. Tested on a Galaxy Z Fold4.</td></tr>
       <tr><td>Comparison with the previous trip</td><td>Matching 30 m squares on the same route between two recordings the app saved.</td><td class="lim">Only valid with the same phone, the same operator/SIM and the same conditions; it says "better/worse", not "why".</td></tr>
     </table>
 
@@ -168,7 +176,8 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
     <table>
       <tr><th>Mesure</th><th>Source</th><th>Limites</th></tr>
       <tr><td>RSRP, RSRQ, RSSI</td><td>Interfaces radio d’Android (TelephonyManager / SignalStrength) : ce sont les lectures du modem du téléphone.</td><td class="lim">La valeur <code>-201</code> signifie « pas de service » ; ce n’est pas un niveau.</td></tr>
-      <tr><td>SINR</td><td>Interface Android ; calculé à partir du modem lorsque le téléphone est rooté.</td><td class="lim">Les lectures de SINR peu fiables portent la mention « suspect » et sont exclues de la moyenne ; certains téléphones répètent une même lecture alors que le signal varie, et NetMon les écarte.</td></tr>
+      <tr><td>SINR</td><td>Interface Android, qui a deux sources : la liste des cellules et l’événement de signal. L’application prend la lecture la plus récente de la cellule serveuse et note sa source et son âge dans le fichier CSV.</td><td class="lim">Une lecture de plus de 2 secondes est affichée, mais exclue des règles de qualité du Diagnostic intelligent. Sur certains téléphones MediaTek, l’une des deux sources donne toujours 0 : elle n’est pas utilisée. Les lectures de SINR peu fiables portent la mention « suspect » et sont exclues de la moyenne ; certains téléphones répètent une même lecture alors que le signal varie, et NetMon les écarte.</td></tr>
+      <tr><td>Fraîcheur de la cellule serveuse</td><td>L’horodatage fourni par Android avec chaque lecture.</td><td class="lim">Écran éteint, Android renouvelle cette lecture environ toutes les 10 secondes au lieu de 2. Gardez l’écran allumé pendant l’enregistrement. Le Diagnostic intelligent écarte les lignes qui répètent une ancienne lecture et en donne le nombre ; le rapport PDF les compte encore.</td></tr>
       <tr><td>CQI, Rank, PUSCH, Pathloss</td><td>Journal du modem (DIAG), uniquement pendant la capture avec root.</td><td class="lim">Indisponibles sans root ; les valeurs PUSCH hors plage sont traitées comme absentes.</td></tr>
     </table>
 
@@ -196,10 +205,13 @@ posthog.init('phc_zySqEfaTSjeGJGka7B7y2rTxAvmmQD2TBXbZQAteiB7D',{api_host:'https
       <tr><td>Distance au site et angle par rapport à l’axe (<code>site_dist_m</code>, <code>off_axis_deg</code>)</td><td>Calculés à partir du fichier de sites saisi par l’utilisateur.</td><td class="lim">Leur exactitude dépend de celle du fichier de sites (position et azimut).</td></tr>
     </table>
 
-    <h2>6. Débit et comparaison</h2>
+    <h2>6. Débit, verdicts et comparaison</h2>
     <table>
       <tr><th>Mesure</th><th>Source</th><th>Limites</th></tr>
-      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>Test actif (petite requête HTTPS), lancé à la demande ou automatiquement dans la limite d’un budget de données.</td><td class="lim">Consomme des données ; mesuré seulement lorsqu’il est lancé.</td></tr>
+      <tr><td>DL/UL Mbps, Ping, Jitter</td><td>Test actif (HTTPS ou ping), lancé à la demande ou automatiquement dans la limite d’un budget de données. En envoi, seules les données confirmées par le serveur sont comptées.</td><td class="lim">Consomme des données ; mesuré seulement lorsqu’il est lancé. Une connexion vers un seul serveur : le résultat n’est pas la capacité de la cellule.</td></tr>
+      <tr><td>Verdicts de handover (tardif, précoce, ping-pong, mauvaise cellule)</td><td>Une règle de l’application sur les niveaux mesurés, avec les messages RRC quand ils existent.</td><td class="lim">« Mauvaise cellule » signifie que la connexion a été perdue après le handover et rétablie sur une troisième cellule. Un téléphone, un trajet : les compteurs du réseau disent si c’est fréquent.</td></tr>
+      <tr><td>Motifs du Diagnostic intelligent</td><td>Au moins 5 lectures distinctes sur 4 secondes, même cellule et même porteuse.</td><td class="lim">Les seuils servent au tri, ce ne sont pas des limites contractuelles. Un motif répété montre ce que le téléphone a vu ; il n’en prouve pas la cause.</td></tr>
+      <tr><td>Bearer de la voix VoLTE (QCI)</td><td>Compteurs du modem et bearers ouverts par le réseau, pendant un appel que vous passez vous-même (root, Qualcomm).</td><td class="lim">Ni le son ni le numéro de l’appel ne sont enregistrés. Testé sur un Galaxy Z Fold4.</td></tr>
       <tr><td>Comparaison avec le parcours précédent</td><td>Rapprochement par carrés de 30 m, sur le même trajet, entre deux enregistrements conservés par l’application.</td><td class="lim">Valable seulement avec le même téléphone, le même opérateur (même SIM) et les mêmes conditions ; elle dit « mieux » ou « moins bien », pas « pourquoi ».</td></tr>
     </table>
 
